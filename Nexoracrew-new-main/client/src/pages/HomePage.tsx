@@ -32,7 +32,7 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="NEXORACREW | We Engineer What's Next"
+        title="SYNERGYX | We Engineer What's Next"
         description={SITE_CONFIG.brand.positioning}
         path="/"
         jsonLd={orgJsonLd}
@@ -240,12 +240,12 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 6. WHY NEXORACREW */}
+      {/* 6. WHY SYNERGYX */}
       <SectionWrapper
         id="principles"
         index="05"
         eyebrow="Operating Principles"
-        title="Why teams choose NexoraCrew."
+        title="Why teams choose SynergyX."
         subtitle="How we work—stated as verifiable engineering practices rather than inflated promises."
         showTopConnector
       >
@@ -272,7 +272,7 @@ export const HomePage: React.FC = () => {
         <div className="module-surface rounded-2xl p-6 md:p-8">
           <div
             role="tablist"
-            aria-label="NexoraCrew 5-stage process"
+            aria-label="SynergyX 5-stage process"
             className="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-8"
           >
             {SITE_CONFIG.processStages.map((stage, idx) => {

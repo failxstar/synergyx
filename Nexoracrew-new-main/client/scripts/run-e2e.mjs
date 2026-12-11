@@ -40,8 +40,8 @@ const serverProc = spawn(process.execPath, ['dist/index.js'], {
     PORT: String(API_PORT),
     USE_IN_MEMORY_DB: 'true',
     CORS_ORIGINS: `http://127.0.0.1:${WEB_PORT},http://localhost:${WEB_PORT}`,
-    ADMIN_SEED_EMAIL: 'admin@nexoracrew.test',
-    ADMIN_SEED_PASSWORD: 'NexoraTestPass!2026',
+    ADMIN_SEED_EMAIL: 'admin@synergyx.test',
+    ADMIN_SEED_PASSWORD: 'SynergyXTestPass!2026',
   },
 });
 

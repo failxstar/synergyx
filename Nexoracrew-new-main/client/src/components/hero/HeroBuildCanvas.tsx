@@ -10,7 +10,7 @@ interface NodePoint {
 }
 
 const BUILD_NODES: NodePoint[] = [
-  // Central NexoraCrew mark vertices (triangle + core relay)
+  // Central SynergyX mark vertices (triangle + core relay)
   { start: [-3.4, 2.2, -1.2], target: [-0.9, 0.9, 0], color: '#3B82F6' },
   { start: [3.2, 2.4, -0.8], target: [0.9, 0.9, 0], color: '#7C3AED' },
   { start: [0.2, -2.8, 1.1], target: [0, -0.95, 0], color: '#F4F6FB' },

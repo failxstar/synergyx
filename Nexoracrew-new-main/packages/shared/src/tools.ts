@@ -21,7 +21,7 @@ const COMMON_PASSWORDS = new Set([
   'admin123',
   'letmein',
   'welcome',
-  'nexoracrew',
+  'synergyx',
   'iloveyou',
 ]);
 

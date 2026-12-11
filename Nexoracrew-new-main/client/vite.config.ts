@@ -32,7 +32,7 @@ const PUBLIC_STATIC_ROUTES = [
 ];
 
 const seoAssetsPlugin = (siteUrl: string): Plugin => ({
-  name: 'nexora-seo-assets',
+  name: 'synergyx-seo-assets',
   closeBundle() {
     const outDir = path.resolve(import.meta.dirname, 'dist');
     if (!fs.existsSync(outDir)) return;
@@ -64,7 +64,7 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(import.meta.dirname, '..'), '');
-  const siteUrl = env.VITE_SITE_URL || 'https://nexoracrew.example.com';
+  const siteUrl = env.VITE_SITE_URL || 'https://synergyx.example.com';
   const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:5000';
 
   return {

@@ -11,7 +11,7 @@ export const CareersPage: React.FC = () => {
     <>
       <SEOHead
         title="Careers & Internships"
-        description="Explore open internship tracks and student builder roles at NexoraCrew."
+        description="Explore open internship tracks and student builder roles at SynergyX."
         path="/careers"
       />
       <SectionWrapper

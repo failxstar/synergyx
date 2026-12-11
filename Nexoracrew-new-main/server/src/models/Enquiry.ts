@@ -5,7 +5,7 @@ import {
   ENQUIRY_SOURCES,
   ENQUIRY_STATUSES,
   TIMELINES,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 
 export interface IEnquiry {
   referenceId: string;

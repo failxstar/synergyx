@@ -60,7 +60,7 @@ export function createApp() {
   app.use(generalLimiter);
 
   app.get('/', (_req, res) => {
-    res.json({ ok: true, service: 'nexoracrew-api', health: '/api/health' });
+    res.json({ ok: true, service: 'synergyx-api', health: '/api/health' });
   });
 
   app.use('/api/health', healthRouter);

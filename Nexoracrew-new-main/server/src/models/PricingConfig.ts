@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import type { PricingRules } from '@nexoracrew/shared';
+import type { PricingRules } from '@synergyx/shared';
 
 export interface IPricingConfig {
   key: string;

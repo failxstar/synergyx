@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { EventRegistrationSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { EventRegistrationSchema, formatZodFieldErrors } from '@synergyx/shared';
 import { formLimiter } from '../middleware/rateLimit.js';
 import { verifySpamProtection } from '../middleware/turnstile.js';
 import { Article, CommunityEvent, EventRegistration } from '../models/Community.js';

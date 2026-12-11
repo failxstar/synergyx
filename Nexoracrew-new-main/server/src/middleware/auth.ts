@@ -3,8 +3,8 @@ import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 
-export const ACCESS_COOKIE_NAME = 'nexora_access';
-export const REFRESH_COOKIE_NAME = 'nexora_refresh';
+export const ACCESS_COOKIE_NAME = 'synergyx_access';
+export const REFRESH_COOKIE_NAME = 'synergyx_refresh';
 
 export interface AuthTokenPayload {
   userId: string;

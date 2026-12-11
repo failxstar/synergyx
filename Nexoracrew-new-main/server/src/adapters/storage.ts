@@ -90,7 +90,7 @@ class CloudinaryStorageAdapter implements StorageAdapter {
     }
 
     const timestamp = Math.floor(Date.now() / 1000);
-    const publicId = `nexoracrew/resumes/resume-${crypto.randomUUID()}`;
+    const publicId = `synergyx/resumes/resume-${crypto.randomUUID()}`;
     const toSign = `public_id=${publicId}&timestamp=${timestamp}${env.CLOUDINARY_API_SECRET}`;
     const signature = crypto.createHash('sha1').update(toSign).digest('hex');
 

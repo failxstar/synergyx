@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "cd .. && npm install",
-  "buildCommand": "cd .. && npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/client run build",
+  "buildCommand": "cd .. && npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/client run build",
   "outputDirectory": "dist",
   "rewrites": [
     {

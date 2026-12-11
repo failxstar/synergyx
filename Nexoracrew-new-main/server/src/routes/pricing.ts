@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { DEFAULT_PRICING_RULES } from '@nexoracrew/shared';
+import { DEFAULT_PRICING_RULES } from '@synergyx/shared';
 import { PricingConfig } from '../models/PricingConfig.js';
 
 export const pricingRouter = Router();

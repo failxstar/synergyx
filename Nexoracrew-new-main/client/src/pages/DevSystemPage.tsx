@@ -15,7 +15,7 @@ export const DevSystemPage: React.FC = () => {
     <div className="min-h-screen bg-midnight text-offwhite">
       <SEOHead
         title="Design System Preview"
-        description="Internal NexoraCrew design tokens and component primitives."
+        description="Internal SynergyX design tokens and component primitives."
         path="/dev/system"
         noindex
       />
@@ -23,7 +23,7 @@ export const DevSystemPage: React.FC = () => {
       <SectionWrapper
         index="SYS-00"
         eyebrow="Design System // Internal Preview"
-        title="NEXORACREW 2.0 Tokens & Primitives"
+        title="SYNERGYX 2.0 Tokens & Primitives"
         subtitle="Near-black midnight canvas, dark navy module surfaces, luminous electric blue edges, fluid clamp() typography, and accessible form controls."
       >
         <div className="space-y-12">

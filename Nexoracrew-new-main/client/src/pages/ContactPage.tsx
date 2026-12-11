@@ -8,7 +8,7 @@ import {
   formatZodFieldErrors,
   TIMELINES,
   type EstimateSnapshotSchema,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 import type { z } from 'zod';
 import { SITE_CONFIG } from '@/config/site';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
@@ -121,7 +121,7 @@ export const ContactPage: React.FC = () => {
     <>
       <SEOHead
         title="Contact & Project Enquiry"
-        description="Start a project enquiry with NexoraCrew or request a formal quotation."
+        description="Start a project enquiry with SynergyX or request a formal quotation."
         path="/contact"
       />
       <SectionWrapper
@@ -137,11 +137,11 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-offwhite">Email</p>
                     <a
                       href={`mailto:${SITE_CONFIG.contact.email}`}
-                      className="text-slate-copy hover:text-offwhite"
+                      className="text-slate-copy hover:text-offwhite break-all"
                     >
                       {SITE_CONFIG.contact.email}
                     </a>

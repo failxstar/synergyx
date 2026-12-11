@@ -6,7 +6,7 @@ import {
   BUDGET_BANDS,
   TIMELINES,
   type AiProjectBrief,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 import { env } from '../config/env.js';
 import { aiLimiter } from '../middleware/rateLimit.js';
 
@@ -18,11 +18,11 @@ const SESSION_WINDOW_MS = 15 * 60 * 1000;
 const sessionUsage = new Map<string, { count: number; resetAt: number }>();
 
 const CURATED_STUDIO_KNOWLEDGE = `
-You are "Nexora AI Consultant", the official studio assistant for NexoraCrew.
+You are "SynergyX AI Consultant", the official studio assistant for SynergyX.
 
 IDENTITY & ORIGIN:
-- NexoraCrew is an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy, Tamil Nadu (founded 25 Sep 2025; incubation Nov 2025).
-- Contact email: nexora.crew@gmail.com | Phone: +91 95976 46460.
+- SynergyX is an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy, Tamil Nadu (founded 25 Sep 2025; incubation Nov 2025).
+- Contact email: sivag20060525@gmail.com | Phone: 7092104410.
 
 SERVICES (8 MODULES):
 1. Web & Mobile Development (React, TypeScript, Node.js, MongoDB, Firebase, Flutter)
@@ -121,7 +121,7 @@ aiRouter.post('/chat', aiLimiter, async (req, res) => {
     res.json({
       mode: 'fallback',
       reply:
-        'Our AI consultant is currently offline because the Gemini API key is not configured on this server. You can explore services on /services, compute an indicative range on /estimator, or send your brief directly on /contact (nexora.crew@gmail.com).',
+        'Our AI consultant is currently offline because the Gemini API key is not configured on this server. You can explore services on /services, compute an indicative range on /estimator, or send your brief directly on /contact (sivag20060525@gmail.com).',
     });
     return;
   }

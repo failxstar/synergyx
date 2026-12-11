@@ -10,8 +10,8 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="About NexoraCrew"
-        description="About NexoraCrew—an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy."
+        title="About SynergyX"
+        description="About SynergyX—an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy."
         path="/about"
       />
       <SectionWrapper

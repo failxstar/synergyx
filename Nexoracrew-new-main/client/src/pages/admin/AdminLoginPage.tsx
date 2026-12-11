@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Lock } from 'lucide-react';
-import { AdminLoginSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { AdminLoginSchema, formatZodFieldErrors } from '@synergyx/shared';
 import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -58,7 +58,7 @@ export const AdminLoginPage: React.FC = () => {
     <>
       <SEOHead
         title="Admin Login"
-        description="NexoraCrew protected studio admin login."
+        description="SynergyX protected studio admin login."
         path="/admin/login"
         noindex
       />

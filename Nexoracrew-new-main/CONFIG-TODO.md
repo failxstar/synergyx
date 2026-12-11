@@ -3,13 +3,13 @@
 All unverified studio facts, links, and credentials are intentionally isolated in `client/src/config/site.ts` and `.env.local` (never fabricated in UI copy). Review and update each item below before public launch:
 
 ## 1. Domain, Brand & Status
-- [ ] **`VITE_SITE_URL`** (`.env.local` & `client/src/config/site.ts`): Replace `https://nexoracrew.example.com` with your actual production domain so canonical URLs, Open Graph metadata, `sitemap.xml`, and `robots.txt` point to the live site.
+- [ ] **`VITE_SITE_URL`** (`.env.local` & `client/src/config/site.ts`): Replace `https://synergyx.example.com` with your actual production domain so canonical URLs, Open Graph metadata, `sitemap.xml`, and `robots.txt` point to the live site.
 - [ ] **`SITE_CONFIG.brand.statusLine`** (`client/src/config/site.ts`): Currently blank (hidden). Set e.g. `"Accepting new projects — Q1"` only after the crew confirms capacity.
 - [ ] **Brand Copy & Positioning**: Confirm whether `"WE ENGINEER WHAT'S NEXT."` / studio overview paragraphs match your current pitch.
 
 ## 2. Contact Channels & Social Links (`client/src/config/site.ts`)
-- [ ] **Verify Email & Phone**: Confirm `nexora.crew@gmail.com` and `+91 95976 46460` (retained from the original codebase).
-- [ ] **`VITE_WHATSAPP_NUMBER`**: Set digits with country code (e.g., `919597646460`) to display WhatsApp quick links in Footer, AI Consultant, and Contact page.
+- [ ] **Verify Email & Phone**: Confirm `sivag20060525@gmail.com` and `7092104410`.
+- [ ] **`VITE_WHATSAPP_NUMBER`**: Set digits with country code (e.g., `917092104410`) to display WhatsApp quick links in Footer, AI Consultant, and Contact page.
 - [ ] **`SITE_CONFIG.contact.socials`**: Populate `github`, `linkedin`, `instagram`, and `x` URLs (hidden automatically while empty).
 
 ## 3. Case Studies (`SITE_CONFIG.projects`)

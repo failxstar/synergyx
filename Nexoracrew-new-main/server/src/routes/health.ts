@@ -7,7 +7,7 @@ export const healthRouter = Router();
 healthRouter.get('/', (_req, res) => {
   res.json({
     ok: true,
-    service: 'nexoracrew-api',
+    service: 'synergyx-api',
     dbConnected: mongoose.connection.readyState === 1,
     features: {
       geminiConfigured: Boolean(env.GEMINI_API_KEY),

@@ -52,8 +52,8 @@ export interface CareerRole {
 
 export const SITE_CONFIG = {
   brand: {
-    displayName: 'NEXORACREW',
-    bodyName: 'NexoraCrew',
+    displayName: 'SYNERGYX',
+    bodyName: 'SynergyX',
     primaryHeadline: "WE ENGINEER WHAT'S NEXT.",
     alternateHeadline: 'WHERE IDEAS MEET INNOVATION.',
     positioning:
@@ -61,7 +61,7 @@ export const SITE_CONFIG = {
     // [PLACEHOLDER] Set statusLine only once team confirms availability (e.g., "Accepting new projects — Q1")
     statusLine: '',
     // [PLACEHOLDER] Replace with final production domain
-    siteUrl: import.meta.env.VITE_SITE_URL || 'https://nexoracrew.example.com',
+    siteUrl: import.meta.env.VITE_SITE_URL || 'https://synergyx.example.com',
   },
   origin: {
     founded: '25 Sep 2025',
@@ -74,10 +74,9 @@ export const SITE_CONFIG = {
     responseExpectationPlaceholder: '[PLACEHOLDER: Confirm expected enquiry response window]',
   },
   contact: {
-    // Existing codebase values — confirm before public launch in CONFIG-TODO.md
-    email: 'nexora.crew@gmail.com',
-    phone: '+91 95976 46460',
-    phoneHref: 'tel:+919597646460',
+    email: 'sivag20060525@gmail.com',
+    phone: '7092104410',
+    phoneHref: 'tel:+917092104410',
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
     turnstileSiteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY || '',
     // [PLACEHOLDER] Populate real social URLs when ready; hidden automatically when empty
@@ -90,7 +89,7 @@ export const SITE_CONFIG = {
   },
   studioIntro: {
     whatWeDo:
-      'NexoraCrew designs, engineers, and ships full-stack web applications, AI automation workflows, visual brand systems, and scalable cloud setups.',
+      'SynergyX designs, engineers, and ships full-stack web applications, AI automation workflows, visual brand systems, and scalable cloud setups.',
     whoWeHelp:
       'Academic institutions, emerging startups, and growing regional businesses looking for practical modern software without agency bloat.',
     problemsWeSolve:
@@ -352,7 +351,7 @@ export const SITE_CONFIG = {
   testimonials: [
     {
       quote:
-        'Nexora Crew built a fully functional digital canteen portal with modern UI. Excellent work.',
+        'SynergyX built a fully functional digital canteen portal with modern UI. Excellent work.',
       author: 'Principal',
       affiliation: 'JJ College of Engineering',
     },
@@ -362,7 +361,7 @@ export const SITE_CONFIG = {
       affiliation: 'Security Partner',
     },
     {
-      quote: 'The Nexora team delivered a secure and user-friendly payslip system ahead of time.',
+      quote: 'The SynergyX team delivered a secure and user-friendly payslip system ahead of time.',
       author: 'HOD',
       affiliation: 'Cybersecurity Dept',
     },

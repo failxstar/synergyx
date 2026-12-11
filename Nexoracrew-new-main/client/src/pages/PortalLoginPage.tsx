@@ -43,7 +43,7 @@ export const PortalLoginPage: React.FC = () => {
     <>
       <SEOHead
         title="Client Portal Login"
-        description="Sign in to the NexoraCrew Client Portal scaffold."
+        description="Sign in to the SynergyX Client Portal scaffold."
         path="/portal/login"
         noindex
       />

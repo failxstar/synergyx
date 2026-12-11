@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import { APPLICATION_STATUSES } from '@nexoracrew/shared';
+import { APPLICATION_STATUSES } from '@synergyx/shared';
 
 export interface IJobApplication {
   referenceId: string;

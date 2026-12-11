@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { EnquirySchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { EnquirySchema, formatZodFieldErrors } from '@synergyx/shared';
 import { createEmailAdapter } from '../adapters/email.js';
 import { formLimiter } from '../middleware/rateLimit.js';
 import { verifySpamProtection } from '../middleware/turnstile.js';
@@ -30,7 +30,7 @@ enquiriesRouter.post('/', formLimiter, async (req, res) => {
     return;
   }
 
-  const referenceId = generateReferenceId('NEX');
+  const referenceId = generateReferenceId('SYN');
 
   // Persist to MongoDB BEFORE attempting email delivery so no lead is lost
   const created = await Enquiry.create({

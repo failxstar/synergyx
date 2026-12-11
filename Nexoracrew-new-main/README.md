@@ -1,4 +1,4 @@
-# NEXORACREW 2.0 — Studio Platform & API
+# SYNERGYX 2.0 — Studio Platform & API
 
 Full-stack digital innovation studio web application and API built as an npm workspaces monorepo (`packages/shared`, `client`, `server`).
 
@@ -32,7 +32,7 @@ Nexoracrew-new-main/
    For ephemeral local development without MongoDB installed, keep `USE_IN_MEMORY_DB=true`.
 3. **Build shared package & start dev servers** (client on `:3000`, API on `:5000`):
    ```bash
-   npm --workspace=@nexoracrew/shared run build
+   npm --workspace=@synergyx/shared run build
    npm run dev
    ```
 
@@ -72,7 +72,7 @@ Set `RESEND_API_KEY`, `EMAIL_FROM` (verified domain), and `TEAM_NOTIFICATION_EMA
 By default `STORAGE_PROVIDER=local` writes magic-byte-verified files with UUID names into `UPLOAD_DIR`. Set `STORAGE_PROVIDER=cloudinary` along with `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for managed cloud storage.
 
 ### WhatsApp Link
-Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919597646460`). Leave empty to hide WhatsApp links automatically.
+Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `917092104410`). Leave empty to hide WhatsApp links automatically.
 
 ## Deployment (Two Separate Vercel Projects: Client + Server)
 
@@ -89,7 +89,7 @@ Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919597646460`). Leave e
 
 ### 2. Frontend Project (`Nexoracrew-new-main/client`)
 1. Import the same repo as a second Vercel project and set **Root Directory** to `Nexoracrew-new-main/client`.
-2. Enable **Include source files outside of the Root Directory in the Build Step** (`client/vercel.json` installs from workspace root, builds `@nexoracrew/shared` + `@nexoracrew/client`, and outputs `dist`).
+2. Enable **Include source files outside of the Root Directory in the Build Step** (`client/vercel.json` installs from workspace root, builds `@synergyx/shared` + `@synergyx/client`, and outputs `dist`).
 3. Set Environment Variables on the Client project:
    - `VITE_API_URL` = `https://your-server-project.vercel.app` (no trailing slash)
    - `VITE_SITE_URL` = `https://your-client-project.vercel.app`

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import mongoose from 'mongoose';
-import { DEFAULT_PRICING_RULES } from '@nexoracrew/shared';
+import { DEFAULT_PRICING_RULES } from '@synergyx/shared';
 import { env } from '../config/env.js';
 import { Article, CommunityEvent } from '../models/Community.js';
 import { PricingConfig } from '../models/PricingConfig.js';
@@ -74,8 +74,8 @@ export async function ensureSeededDefaults(): Promise<void> {
   if (eventCount === 0) {
     await CommunityEvent.insertMany([
       {
-        slug: 'nexora-builder-cohort',
-        title: 'Nexora AI & Web Builder Cohort',
+        slug: 'synergyx-builder-cohort',
+        title: 'SynergyX AI & Web Builder Cohort',
         dateLabel: 'Open Intake',
         location: 'JJ College Incubation Centre & Hybrid',
         status: 'upcoming',
@@ -83,13 +83,13 @@ export async function ensureSeededDefaults(): Promise<void> {
           'Hands-on engineering workshops, full-stack sprints, and technical mentorship for student builders.',
       },
       {
-        slug: 'nexora-launch-event-2025',
-        title: 'Nexora Launch Event',
+        slug: 'synergyx-launch-event-2025',
+        title: 'SynergyX Launch Event',
         dateLabel: 'Dec 20, 2025 (Completed)',
         location: 'JJ College Auditorium',
         status: 'past',
         description:
-          'Official campus launch showcase introducing NexoraCrew and partner collaborations.',
+          'Official campus launch showcase introducing SynergyX and partner collaborations.',
       },
     ]);
   }
@@ -106,7 +106,7 @@ export async function ensureSeededDefaults(): Promise<void> {
           'Combining typed TypeScript/React frontends with grounded server-side AI workflows.',
         content: [
           'Applied AI works best when paired with deterministic validation, clear domain boundaries, and server-side key management.',
-          'At NexoraCrew, we treat language models as structured components behind Zod-validated endpoints rather than unguarded client scripts.',
+          'At SynergyX, we treat language models as structured components behind Zod-validated endpoints rather than unguarded client scripts.',
         ],
       },
       {

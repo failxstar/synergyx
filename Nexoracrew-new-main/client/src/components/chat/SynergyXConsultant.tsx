@@ -10,7 +10,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
-import type { AiProjectBrief } from '@nexoracrew/shared';
+import type { AiProjectBrief } from '@synergyx/shared';
 import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/system/Button';
 import { apiUrl } from '@/utils/api';
@@ -24,10 +24,10 @@ interface ChatTurn {
 
 const INITIAL_MESSAGE: ChatTurn = {
   role: 'model',
-  text: 'Welcome to NexoraCrew. Ask about our services and process, or tell me what you want to build and I can prepare a structured project brief for the team.',
+  text: 'Welcome to SynergyX. Ask about our services and process, or tell me what you want to build and I can prepare a structured project brief for the team.',
 };
 
-export const NexoraConsultant: React.FC = () => {
+export const SynergyXConsultant: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [turns, setTurns] = useState<ChatTurn[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
@@ -47,8 +47,8 @@ export const NexoraConsultant: React.FC = () => {
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true);
-    window.addEventListener('nexora:open-consultant', onOpen);
-    return () => window.removeEventListener('nexora:open-consultant', onOpen);
+    window.addEventListener('synergyx:open-consultant', onOpen);
+    return () => window.removeEventListener('synergyx:open-consultant', onOpen);
   }, []);
 
   const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
@@ -155,7 +155,7 @@ export const NexoraConsultant: React.FC = () => {
       {isOpen && (
         <div
           role="dialog"
-          aria-label="Nexora AI Consultant"
+          aria-label="SynergyX AI Consultant"
           className="glass-overlay mb-3 flex h-[min(540px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-electric-bright/35 shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-white/10 bg-navy-surface px-4 py-3.5">
@@ -165,7 +165,7 @@ export const NexoraConsultant: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-display text-sm font-bold text-offwhite">
-                  Nexora AI Consultant
+                  SynergyX AI Consultant
                 </h2>
                 <p className="text-[11px] text-slate-muted">
                   Studio discovery &amp; brief assistant
@@ -291,7 +291,7 @@ export const NexoraConsultant: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about services or scope a build..."
-                aria-label="Message Nexora AI Consultant"
+                aria-label="Message SynergyX AI Consultant"
                 className="flex-1 rounded-xl border border-white/15 bg-midnight px-3 py-2 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric-bright focus:outline-none"
               />
               <button
@@ -331,7 +331,7 @@ export const NexoraConsultant: React.FC = () => {
 
       <button
         type="button"
-        aria-label={isOpen ? 'Close Nexora AI Consultant' : 'Open Nexora AI Consultant'}
+        aria-label={isOpen ? 'Close SynergyX AI Consultant' : 'Open SynergyX AI Consultant'}
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex h-14 w-14 items-center justify-center rounded-full border border-electric-bright/50 bg-electric text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] hover:bg-electric-bright transition-colors cursor-pointer"
       >

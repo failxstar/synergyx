@@ -14,7 +14,7 @@ export const ProcessPage: React.FC = () => {
     <>
       <SEOHead
         title="Process & Delivery"
-        description="How NexoraCrew takes products from Discovery and Strategy to Design, Engineering, and Launch."
+        description="How SynergyX takes products from Discovery and Strategy to Design, Engineering, and Launch."
         path="/process"
       />
       <SectionWrapper

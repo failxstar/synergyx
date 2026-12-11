@@ -39,7 +39,7 @@ class ResendEmailAdapter implements EmailAdapter {
       await this.resend.emails.send({
         from: env.EMAIL_FROM,
         to: [env.TEAM_NOTIFICATION_EMAIL],
-        subject: `[NexoraCrew Enquiry ${payload.referenceId}] ${payload.service} — ${payload.fullName}`,
+        subject: `[SynergyX Enquiry ${payload.referenceId}] ${payload.service} — ${payload.fullName}`,
         text: [
           `Reference: ${payload.referenceId}`,
           `Name: ${payload.fullName}`,
@@ -62,15 +62,15 @@ class ResendEmailAdapter implements EmailAdapter {
       await this.resend.emails.send({
         from: env.EMAIL_FROM,
         to: [payload.email],
-        subject: `NexoraCrew received your enquiry (${payload.referenceId})`,
+        subject: `SynergyX received your enquiry (${payload.referenceId})`,
         text: [
           `Hi ${payload.fullName},`,
           '',
-          `Thank you for contacting NexoraCrew regarding ${payload.service}.`,
+          `Thank you for contacting SynergyX regarding ${payload.service}.`,
           `Your enquiry has been logged under reference ID ${payload.referenceId}.`,
           'Our crew will review your brief and follow up via your preferred contact channel.',
           '',
-          '— NexoraCrew Studio',
+          '— SynergyX Studio',
         ].join('\n'),
       });
 
@@ -86,7 +86,7 @@ class ResendEmailAdapter implements EmailAdapter {
       await this.resend.emails.send({
         from: env.EMAIL_FROM,
         to: [env.TEAM_NOTIFICATION_EMAIL],
-        subject: `[NexoraCrew Application ${payload.referenceId}] ${payload.roleTitle} — ${payload.fullName}`,
+        subject: `[SynergyX Application ${payload.referenceId}] ${payload.roleTitle} — ${payload.fullName}`,
         text: `Applicant: ${payload.fullName} (${payload.email})\nRole: ${payload.roleTitle}\nReference: ${payload.referenceId}`,
       });
 
@@ -94,7 +94,7 @@ class ResendEmailAdapter implements EmailAdapter {
         from: env.EMAIL_FROM,
         to: [payload.email],
         subject: `Application received: ${payload.roleTitle} (${payload.referenceId})`,
-        text: `Hi ${payload.fullName},\n\nWe have recorded your application for ${payload.roleTitle} under reference ${payload.referenceId}.\n\n— NexoraCrew Studio`,
+        text: `Hi ${payload.fullName},\n\nWe have recorded your application for ${payload.roleTitle} under reference ${payload.referenceId}.\n\n— SynergyX Studio`,
       });
 
       return { delivered: true };

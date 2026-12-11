@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { CareerApplicationSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { CareerApplicationSchema, formatZodFieldErrors } from '@synergyx/shared';
 import { createEmailAdapter } from '../adapters/email.js';
 import { createStorageAdapter } from '../adapters/storage.js';
 import { formLimiter } from '../middleware/rateLimit.js';

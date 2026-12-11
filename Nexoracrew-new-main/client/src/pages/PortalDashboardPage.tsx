@@ -44,7 +44,7 @@ export const PortalDashboardPage: React.FC = () => {
     <>
       <SEOHead
         title="Client Portal"
-        description="NexoraCrew Client Portal scaffold."
+        description="SynergyX Client Portal scaffold."
         path="/portal"
         noindex
       />

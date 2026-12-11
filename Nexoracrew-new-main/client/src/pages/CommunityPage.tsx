@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Calendar, CheckCircle2 } from 'lucide-react';
-import { EventRegistrationSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { EventRegistrationSchema, formatZodFieldErrors } from '@synergyx/shared';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
@@ -30,8 +30,8 @@ interface ArticleItem {
 
 const FALLBACK_EVENTS: CommunityEventItem[] = [
   {
-    slug: 'nexora-builder-cohort',
-    title: 'Nexora AI & Web Builder Cohort',
+    slug: 'synergyx-builder-cohort',
+    title: 'SynergyX AI & Web Builder Cohort',
     dateLabel: 'Open Intake',
     location: 'JJ College Incubation Centre & Hybrid',
     status: 'upcoming',
@@ -39,13 +39,12 @@ const FALLBACK_EVENTS: CommunityEventItem[] = [
       'Hands-on engineering workshops, full-stack sprints, and technical mentorship for student builders.',
   },
   {
-    slug: 'nexora-launch-event-2025',
-    title: 'Nexora Launch Event',
+    slug: 'synergyx-launch-event-2025',
+    title: 'SynergyX Launch Event',
     dateLabel: 'Dec 20, 2025 (Completed)',
     location: 'JJ College Auditorium',
     status: 'past',
-    description:
-      'Official campus launch showcase introducing NexoraCrew and partner collaborations.',
+    description: 'Official campus launch showcase introducing SynergyX and partner collaborations.',
   },
 ];
 
@@ -140,7 +139,7 @@ export const CommunityPage: React.FC = () => {
     <>
       <SEOHead
         title="Community & Events"
-        description="Technical articles, student workshops, and event registrations from NexoraCrew."
+        description="Technical articles, student workshops, and event registrations from SynergyX."
         path="/community"
       />
       <SectionWrapper

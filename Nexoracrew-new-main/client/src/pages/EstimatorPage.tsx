@@ -6,7 +6,7 @@ import {
   DEFAULT_PRICING_RULES,
   type EstimatorInput,
   type PricingRules,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';

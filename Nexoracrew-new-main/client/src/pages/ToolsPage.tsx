@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
-import { analyzePasswordStrength, auditSeoHtml, formatAndValidateJson } from '@nexoracrew/shared';
+import { analyzePasswordStrength, auditSeoHtml, formatAndValidateJson } from '@synergyx/shared';
 import { Button, ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
@@ -25,15 +25,15 @@ const SAMPLE_HTML = `<!doctype html>
 <html lang="en">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NexoraCrew Example Landing Page</title>
+    <title>SynergyX Example Landing Page</title>
     <meta name="description" content="An independent digital innovation studio building modern web apps and AI systems." />
-    <link rel="canonical" href="https://nexoracrew.example.com/" />
-    <meta property="og:title" content="NexoraCrew Example" />
+    <link rel="canonical" href="https://synergyx.example.com/" />
+    <meta property="og:title" content="SynergyX Example" />
     <meta property="og:description" content="Studio overview" />
   </head>
   <body>
     <h1>We Engineer What's Next</h1>
-    <img src="/hero.webp" alt="NexoraCrew architecture diagram" />
+    <img src="/hero.webp" alt="SynergyX architecture diagram" />
   </body>
 </html>`;
 
@@ -41,7 +41,7 @@ export const ToolsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ToolTab>('qr');
 
   // 1. QR Code Generator state
-  const [qrText, setQrText] = useState('https://nexoracrew.example.com');
+  const [qrText, setQrText] = useState('https://synergyx.example.com');
   const [qrFg, setQrFg] = useState('#F4F6FB');
   const [qrBg, setQrBg] = useState('#05070D');
   const [qrDataUrl, setQrDataUrl] = useState('');
@@ -79,7 +79,7 @@ export const ToolsPage: React.FC = () => {
     if (!qrSvg) return;
     const blob = new Blob([qrSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    downloadBlob(url, 'nexoracrew-qr.svg');
+    downloadBlob(url, 'synergyx-qr.svg');
     URL.revokeObjectURL(url);
   };
 
@@ -90,7 +90,7 @@ export const ToolsPage: React.FC = () => {
 
   // 3. JSON Formatter & Validator state
   const [jsonInput, setJsonInput] = useState(
-    '{\n  "studio": "NexoraCrew",\n  "modules": ["Web", "AI", "Design"]\n}'
+    '{\n  "studio": "SynergyX",\n  "modules": ["Web", "AI", "Design"]\n}'
   );
   const [jsonMode, setJsonMode] = useState<2 | 4 | 'minify'>(2);
   const [copiedJson, setCopiedJson] = useState(false);
@@ -113,7 +113,7 @@ export const ToolsPage: React.FC = () => {
     <>
       <SEOHead
         title="Developer Tools"
-        description="Free browser-based utilities from NexoraCrew: QR Code Generator, Password Strength Checker, JSON Formatter, and HTML SEO Checker."
+        description="Free browser-based utilities from SynergyX: QR Code Generator, Password Strength Checker, JSON Formatter, and HTML SEO Checker."
         path="/tools"
       />
       <SectionWrapper
@@ -217,7 +217,7 @@ export const ToolsPage: React.FC = () => {
                   <Button
                     variant="primary"
                     disabled={!qrDataUrl}
-                    onClick={() => downloadBlob(qrDataUrl, 'nexoracrew-qr.png')}
+                    onClick={() => downloadBlob(qrDataUrl, 'synergyx-qr.png')}
                   >
                     <Download className="h-4 w-4" /> Download PNG
                   </Button>

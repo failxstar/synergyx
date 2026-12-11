@@ -64,7 +64,7 @@ export const HeroSection: React.FC = () => {
       )}
 
       <span className="sr-only">
-        Interactive architectural node diagram assembling into the NexoraCrew mark.
+        Interactive architectural node diagram assembling into the SynergyX mark.
       </span>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

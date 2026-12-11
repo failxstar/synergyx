@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BUDGET_BANDS, DEFAULT_PRICING_RULES, TIMELINES } from '@nexoracrew/shared';
+import { BUDGET_BANDS, DEFAULT_PRICING_RULES, TIMELINES } from '@synergyx/shared';
 
 process.env.NODE_ENV = 'test';
 
@@ -14,7 +14,7 @@ import { AdminUser } from '../src/models/AdminUser.js';
 let mongod: MongoMemoryServer;
 const app = createApp();
 
-describe('NexoraCrew API integration tests', () => {
+describe('SynergyX API integration tests', () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create();
     await mongoose.connect(mongod.getUri());
@@ -22,7 +22,7 @@ describe('NexoraCrew API integration tests', () => {
 
     const adminHash = await bcrypt.hash('AdminPass!2026', 10);
     await AdminUser.create({
-      email: 'admin@nexora.test',
+      email: 'admin@synergyx.test',
       name: 'Test Admin',
       passwordHash: adminHash,
       role: 'admin',
@@ -30,7 +30,7 @@ describe('NexoraCrew API integration tests', () => {
 
     const clientHash = await bcrypt.hash('ClientPass!2026', 10);
     await AdminUser.create({
-      email: 'client@nexora.test',
+      email: 'client@synergyx.test',
       name: 'Test Client',
       passwordHash: clientHash,
       role: 'client',
@@ -77,7 +77,7 @@ describe('NexoraCrew API integration tests', () => {
       preferredContact: 'Email',
     });
     expect(good.status).toBe(201);
-    expect(good.body.referenceId).toMatch(/^NEX-\d{8}-[A-F0-9]{6}$/);
+    expect(good.body.referenceId).toMatch(/^SYN-\d{8}-[A-F0-9]{6}$/);
   });
 
   it('GET /api/pricing returns seeded pricing rules', async () => {
@@ -134,14 +134,14 @@ describe('NexoraCrew API integration tests', () => {
 
   it('POST /api/community/register saves upcoming event registrations and rejects past events', async () => {
     const past = await request(app).post('/api/community/register').send({
-      eventId: 'nexora-launch-event-2025',
+      eventId: 'synergyx-launch-event-2025',
       fullName: 'Meera V',
       email: 'meera@example.com',
     });
     expect(past.status).toBe(400);
 
     const active = await request(app).post('/api/community/register').send({
-      eventId: 'nexora-builder-cohort',
+      eventId: 'synergyx-builder-cohort',
       fullName: 'Meera V',
       email: 'meera@example.com',
       organization: 'JJ College',
@@ -159,7 +159,7 @@ describe('NexoraCrew API integration tests', () => {
     const clientAgent = request.agent(app);
     await clientAgent
       .post('/api/auth/login')
-      .send({ email: 'client@nexora.test', password: 'ClientPass!2026' })
+      .send({ email: 'client@synergyx.test', password: 'ClientPass!2026' })
       .expect(200);
     const forbidden = await clientAgent.get('/api/admin/overview');
     expect(forbidden.status).toBe(403);
@@ -173,7 +173,7 @@ describe('NexoraCrew API integration tests', () => {
     const adminAgent = request.agent(app);
     const login = await adminAgent
       .post('/api/auth/login')
-      .send({ email: 'admin@nexora.test', password: 'AdminPass!2026' });
+      .send({ email: 'admin@synergyx.test', password: 'AdminPass!2026' });
     expect(login.status).toBe(200);
     expect(login.body.user.role).toBe('admin');
 

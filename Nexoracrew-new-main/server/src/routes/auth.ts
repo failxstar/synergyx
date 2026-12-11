@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import { AdminLoginSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { AdminLoginSchema, formatZodFieldErrors } from '@synergyx/shared';
 import {
   clearAuthCookies,
   hashToken,

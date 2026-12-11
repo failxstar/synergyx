@@ -26,7 +26,7 @@ export const TeamPage: React.FC = () => {
     <>
       <SEOHead
         title="Team"
-        description="Meet the leadership, engineering, design, content, and SEO leads behind NexoraCrew."
+        description="Meet the leadership, engineering, design, content, and SEO leads behind SynergyX."
         path="/team"
       />
       <SectionWrapper
@@ -39,7 +39,7 @@ export const TeamPage: React.FC = () => {
           <ModuleCard code="ROSTER">
             <h2 className="type-h3 font-bold text-offwhite mb-2">Team profiles coming soon</h2>
             <p className="text-sm text-slate-copy mb-5">
-              Interested in engineering, designing, or writing with NexoraCrew?
+              Interested in engineering, designing, or writing with SynergyX?
             </p>
             <ButtonLink to="/careers" variant="primary">
               Join the Crew

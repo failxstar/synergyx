@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => (
   <>
     <SEOHead
       title="404 — Route Not Found"
-      description="The requested page could not be located on NexoraCrew."
+      description="The requested page could not be located on SynergyX."
       path="/404"
       noindex
     />

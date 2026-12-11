@@ -15,7 +15,7 @@ export const HeroBuildFallback: React.FC = () => {
         }}
       />
 
-      {/* Node-and-connection architecture converging toward NexoraCrew mark */}
+      {/* Node-and-connection architecture converging toward SynergyX mark */}
       <svg
         viewBox="0 0 1200 700"
         fill="none"
@@ -29,7 +29,7 @@ export const HeroBuildFallback: React.FC = () => {
           <path d="M660 200 L740 340 L840 460" />
         </g>
 
-        {/* Central assembled NexoraCrew node cluster */}
+        {/* Central assembled SynergyX node cluster */}
         <g transform="translate(880, 290)">
           <circle cx="0" cy="-70" r="5" fill="#3B82F6" />
           <circle cx="95" cy="-70" r="5" fill="#7C3AED" />

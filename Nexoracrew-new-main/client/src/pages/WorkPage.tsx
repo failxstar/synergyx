@@ -11,7 +11,7 @@ export const WorkPage: React.FC = () => {
     <>
       <SEOHead
         title="Work & Case Studies"
-        description="Deployed systems and visual identity builds delivered by NexoraCrew."
+        description="Deployed systems and visual identity builds delivered by SynergyX."
         path="/work"
       />
       <SectionWrapper

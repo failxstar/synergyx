@@ -6,7 +6,7 @@ import {
   DEFAULT_PRICING_RULES,
   ENQUIRY_STATUSES,
   type PricingRules,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
@@ -200,7 +200,7 @@ export const AdminDashboardPage: React.FC = () => {
     <>
       <SEOHead
         title="Admin Dashboard"
-        description="Protected NexoraCrew studio admin MVP."
+        description="Protected SynergyX studio admin MVP."
         path="/admin"
         noindex
       />

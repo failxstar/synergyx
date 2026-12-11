@@ -17,7 +17,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   noindex = false,
   jsonLd,
 }) => {
-  const fullTitle = title.includes('NEXORACREW') ? title : `${title} | NEXORACREW`;
+  const fullTitle = title.includes('SYNERGYX') ? title : `${title} | SYNERGYX`;
   const baseUrl = SITE_CONFIG.brand.siteUrl.replace(/\/+$/, '');
   const canonicalUrl = `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`;
 

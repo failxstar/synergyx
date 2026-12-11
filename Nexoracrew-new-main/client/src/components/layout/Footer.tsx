@@ -18,8 +18,8 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-white/10 bg-navy-surface/70 pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5 pb-12 border-b border-white/10">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/10">
+          <div className="lg:col-span-4 space-y-4 min-w-0">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <BrandMark />
               <span className="font-display text-lg font-bold tracking-tight text-offwhite">
@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
             )}
           </div>
 
-          <div>
+          <div className="lg:col-span-2 min-w-0">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-offwhite mb-4">
               Studio
             </h3>
@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-3 min-w-0">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-offwhite mb-4">
               Platform
             </h3>
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-3 min-w-0">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-offwhite mb-4">
               Connect
             </h3>
@@ -126,10 +126,10 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="inline-flex items-center gap-2 hover:text-offwhite transition-colors"
+                  className="inline-flex items-start gap-2 hover:text-offwhite transition-colors break-all"
                 >
-                  <Mail className="h-4 w-4 text-electric-bright" />
-                  {SITE_CONFIG.contact.email}
+                  <Mail className="h-4 w-4 shrink-0 mt-0.5 text-electric-bright" />
+                  <span>{SITE_CONFIG.contact.email}</span>
                 </a>
               </li>
               <li>

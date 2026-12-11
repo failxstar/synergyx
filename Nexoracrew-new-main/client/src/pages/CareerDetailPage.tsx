@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
-import { CareerApplicationSchema, formatZodFieldErrors } from '@nexoracrew/shared';
+import { CareerApplicationSchema, formatZodFieldErrors } from '@synergyx/shared';
 import { SITE_CONFIG } from '@/config/site';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';

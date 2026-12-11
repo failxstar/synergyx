@@ -128,10 +128,10 @@ describe('auditSeoHtml', () => {
   it('scores complete metadata and single H1 at 100%', () => {
     const html = `<!doctype html><html><head>
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>NexoraCrew Engineering Studio</title>
+      <title>SynergyX Engineering Studio</title>
       <meta name="description" content="An independent digital innovation studio engineering modern web platforms and AI systems.">
-      <link rel="canonical" href="https://nexoracrew.example.com/">
-      <meta property="og:title" content="NexoraCrew">
+      <link rel="canonical" href="https://synergyx.example.com/">
+      <meta property="og:title" content="SynergyX">
       <meta property="og:description" content="Studio">
     </head><body><h1>Main Heading</h1><img src="/a.webp" alt="Diagram"></body></html>`;
 

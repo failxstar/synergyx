@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('NexoraCrew 2.0 E2E suite', () => {
+test.describe('SynergyX 2.0 E2E suite', () => {
   test('Navigates public routes cleanly with zero console errors and zero horizontal overflow', async ({
     page,
   }) => {
@@ -89,7 +89,7 @@ test.describe('NexoraCrew 2.0 E2E suite', () => {
     await page.unroute('**/api/enquiries');
     await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
     await expect(page.getByText('Enquiry Received')).toBeVisible();
-    await expect(page.getByText(/NEX-\d{8}-[A-F0-9]{6}/)).toBeVisible();
+    await expect(page.getByText(/SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
   });
 
   test('AI Consultant happy path with mocked API saves confirmed project brief', async ({ page }) => {
@@ -115,13 +115,13 @@ test.describe('NexoraCrew 2.0 E2E suite', () => {
     );
 
     await page.goto('/');
-    await page.getByRole('button', { name: /Open Nexora AI Consultant/i }).click();
-    await page.getByLabel(/Message Nexora AI Consultant/i).fill('Help me scope an EdTech MVP');
+    await page.getByRole('button', { name: /Open SynergyX AI Consultant/i }).click();
+    await page.getByLabel(/Message SynergyX AI Consultant/i).fill('Help me scope an EdTech MVP');
     await page.getByRole('button', { name: /Send message/i }).click();
 
     await expect(page.getByText('Project Brief Ready for Review')).toBeVisible();
     await page.getByRole('button', { name: /Confirm & Save as Enquiry/i }).click();
-    await expect(page.getByText(/Saved as enquiry NEX-\d{8}-[A-F0-9]{6}/)).toBeVisible();
+    await expect(page.getByText(/Saved as enquiry SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
   });
 
   test('Estimator computes range and attaches estimate to formal quotation enquiry', async ({
@@ -141,7 +141,7 @@ test.describe('NexoraCrew 2.0 E2E suite', () => {
     await expect(page.getByAltText('Generated QR code preview')).toBeVisible();
 
     await page.getByRole('tab', { name: /Password Checker/i }).click();
-    await page.getByLabel(/Test Password/i).fill('N3x0r@Crew#2026!!');
+    await page.getByLabel(/Test Password/i).fill('Syn3rgyX#2026!!');
     await expect(page.getByText('Very Strong')).toBeVisible();
 
     await page.getByRole('tab', { name: /JSON Formatter/i }).click();
@@ -168,8 +168,8 @@ test.describe('NexoraCrew 2.0 E2E suite', () => {
     });
 
     await page.goto('/admin/login');
-    await page.getByLabel(/Admin Email/i).fill('admin@nexoracrew.test');
-    await page.getByLabel(/Password/i).fill('NexoraTestPass!2026');
+    await page.getByLabel(/Admin Email/i).fill('admin@synergyx.test');
+    await page.getByLabel(/Password/i).fill('SynergyXTestPass!2026');
     await page.getByRole('button', { name: /Sign In/i }).click();
 
     await expect(page).toHaveURL(/\/admin$/);

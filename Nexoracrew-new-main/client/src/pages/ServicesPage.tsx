@@ -12,7 +12,7 @@ export const ServicesPage: React.FC = () => {
     <>
       <SEOHead
         title="Services"
-        description="Explore NexoraCrew's 8 engineering, AI automation, product design, branding, SEO, cloud, network, and print capabilities."
+        description="Explore SynergyX's 8 engineering, AI automation, product design, branding, SEO, cloud, network, and print capabilities."
         path="/services"
       />
       <SectionWrapper
@@ -65,7 +65,8 @@ export const ServicesPage: React.FC = () => {
               Need an indicative scope range first?
             </h2>
             <p className="text-sm text-slate-copy mt-1">
-              Use our interactive project estimator or talk directly with the Nexora AI Consultant.
+              Use our interactive project estimator or talk directly with the SynergyX AI
+              Consultant.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

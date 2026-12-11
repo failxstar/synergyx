@@ -20,7 +20,7 @@ async function seedAdmin() {
   const passwordHash = await bcrypt.hash(password, 12);
   await AdminUser.findOneAndUpdate(
     { email },
-    { email, name: 'NexoraCrew Admin', passwordHash, role: 'admin' },
+    { email, name: 'SynergyX Admin', passwordHash, role: 'admin' },
     { upsert: true, returnDocument: 'after' }
   );
 

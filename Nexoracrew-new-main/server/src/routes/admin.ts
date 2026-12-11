@@ -6,7 +6,7 @@ import {
   ENQUIRY_STATUSES,
   formatZodFieldErrors,
   PricingRulesSchema,
-} from '@nexoracrew/shared';
+} from '@synergyx/shared';
 import { createStorageAdapter } from '../adapters/storage.js';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 import { EventRegistration } from '../models/Community.js';

@@ -3,8 +3,8 @@ import { Outlet } from 'react-router';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
-const LazyNexoraConsultant = lazy(() =>
-  import('@/components/chat/NexoraConsultant').then((m) => ({ default: m.NexoraConsultant }))
+const LazySynergyXConsultant = lazy(() =>
+  import('@/components/chat/SynergyXConsultant').then((m) => ({ default: m.SynergyXConsultant }))
 );
 
 export const PublicLayout: React.FC = () => {
@@ -27,7 +27,7 @@ export const PublicLayout: React.FC = () => {
       <Footer />
       {mountChat && (
         <Suspense fallback={null}>
-          <LazyNexoraConsultant />
+          <LazySynergyXConsultant />
         </Suspense>
       )}
     </div>

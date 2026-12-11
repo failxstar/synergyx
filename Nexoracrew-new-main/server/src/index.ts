@@ -25,11 +25,11 @@ async function bootstrap() {
 
   const app = createApp();
   app.listen(env.PORT, () => {
-    console.info(`NexoraCrew API listening on http://127.0.0.1:${env.PORT}`);
+    console.info(`SynergyX API listening on http://127.0.0.1:${env.PORT}`);
   });
 }
 
 bootstrap().catch((err) => {
-  console.error('Failed to start NexoraCrew API:', err);
+  console.error('Failed to start SynergyX API:', err);
   process.exit(1);
 });

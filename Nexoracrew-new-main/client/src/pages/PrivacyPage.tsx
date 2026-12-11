@@ -8,7 +8,7 @@ export const PrivacyPage: React.FC = () => (
   <>
     <SEOHead
       title="Privacy Policy"
-      description="How NexoraCrew collects, stores, and handles enquiry, application, and event registration data."
+      description="How SynergyX collects, stores, and handles enquiry, application, and event registration data."
       path="/privacy"
     />
     <SectionWrapper
@@ -23,13 +23,13 @@ export const PrivacyPage: React.FC = () => (
           <p className="text-sm text-slate-copy leading-relaxed">
             When you submit an enquiry, internship application, or event registration, we store only
             the fields you submit (such as name, email, phone, company, project notes, or uploaded
-            resume) in our database so the NexoraCrew team can review and respond.
+            resume) in our database so the SynergyX team can review and respond.
           </p>
         </ModuleCard>
         <ModuleCard code="02 // AI CONSULTANT & TOOLS">
           <h2 className="type-h3 font-bold text-offwhite mb-2">AI Assistant &amp; Browser Tools</h2>
           <p className="text-sm text-slate-copy leading-relaxed">
-            Messages sent to the Nexora AI Consultant are processed by our backend API to answer
+            Messages sent to the SynergyX AI Consultant are processed by our backend API to answer
             studio questions and draft a project brief only after you confirm submission.
             Client-side utilities under /tools (including the Password Strength Checker, JSON
             Formatter, QR Generator, and HTML SEO Checker) execute entirely inside your browser
