@@ -33,7 +33,11 @@ const EnvSchema = z.object({
   UPLOAD_DIR: z
     .string()
     .optional()
-    .default(path.join(rootDir, 'server', 'uploads')),
+    .default(
+      process.env.VERCEL === '1'
+        ? '/tmp/nexoracrew-uploads'
+        : path.join(rootDir, 'server', 'uploads')
+    ),
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
   CLOUDINARY_API_KEY: z.string().optional().default(''),
   CLOUDINARY_API_SECRET: z.string().optional().default(''),
@@ -57,13 +61,26 @@ if (parsed.NODE_ENV === 'production') {
   }
 }
 
+const vercelOrigins = [
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+  process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : '',
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : '',
+].filter(Boolean);
+
 export const env = {
   ...parsed,
   isProd: parsed.NODE_ENV === 'production',
   isTest: parsed.NODE_ENV === 'test',
-  corsOrigins: parsed.CORS_ORIGINS.split(',')
-    .map((o) => o.trim())
-    .filter(Boolean),
+  corsOrigins: Array.from(
+    new Set([
+      ...parsed.CORS_ORIGINS.split(',')
+        .map((o) => o.trim())
+        .filter(Boolean),
+      ...vercelOrigins,
+    ])
+  ),
   jwtAccessSecret:
     parsed.JWT_ACCESS_SECRET || 'dev-only-access-secret-change-in-production-32chars',
   jwtRefreshSecret:

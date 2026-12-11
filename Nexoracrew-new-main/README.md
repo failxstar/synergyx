@@ -76,11 +76,18 @@ Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919597646460`). Leave e
 
 ## Deployment
 
+### Full-Stack on Vercel (`vercel.json` + `/api`)
+1. In **Vercel Project Settings → General → Root Directory**, set **Root Directory** to `Nexoracrew-new-main` (the monorepo root containing `package.json`, `vercel.json`, `api/`, `client/`, and `server/` — **not** `Nexoracrew-new-main/server`).
+2. `vercel.json` builds all workspaces (`npm run build`), serves `client/dist`, and routes `/api/*` through `api/[...path].ts` -> `server/dist/vercel.js`.
+3. Add required Environment Variables in Vercel:
+   - `NODE_ENV=production`
+   - `MONGODB_URI` (MongoDB Atlas connection string)
+   - `JWT_ACCESS_SECRET` & `JWT_REFRESH_SECRET` (32+ random chars each)
+   - Optional: `GEMINI_API_KEY`, `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_NOTIFICATION_EMAIL`, `CLOUDINARY_*` (`STORAGE_PROVIDER=cloudinary`), `VITE_WHATSAPP_NUMBER`, `VITE_SITE_URL`.
+
+### Separate Frontend (Vercel) + Backend (Node Host)
 - **Frontend (`client/dist`) on Vercel**:
-  - Build command: `npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/client run build`
-  - Output directory: `client/dist`
-  - Rewrite `/api/*` to your Node backend URL (`vercel.json` rewrites or edge proxy), and route SPA paths to `/index.html`.
-- **Backend (`server/dist`) on any Node host (Render, Railway, Fly.io, VPS)**:
+  - Root Directory: `Nexoracrew-new-main`, Build Command: `npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/client run build`, Output Directory: `client/dist`.
+- **Backend (`server/dist`) on Render / Railway / Fly.io / VPS**:
   - Build command: `npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/server run build`
   - Start command: `node server/dist/index.js`
-  - Set `NODE_ENV=production`, `MONGODB_URI`, `CORS_ORIGINS`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, and optional service keys.
