@@ -5,6 +5,10 @@ import { connectDatabase, ensureSeededDefaults } from './db/connect.js';
 import { AdminUser } from './models/AdminUser.js';
 
 async function bootstrap() {
+  if (env.isProd && env.configWarnings.length > 0) {
+    throw new Error(env.configWarnings.join(' '));
+  }
+
   await connectDatabase();
   await ensureSeededDefaults();
 

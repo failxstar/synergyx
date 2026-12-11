@@ -20,11 +20,19 @@ export function hashToken(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
+function assertJwtConfigured(): void {
+  if (env.isProd && !env.hasValidJwtSecrets) {
+    throw new Error('Server JWT secrets are not configured.');
+  }
+}
+
 export function signAccessToken(payload: AuthTokenPayload): string {
+  assertJwtConfigured();
   return jwt.sign(payload, env.jwtAccessSecret, { expiresIn: '15m' });
 }
 
 export function signRefreshToken(payload: AuthTokenPayload): string {
+  assertJwtConfigured();
   return jwt.sign(payload, env.jwtRefreshSecret, {
     expiresIn: '7d',
     jwtid: crypto.randomUUID(),
@@ -32,10 +40,12 @@ export function signRefreshToken(payload: AuthTokenPayload): string {
 }
 
 export function verifyAccessToken(token: string): AuthTokenPayload {
+  assertJwtConfigured();
   return jwt.verify(token, env.jwtAccessSecret) as AuthTokenPayload;
 }
 
 export function verifyRefreshToken(token: string): AuthTokenPayload {
+  assertJwtConfigured();
   return jwt.verify(token, env.jwtRefreshSecret) as AuthTokenPayload;
 }
 
@@ -75,6 +85,11 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
   ];
   if (!token) {
     res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+
+  if (env.isProd && !env.hasValidJwtSecrets) {
+    res.status(503).json({ error: 'Authentication secrets are not configured on this server.' });
     return;
   }
 

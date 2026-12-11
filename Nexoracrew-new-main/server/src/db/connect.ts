@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { DEFAULT_PRICING_RULES } from '@synergyx/shared';
 import { env } from '../config/env.js';
@@ -9,8 +10,16 @@ import { PricingConfig } from '../models/PricingConfig.js';
 let memoryServerInstance: { stop: () => Promise<boolean>; getUri: () => string } | null = null;
 
 function findCachedMongod(): string | undefined {
+  let currentDir = process.cwd();
+  try {
+    if (typeof import.meta?.url === 'string') {
+      currentDir = path.dirname(fileURLToPath(import.meta.url));
+    }
+  } catch {
+    // fallback to cwd
+  }
   const cacheDir = path.resolve(
-    import.meta.dirname,
+    currentDir,
     '..',
     '..',
     '..',
@@ -47,7 +56,10 @@ export async function connectDatabase(): Promise<void> {
     throw new Error('MONGODB_URI is not set.');
   }
 
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000,
+  });
 }
 
 export async function disconnectDatabase(): Promise<void> {

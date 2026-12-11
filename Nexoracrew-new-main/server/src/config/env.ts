@@ -1,8 +1,19 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-const rootDir = path.resolve(import.meta.dirname, '..', '..', '..');
+const currentDir = (() => {
+  try {
+    return typeof import.meta?.url === 'string'
+      ? path.dirname(fileURLToPath(import.meta.url))
+      : process.cwd();
+  } catch {
+    return process.cwd();
+  }
+})();
+
+const rootDir = path.resolve(currentDir, '..', '..', '..');
 dotenv.config({ path: path.join(rootDir, '.env.local') });
 dotenv.config({ path: path.join(rootDir, '.env') });
 
@@ -49,12 +60,17 @@ const EnvSchema = z.object({
 
 const parsed = EnvSchema.parse(process.env);
 
+const hasMongoUri = Boolean(parsed.MONGODB_URI.trim());
+const hasValidJwtSecrets =
+  parsed.JWT_ACCESS_SECRET.length >= 32 && parsed.JWT_REFRESH_SECRET.length >= 32;
+const configWarnings: string[] = [];
+
 if (parsed.NODE_ENV === 'production') {
-  if (!parsed.MONGODB_URI) {
-    throw new Error('MONGODB_URI is required in production.');
+  if (!hasMongoUri) {
+    configWarnings.push('MONGODB_URI is required in production.');
   }
-  if (parsed.JWT_ACCESS_SECRET.length < 32 || parsed.JWT_REFRESH_SECRET.length < 32) {
-    throw new Error(
+  if (!hasValidJwtSecrets) {
+    configWarnings.push(
       'JWT_ACCESS_SECRET and JWT_REFRESH_SECRET (>=32 chars) are required in production.'
     );
   }
@@ -89,6 +105,9 @@ export const env = {
   ...parsed,
   isProd: parsed.NODE_ENV === 'production',
   isTest: parsed.NODE_ENV === 'test',
+  hasMongoUri,
+  hasValidJwtSecrets,
+  configWarnings,
   cookieSameSite: resolvedCookieSameSite,
   corsOrigins: normalizedCorsOrigins,
   jwtAccessSecret:

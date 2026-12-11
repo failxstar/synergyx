@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { AdminLoginSchema, formatZodFieldErrors } from '@synergyx/shared';
+import { env } from '../config/env.js';
 import {
   clearAuthCookies,
   hashToken,
@@ -19,6 +20,11 @@ import { RefreshToken } from '../models/RefreshToken.js';
 export const authRouter = Router();
 
 authRouter.post('/login', authLimiter, async (req, res) => {
+  if (env.isProd && !env.hasValidJwtSecrets) {
+    res.status(503).json({ error: 'Authentication secrets are not configured on this server.' });
+    return;
+  }
+
   const parsed = AdminLoginSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
@@ -68,6 +74,11 @@ authRouter.post('/login', authLimiter, async (req, res) => {
 });
 
 authRouter.post('/refresh', async (req, res) => {
+  if (env.isProd && !env.hasValidJwtSecrets) {
+    res.status(503).json({ error: 'Authentication secrets are not configured on this server.' });
+    return;
+  }
+
   const rawToken = (req.cookies as Record<string, string | undefined> | undefined)?.[
     REFRESH_COOKIE_NAME
   ];

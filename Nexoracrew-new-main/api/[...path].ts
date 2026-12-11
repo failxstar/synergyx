@@ -1,1 +1,1 @@
-export { default } from '../server/dist/vercel.js';
+export { default } from '../server/dist/vercel.bundle.mjs';

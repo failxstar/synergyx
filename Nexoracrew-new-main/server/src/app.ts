@@ -59,7 +59,7 @@ export function createApp() {
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
   app.use(generalLimiter);
 
-  app.get('/', (_req, res) => {
+  app.get(['/', '/api'], (_req, res) => {
     res.json({ ok: true, service: 'synergyx-api', health: '/api/health' });
   });
 
