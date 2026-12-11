@@ -9,6 +9,7 @@ import { FormField } from '@/components/system/FormField';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 import { NotFoundPage } from './NotFoundPage';
 
 export const CareerDetailPage: React.FC = () => {
@@ -70,7 +71,7 @@ export const CareerDetailPage: React.FC = () => {
         body.append('resume', resumeFile);
       }
 
-      const res = await fetch('/api/careers/apply', { method: 'POST', body });
+      const res = await fetch(apiUrl('/api/careers/apply'), { method: 'POST', body });
       const data = (await res.json()) as {
         referenceId?: string;
         error?: string;

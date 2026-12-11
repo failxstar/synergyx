@@ -5,6 +5,7 @@ import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 
 interface PortalOverviewResponse {
   scaffold: boolean;
@@ -19,7 +20,7 @@ export const PortalDashboardPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/portal/overview', { credentials: 'include' })
+    fetch(apiUrl('/api/portal/overview'), { credentials: 'include' })
       .then((res) => {
         if (res.status === 401) {
           navigate('/portal/login');
@@ -35,7 +36,7 @@ export const PortalDashboardPage: React.FC = () => {
   }, [navigate]);
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+    await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
     navigate('/portal/login');
   };
 

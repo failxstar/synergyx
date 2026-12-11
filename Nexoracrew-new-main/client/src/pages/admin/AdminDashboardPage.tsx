@@ -12,6 +12,7 @@ import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { StatusPill } from '@/components/system/StatusPill';
+import { apiUrl } from '@/utils/api';
 
 interface OverviewCounts {
   totalEnquiries: number;
@@ -84,7 +85,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   const loadAll = useCallback(async () => {
     try {
-      const meRes = await fetch('/api/auth/me', { credentials: 'include' });
+      const meRes = await fetch(apiUrl('/api/auth/me'), { credentials: 'include' });
       if (!meRes.ok) {
         navigate('/admin/login');
         return;
@@ -96,16 +97,20 @@ export const AdminDashboardPage: React.FC = () => {
       }
 
       const [ovRes, enqRes, appRes, prRes] = await Promise.all([
-        fetch('/api/admin/overview', { credentials: 'include' }),
+        fetch(apiUrl('/api/admin/overview'), { credentials: 'include' }),
         fetch(
-          `/api/admin/enquiries${enquiryFilter ? `?status=${encodeURIComponent(enquiryFilter)}` : ''}`,
+          apiUrl(
+            `/api/admin/enquiries${enquiryFilter ? `?status=${encodeURIComponent(enquiryFilter)}` : ''}`
+          ),
           { credentials: 'include' }
         ),
         fetch(
-          `/api/admin/applications${appFilter ? `?status=${encodeURIComponent(appFilter)}` : ''}`,
+          apiUrl(
+            `/api/admin/applications${appFilter ? `?status=${encodeURIComponent(appFilter)}` : ''}`
+          ),
           { credentials: 'include' }
         ),
-        fetch('/api/pricing'),
+        fetch(apiUrl('/api/pricing')),
       ]);
 
       if (ovRes.ok) {
@@ -140,7 +145,7 @@ export const AdminDashboardPage: React.FC = () => {
     status: (typeof ENQUIRY_STATUSES)[number],
     notes: string
   ) => {
-    const res = await fetch(`/api/admin/enquiries/${id}`, {
+    const res = await fetch(apiUrl(`/api/admin/enquiries/${id}`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -158,7 +163,7 @@ export const AdminDashboardPage: React.FC = () => {
     status: (typeof APPLICATION_STATUSES)[number],
     notes: string
   ) => {
-    const res = await fetch(`/api/admin/applications/${id}`, {
+    const res = await fetch(apiUrl(`/api/admin/applications/${id}`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -173,7 +178,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   const handleSavePricing = async () => {
     setPricingSaved(null);
-    const res = await fetch('/api/admin/pricing', {
+    const res = await fetch(apiUrl('/api/admin/pricing'), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -187,7 +192,7 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+    await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
     navigate('/admin/login');
   };
 
@@ -491,7 +496,7 @@ export const AdminDashboardPage: React.FC = () => {
                       </p>
                       {selectedApp.resumeFileKey && (
                         <a
-                          href={`/api/admin/applications/${selectedApp._id}/resume`}
+                          href={apiUrl(`/api/admin/applications/${selectedApp._id}/resume`)}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-electric-bright hover:underline"
                         >
                           <Download className="h-3.5 w-3.5" />

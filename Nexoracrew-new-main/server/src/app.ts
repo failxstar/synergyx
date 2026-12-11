@@ -59,6 +59,10 @@ export function createApp() {
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
   app.use(generalLimiter);
 
+  app.get('/', (_req, res) => {
+    res.json({ ok: true, service: 'nexoracrew-api', health: '/api/health' });
+  });
+
   app.use('/api/health', healthRouter);
   app.use('/api/enquiries', enquiriesRouter);
   app.use('/api/ai', aiRouter);

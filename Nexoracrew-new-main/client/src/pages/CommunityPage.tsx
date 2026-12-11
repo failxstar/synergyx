@@ -8,6 +8,7 @@ import { Modal } from '@/components/system/Modal';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 
 interface CommunityEventItem {
   slug: string;
@@ -81,7 +82,7 @@ export const CommunityPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch('/api/community')
+    fetch(apiUrl('/api/community'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { events?: CommunityEventItem[]; articles?: ArticleItem[] } | null) => {
         if (data?.events && data.events.length > 0) setEvents(data.events);
@@ -110,7 +111,7 @@ export const CommunityPage: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/community/register', {
+      const res = await fetch(apiUrl('/api/community/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed.data),

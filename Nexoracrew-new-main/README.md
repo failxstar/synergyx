@@ -74,20 +74,27 @@ By default `STORAGE_PROVIDER=local` writes magic-byte-verified files with UUID n
 ### WhatsApp Link
 Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919597646460`). Leave empty to hide WhatsApp links automatically.
 
-## Deployment
+## Deployment (Two Separate Vercel Projects: Client + Server)
 
-### Full-Stack on Vercel (`vercel.json` + `/api`)
-1. In **Vercel Project Settings → General → Root Directory**, set **Root Directory** to `Nexoracrew-new-main` (the monorepo root containing `package.json`, `vercel.json`, `api/`, `client/`, and `server/` — **not** `Nexoracrew-new-main/server`).
-2. `vercel.json` builds all workspaces (`npm run build`), serves `client/dist`, and routes `/api/*` through `api/[...path].ts` -> `server/dist/vercel.js`.
-3. Add required Environment Variables in Vercel:
+### 1. Backend Project (`Nexoracrew-new-main/server`)
+1. Import the repo into Vercel and set **Root Directory** to `Nexoracrew-new-main/server`.
+2. In **Settings → Build & Development**, ensure **Include source files outside of the Root Directory in the Build Step** is **enabled** (required so `../packages/shared` and workspace root install work). `server/vercel.json` handles `installCommand` and `buildCommand` automatically.
+3. Set Environment Variables on the Server project:
    - `NODE_ENV=production`
-   - `MONGODB_URI` (MongoDB Atlas connection string)
+   - `MONGODB_URI` (MongoDB Atlas URI)
    - `JWT_ACCESS_SECRET` & `JWT_REFRESH_SECRET` (32+ random chars each)
-   - Optional: `GEMINI_API_KEY`, `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_NOTIFICATION_EMAIL`, `CLOUDINARY_*` (`STORAGE_PROVIDER=cloudinary`), `VITE_WHATSAPP_NUMBER`, `VITE_SITE_URL`.
+   - `CORS_ORIGINS` = `https://your-client-project.vercel.app` (your deployed Client URL)
+   - `COOKIE_SAME_SITE=auto` (automatically sets `SameSite=None; Secure` for cross-origin Vercel cookies)
+   - Optional: `GEMINI_API_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_NOTIFICATION_EMAIL`, `TURNSTILE_SECRET_KEY`, `STORAGE_PROVIDER=cloudinary` + `CLOUDINARY_*`.
 
-### Separate Frontend (Vercel) + Backend (Node Host)
-- **Frontend (`client/dist`) on Vercel**:
-  - Root Directory: `Nexoracrew-new-main`, Build Command: `npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/client run build`, Output Directory: `client/dist`.
-- **Backend (`server/dist`) on Render / Railway / Fly.io / VPS**:
-  - Build command: `npm --workspace=@nexoracrew/shared run build && npm --workspace=@nexoracrew/server run build`
-  - Start command: `node server/dist/index.js`
+### 2. Frontend Project (`Nexoracrew-new-main/client`)
+1. Import the same repo as a second Vercel project and set **Root Directory** to `Nexoracrew-new-main/client`.
+2. Enable **Include source files outside of the Root Directory in the Build Step** (`client/vercel.json` installs from workspace root, builds `@nexoracrew/shared` + `@nexoracrew/client`, and outputs `dist`).
+3. Set Environment Variables on the Client project:
+   - `VITE_API_URL` = `https://your-server-project.vercel.app` (no trailing slash)
+   - `VITE_SITE_URL` = `https://your-client-project.vercel.app`
+   - Optional: `VITE_TURNSTILE_SITE_KEY`, `VITE_WHATSAPP_NUMBER`.
+
+### Alternative: Single Full-Stack Vercel Project (`Nexoracrew-new-main`) or Node Host
+- For a single Vercel project, set **Root Directory** to `Nexoracrew-new-main` (`vercel.json` + `api/[...path].ts` serve both `client/dist` and `/api/*`).
+- For a standalone Node host (Render / Railway / Fly.io), build `shared` + `server` and start `node server/dist/index.js`.

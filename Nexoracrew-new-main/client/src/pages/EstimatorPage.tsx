@@ -11,6 +11,7 @@ import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 
 export const EstimatorPage: React.FC = () => {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ export const EstimatorPage: React.FC = () => {
   });
 
   useEffect(() => {
-    fetch('/api/pricing')
+    fetch(apiUrl('/api/pricing'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { rules?: PricingRules } | null) => {
         if (data?.rules) setRules(data.rules);

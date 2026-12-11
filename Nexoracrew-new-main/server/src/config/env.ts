@@ -46,6 +46,7 @@ const EnvSchema = z.object({
   S3_PUBLIC_BASE_URL: z.string().optional().default(''),
   ADMIN_SEED_EMAIL: z.string().optional().default(''),
   ADMIN_SEED_PASSWORD: z.string().optional().default(''),
+  COOKIE_SAME_SITE: z.enum(['lax', 'none', 'auto']).optional().default('auto'),
 });
 
 const parsed = EnvSchema.parse(process.env);
@@ -69,18 +70,29 @@ const vercelOrigins = [
     : '',
 ].filter(Boolean);
 
+const normalizedCorsOrigins = Array.from(
+  new Set([
+    ...parsed.CORS_ORIGINS.split(',')
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
+    ...vercelOrigins,
+  ])
+);
+
+const resolvedCookieSameSite: 'lax' | 'none' =
+  parsed.COOKIE_SAME_SITE === 'auto'
+    ? parsed.NODE_ENV === 'production' &&
+      normalizedCorsOrigins.some((o) => o.startsWith('https://'))
+      ? 'none'
+      : 'lax'
+    : parsed.COOKIE_SAME_SITE;
+
 export const env = {
   ...parsed,
   isProd: parsed.NODE_ENV === 'production',
   isTest: parsed.NODE_ENV === 'test',
-  corsOrigins: Array.from(
-    new Set([
-      ...parsed.CORS_ORIGINS.split(',')
-        .map((o) => o.trim())
-        .filter(Boolean),
-      ...vercelOrigins,
-    ])
-  ),
+  cookieSameSite: resolvedCookieSameSite,
+  corsOrigins: normalizedCorsOrigins,
   jwtAccessSecret:
     parsed.JWT_ACCESS_SECRET || 'dev-only-access-secret-change-in-production-32chars',
   jwtRefreshSecret:

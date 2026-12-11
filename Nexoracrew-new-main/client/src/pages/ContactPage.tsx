@@ -17,6 +17,7 @@ import { FormField } from '@/components/system/FormField';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 
 type EstimateSnapshot = z.infer<typeof EstimateSnapshotSchema>;
 
@@ -85,7 +86,7 @@ export const ContactPage: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/enquiries', {
+      const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed.data),

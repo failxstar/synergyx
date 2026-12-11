@@ -13,6 +13,7 @@ import {
 import type { AiProjectBrief } from '@nexoracrew/shared';
 import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/system/Button';
+import { apiUrl } from '@/utils/api';
 
 interface ChatTurn {
   role: 'user' | 'model';
@@ -67,7 +68,7 @@ export const NexoraConsultant: React.FC = () => {
     setSaveError(null);
 
     try {
-      const res = await fetch('/api/ai/chat', {
+      const res = await fetch(apiUrl('/api/ai/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -120,7 +121,7 @@ export const NexoraConsultant: React.FC = () => {
     setSavingBrief(true);
     setSaveError(null);
     try {
-      const res = await fetch('/api/enquiries', {
+      const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

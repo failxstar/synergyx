@@ -42,8 +42,8 @@ export function verifyRefreshToken(token: string): AuthTokenPayload {
 export function setAuthCookies(res: Response, accessToken: string, refreshToken: string): void {
   const baseOptions = {
     httpOnly: true,
-    secure: env.isProd,
-    sameSite: 'lax' as const,
+    secure: env.isProd || env.cookieSameSite === 'none',
+    sameSite: env.cookieSameSite,
     path: '/',
   };
 
@@ -61,8 +61,8 @@ export function setAuthCookies(res: Response, accessToken: string, refreshToken:
 export function clearAuthCookies(res: Response): void {
   const options = {
     httpOnly: true,
-    secure: env.isProd,
-    sameSite: 'lax' as const,
+    secure: env.isProd || env.cookieSameSite === 'none',
+    sameSite: env.cookieSameSite,
     path: '/',
   };
   res.clearCookie(ACCESS_COOKIE_NAME, options);

@@ -6,6 +6,7 @@ import { FormField } from '@/components/system/FormField';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { apiUrl } from '@/utils/api';
 
 export const PortalLoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export const PortalLoginPage: React.FC = () => {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
