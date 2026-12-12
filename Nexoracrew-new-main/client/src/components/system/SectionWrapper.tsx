@@ -32,7 +32,7 @@ export const BuildConnector: React.FC<{ className?: string }> = ({ className }) 
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -41,16 +41,32 @@ export const BuildConnector: React.FC<{ className?: string }> = ({ className }) 
   return (
     <div ref={ref} aria-hidden="true" className={cn('flex justify-center py-2', className)}>
       <div className="relative flex flex-col items-center">
+        <div className="flex items-center gap-2">
+          <span
+            className={cn(
+              'h-px w-8 origin-right bg-gradient-to-l from-[var(--color-accent)] to-transparent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              active ? 'scale-x-100 opacity-55' : 'scale-x-0 opacity-0'
+            )}
+          />
+          <span
+            className={cn(
+              'flex h-3 w-3 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              active ? 'scale-100 opacity-100' : 'scale-50 opacity-30'
+            )}
+          >
+            <span className="h-1 w-1 rounded-full bg-[var(--color-accent)]" />
+          </span>
+          <span
+            className={cn(
+              'h-px w-8 origin-left bg-gradient-to-r from-[var(--color-accent)] to-transparent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              active ? 'scale-x-100 opacity-55' : 'scale-x-0 opacity-0'
+            )}
+          />
+        </div>
         <span
           className={cn(
-            'h-2.5 w-2.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            active ? 'scale-100 opacity-100' : 'scale-50 opacity-40'
-          )}
-        />
-        <span
-          className={cn(
-            'h-10 w-px origin-top bg-gradient-to-b from-[var(--color-accent)] to-transparent transition-transform duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            active ? 'scale-y-100 opacity-70' : 'scale-y-0 opacity-0'
+            'h-14 w-px origin-top bg-gradient-to-b from-[var(--color-accent)] via-[var(--color-accent-text)]/50 to-transparent transition-transform duration-700 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            active ? 'scale-y-100 opacity-85' : 'scale-y-0 opacity-0'
           )}
         />
       </div>
@@ -82,12 +98,17 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (
+          entries.some(
+            (entry) =>
+              entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92
+          )
+        ) {
           setHeaderVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -102,8 +123,8 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
             {(index || eyebrow) && (
               <div
                 className={cn(
-                  'mb-3 flex items-center gap-3 text-sm font-medium text-[var(--color-accent-text)] transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  headerVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
+                  'mb-3 flex items-center gap-3 text-sm font-medium text-[var(--color-accent-text)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  headerVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-3'
                 )}
               >
                 <div className="inline-flex items-center gap-2.5 shrink-0">
@@ -118,8 +139,8 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'hidden sm:block h-px w-16 origin-left bg-[var(--color-accent)] transition-transform duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                      headerVisible ? 'scale-x-100 opacity-45' : 'scale-x-0 opacity-0'
+                      'hidden sm:block h-px w-20 origin-left bg-[var(--color-accent)] transition-transform duration-700 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      headerVisible ? 'scale-x-100 opacity-55' : 'scale-x-0 opacity-0'
                     )}
                   />
                 )}
@@ -131,8 +152,8 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
               ) : (
                 <h2
                   className={cn(
-                    'type-h2 font-bold text-[var(--color-fg)] transition-[opacity,transform] duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                    headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                    'type-h2 font-bold text-[var(--color-fg)] transition-[opacity,transform] duration-[640ms] delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                    headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
                   )}
                 >
                   {title}
@@ -141,8 +162,8 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
             {subtitle && (
               <p
                 className={cn(
-                  'mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch] transition-[opacity,transform] duration-500 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                  'mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch] transition-[opacity,transform] duration-[640ms] delay-150 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                 )}
               >
                 {subtitle}

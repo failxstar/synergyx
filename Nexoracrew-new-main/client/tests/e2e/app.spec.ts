@@ -298,6 +298,19 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     // Hero scroll cue links cleanly to #studio
     await expect(page.locator('a[href="#studio"]')).toBeVisible();
 
+    // Real scroll activates section transitions & scroll parallax transforms
+    await page.locator('#services').scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, -180));
+    await page.waitForTimeout(250);
+    const hasScrollTransform = await page.evaluate(() => {
+      const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-stage]'));
+      return (
+        stages.length >= 4 &&
+        stages.some((el) => el.style.transform.includes('translate3d'))
+      );
+    });
+    expect(hasScrollTransform).toBe(true);
+
     // Pinned Featured Work stage switches preview cleanly
     await page.getByRole('button', { name: 'Switch stage preview to SYS-02' }).click();
     await expect(page.getByText('SYS-02 — ACTIVE PREVIEW')).toBeVisible();

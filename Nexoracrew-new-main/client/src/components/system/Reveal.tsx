@@ -30,12 +30,17 @@ export const Reveal: React.FC<RevealProps> = ({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (
+          entries.some(
+            (entry) =>
+              entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92
+          )
+        ) {
           setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
 
     observer.observe(node);
@@ -44,14 +49,14 @@ export const Reveal: React.FC<RevealProps> = ({
 
   const hiddenClass =
     variant === 'wipe'
-      ? 'opacity-0 translate-x-2'
+      ? 'opacity-0 translate-x-4'
       : variant === 'slide-left'
-        ? 'opacity-0 translate-x-3'
+        ? 'opacity-0 translate-x-5'
         : variant === 'scale'
-          ? 'opacity-0 scale-[0.97]'
+          ? 'opacity-0 scale-[0.94] translate-y-4'
           : variant === 'fade'
             ? 'opacity-0'
-            : 'opacity-0 translate-y-4';
+            : 'opacity-0 translate-y-8';
 
   const shownClass = 'opacity-100 translate-x-0 translate-y-0 scale-100';
 
@@ -60,7 +65,7 @@ export const Reveal: React.FC<RevealProps> = ({
       ref={ref}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={cn(
-        'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'transition-[opacity,transform] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
         visible ? shownClass : hiddenClass,
         className
       )}

@@ -36,21 +36,42 @@ function canUseWebGL(): boolean {
 export const HeroSection: React.FC = () => {
   const [enableCanvas, setEnableCanvas] = useState(false);
   const bgParallaxRef = useRef<HTMLDivElement>(null);
+  const fgParallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
     let rafId = 0;
-    const viewportHeight = window.innerHeight || 800;
 
     const updateParallax = () => {
       rafId = 0;
-      const el = bgParallaxRef.current;
-      if (!el) return;
+      const bg = bgParallaxRef.current;
+      const fg = fgParallaxRef.current;
       const scrollY = window.scrollY;
-      if (scrollY > viewportHeight * 1.25) return;
+      const viewportHeight = window.innerHeight || 800;
+
+      if (scrollY <= 1) {
+        if (bg) {
+          bg.style.transform = '';
+          bg.style.opacity = '';
+        }
+        if (fg) {
+          fg.style.transform = '';
+          fg.style.opacity = '';
+        }
+        return;
+      }
+
+      if (scrollY > viewportHeight * 1.35) return;
       const ratio = Math.min(1, Math.max(0, scrollY / viewportHeight));
-      el.style.transform = `translate3d(0, ${Math.round(ratio * 52)}px, 0)`;
-      el.style.opacity = String(1 - ratio * 0.6);
+
+      if (bg) {
+        bg.style.transform = `translate3d(0, ${Math.round(ratio * 88)}px, 0) scale(${1 + ratio * 0.07})`;
+        bg.style.opacity = String(1 - ratio * 0.7);
+      }
+      if (fg) {
+        fg.style.transform = `translate3d(0, ${Math.round(ratio * -36)}px, 0)`;
+        fg.style.opacity = String(Math.max(0.18, 1 - ratio * 0.85));
+      }
     };
 
     const onScroll = () => {
@@ -137,7 +158,10 @@ export const HeroSection: React.FC = () => {
         Interactive architectural node diagram assembling into the INSYRAA mark.
       </span>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div
+        ref={fgParallaxRef}
+        className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+      >
         <div className="max-w-4xl">
           <div className="hero-reveal stagger-1 mb-6 flex flex-wrap items-center gap-3">
             <span className="text-sm font-medium text-[var(--color-fg-muted)]">
