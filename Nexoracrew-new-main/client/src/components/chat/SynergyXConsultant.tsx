@@ -89,7 +89,7 @@ export const SynergyXConsultant: React.FC = () => {
           ...prev,
           {
             role: 'model',
-            text: data.error || 'Unable to process chat request right now.',
+            text: data.error || 'Could not process the request. Try again in a moment.',
             isError: true,
           },
         ]);
@@ -108,7 +108,7 @@ export const SynergyXConsultant: React.FC = () => {
         ...prev,
         {
           role: 'model',
-          text: 'Network error reaching the studio AI consultant. You can reach us directly via email or the Contact page.',
+          text: 'Connection failed. Reach us directly by email or on the Contact page.',
           isError: true,
         },
       ]);
@@ -139,12 +139,12 @@ export const SynergyXConsultant: React.FC = () => {
 
       const data = (await res.json()) as { referenceId?: string; error?: string };
       if (!res.ok || !data.referenceId) {
-        setSaveError(data.error || 'Could not submit brief. Please use /contact.');
+        setSaveError(data.error || 'Could not save brief. Use the Contact form instead.');
       } else {
         setSavedReference(data.referenceId);
       }
     } catch {
-      setSaveError('Network error saving brief. Please use /contact.');
+      setSaveError('Connection error while saving brief. Use the Contact form instead.');
     } finally {
       setSavingBrief(false);
     }
@@ -156,19 +156,20 @@ export const SynergyXConsultant: React.FC = () => {
         <div
           role="dialog"
           aria-label="SynergyX AI Consultant"
-          className="glass-overlay mb-3 flex h-[min(540px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-slate-900/15 shadow-2xl"
+          className="glass-overlay mb-3 flex h-[min(540px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)]"
+          style={{ boxShadow: 'var(--color-shadow-overlay)' }}
         >
-          <div className="flex items-center justify-between border-b border-slate-900/10 bg-white px-4 py-3.5">
+          <div className="flex items-center justify-between border-b border-[var(--color-divider)] bg-[var(--color-surface)] px-4 py-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-electric/12 text-electric">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="font-display text-sm font-bold text-offwhite">
+                <h2 className="font-display text-sm font-bold text-[var(--color-fg)]">
                   SynergyX AI Consultant
                 </h2>
-                <p className="text-[11px] text-slate-muted">
-                  Studio discovery &amp; brief assistant
+                <p className="text-xs text-[var(--color-fg-subtle)]">
+                  Project discovery &amp; brief builder
                 </p>
               </div>
             </div>
@@ -176,13 +177,13 @@ export const SynergyXConsultant: React.FC = () => {
               type="button"
               aria-label="Minimize AI Consultant"
               onClick={() => setIsOpen(false)}
-              className="rounded-lg p-1.5 text-slate-copy hover:bg-slate-900/8 hover:text-offwhite"
+              className="rounded-lg p-2 text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
             >
               <Minimize2 className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto bg-midnight/50 p-4 space-y-3">
+          <div className="flex-1 overflow-y-auto bg-[var(--color-bg)] p-4 space-y-3">
             {turns.map((turn, idx) => (
               <div
                 key={idx}
@@ -191,18 +192,18 @@ export const SynergyXConsultant: React.FC = () => {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     turn.role === 'user'
-                      ? 'bg-[#12212e] text-white rounded-tr-sm'
+                      ? 'bg-[var(--color-accent)] text-white rounded-tr-sm'
                       : turn.isError
-                        ? 'border border-red-700/25 bg-red-50 text-red-700 rounded-tl-sm'
-                        : 'border border-slate-900/12 bg-white text-offwhite rounded-tl-sm shadow-xs'
+                        ? 'border border-[var(--color-badge-err-bd)] bg-[var(--color-badge-err-bg)] text-[var(--color-accent-warm)] rounded-tl-sm'
+                        : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg)] rounded-tl-sm'
                   }`}
                 >
                   {turn.text}
                 </div>
 
                 {turn.brief && (
-                  <div className="mt-2 w-full rounded-xl border border-electric/30 bg-white p-3.5 text-xs space-y-1.5 shadow-sm">
-                    <p className="font-mono uppercase tracking-wider text-electric font-semibold">
+                  <div className="mt-2 w-full rounded-xl border border-[var(--color-badge-active-bd)] bg-[var(--color-surface)] p-3.5 text-xs space-y-1.5">
+                    <p className="uppercase tracking-wider text-[var(--color-accent-text)] font-semibold">
                       Project Brief Ready for Review
                     </p>
                     <p>
@@ -223,16 +224,18 @@ export const SynergyXConsultant: React.FC = () => {
                     <p>
                       <strong>Timeline:</strong> {turn.brief.timeline}
                     </p>
-                    <p className="text-slate-copy pt-1">{turn.brief.summary}</p>
+                    <p className="text-[var(--color-fg-muted)] pt-1">{turn.brief.summary}</p>
 
                     {savedReference ? (
-                      <div className="mt-2 flex items-center gap-2 rounded-lg border border-emerald-700/25 bg-emerald-50 p-2 text-emerald-800">
+                      <div className="mt-2 flex items-center gap-2 rounded-lg border border-[var(--color-badge-live-bd)] bg-[var(--color-badge-live-bg)] p-2 text-[var(--color-badge-live-fg)]">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
                         <span>Saved as enquiry {savedReference}</span>
                       </div>
                     ) : (
                       <div className="pt-2">
-                        {saveError && <p className="text-red-700 mb-1.5">{saveError}</p>}
+                        {saveError && (
+                          <p className="text-[var(--color-accent-warm)] mb-1.5">{saveError}</p>
+                        )}
                         <Button
                           size="sm"
                           variant="primary"
@@ -251,8 +254,8 @@ export const SynergyXConsultant: React.FC = () => {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="rounded-xl border border-slate-900/12 bg-white px-3 py-2">
-                  <Loader2 className="h-4 w-4 animate-spin text-electric" />
+                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent-text)]" />
                 </div>
               </div>
             )}
@@ -260,7 +263,7 @@ export const SynergyXConsultant: React.FC = () => {
           </div>
 
           {turns.length === 1 && (
-            <div className="border-t border-slate-900/10 bg-midnight px-3 py-2 flex flex-wrap gap-1.5">
+            <div className="border-t border-[var(--color-divider)] bg-[var(--color-surface-elevated)] px-3 py-2 flex flex-wrap gap-1.5">
               {[
                 'What services do you offer?',
                 'Help me scope a project',
@@ -270,7 +273,7 @@ export const SynergyXConsultant: React.FC = () => {
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="rounded-lg border border-slate-900/12 bg-white px-2.5 py-1 text-[11px] text-slate-copy hover:border-electric/50 hover:text-offwhite cursor-pointer"
+                  className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1 text-xs text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -278,7 +281,7 @@ export const SynergyXConsultant: React.FC = () => {
             </div>
           )}
 
-          <div className="border-t border-slate-900/10 bg-white p-3 space-y-2">
+          <div className="border-t border-[var(--color-divider)] bg-[var(--color-surface)] p-3 space-y-2">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -292,24 +295,24 @@ export const SynergyXConsultant: React.FC = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about services or scope a build..."
                 aria-label="Message SynergyX AI Consultant"
-                className="flex-1 rounded-xl border border-slate-900/15 bg-midnight/40 px-3 py-2 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric focus:outline-none"
+                className="flex-1 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Send message"
                 disabled={isLoading || !input.trim()}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#12212e] text-white hover:bg-electric disabled:opacity-50"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-[11px] text-slate-muted px-1">
+            <div className="flex items-center justify-between text-xs text-[var(--color-fg-subtle)] px-1">
               <span>Talk to a human:</span>
               <div className="flex items-center gap-3">
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="inline-flex items-center gap-1 hover:text-offwhite"
+                  className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
                 >
                   <Mail className="h-3 w-3" /> Email
                 </a>
@@ -318,7 +321,7 @@ export const SynergyXConsultant: React.FC = () => {
                     href={`https://wa.me/${cleanWhatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-offwhite"
+                    className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
                   >
                     <MessageCircle className="h-3 w-3" /> WhatsApp
                   </a>
@@ -333,7 +336,8 @@ export const SynergyXConsultant: React.FC = () => {
         type="button"
         aria-label={isOpen ? 'Close SynergyX AI Consultant' : 'Open SynergyX AI Consultant'}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex h-14 w-14 items-center justify-center rounded-full border border-[#12212e] bg-[#12212e] text-white shadow-[0_12px_28px_rgba(18,33,46,0.28)] hover:bg-electric hover:border-electric transition-colors cursor-pointer"
+        className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer"
+        style={{ boxShadow: 'var(--color-shadow-nav-scrolled)' }}
       >
         {isOpen ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
       </button>

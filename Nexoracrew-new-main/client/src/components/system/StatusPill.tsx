@@ -9,36 +9,31 @@ interface StatusPillProps {
   className?: string;
 }
 
-const TONE_MAP: Record<StatusTone, { dot: string; text: string; border: string; bg: string }> = {
+const TONE_MAP: Record<StatusTone, { dot: string; styleClass: string }> = {
   live: {
-    dot: 'bg-status-live',
-    text: 'text-emerald-800',
-    border: 'border-emerald-700/25',
-    bg: 'bg-emerald-50',
+    dot: 'bg-[var(--color-status-live)]',
+    styleClass:
+      'bg-[var(--color-badge-live-bg)] text-[var(--color-badge-live-fg)] border-[var(--color-badge-live-bd)]',
   },
   active: {
-    dot: 'bg-electric',
-    text: 'text-electric',
-    border: 'border-electric/25',
-    bg: 'bg-electric/8',
+    dot: 'bg-[var(--color-accent)]',
+    styleClass:
+      'bg-[var(--color-badge-active-bg)] text-[var(--color-badge-active-fg)] border-[var(--color-badge-active-bd)]',
   },
   beta: {
-    dot: 'bg-status-warn',
-    text: 'text-amber-800',
-    border: 'border-amber-700/25',
-    bg: 'bg-amber-50',
+    dot: 'bg-[var(--color-accent-warm)]',
+    styleClass:
+      'bg-[var(--color-badge-warn-bg)] text-[var(--color-badge-warn-fg)] border-[var(--color-badge-warn-bd)]',
   },
   warn: {
-    dot: 'bg-status-error',
-    text: 'text-red-800',
-    border: 'border-red-700/25',
-    bg: 'bg-red-50',
+    dot: 'bg-[var(--color-status-error)]',
+    styleClass:
+      'bg-[var(--color-badge-err-bg)] text-[var(--color-badge-err-fg)] border-[var(--color-badge-err-bd)]',
   },
   neutral: {
-    dot: 'bg-slate-muted',
-    text: 'text-slate-copy',
-    border: 'border-slate-900/15',
-    bg: 'bg-slate-900/5',
+    dot: 'bg-[var(--color-fg-subtle)]',
+    styleClass:
+      'bg-[var(--color-surface-elevated)] text-[var(--color-fg-muted)] border-[var(--color-border)]',
   },
 };
 
@@ -47,10 +42,8 @@ export const StatusPill: React.FC<StatusPillProps> = ({ label, tone = 'active', 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider',
-        styles.border,
-        styles.bg,
-        styles.text,
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.05em]',
+        styles.styleClass,
         className
       )}
     >

@@ -77,7 +77,8 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
         type="button"
         aria-label="Close detail drawer"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs cursor-pointer"
+        className="fixed inset-0 backdrop-blur-xs cursor-pointer"
+        style={{ backgroundColor: 'var(--color-backdrop)' }}
       />
 
       <div
@@ -86,19 +87,18 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
         aria-modal="true"
         aria-labelledby="admin-drawer-title"
         tabIndex={-1}
-        className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-slate-900/15 bg-white shadow-[-20px_0_60px_rgba(18,33,46,0.18)] focus:outline-none"
+        className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-[var(--color-border-strong)] bg-[var(--color-surface)] focus:outline-none"
+        style={{ boxShadow: 'var(--color-shadow-overlay)' }}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-900/12 bg-midnight px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-divider)] bg-[var(--color-bg)] px-6 py-5">
           <div className="min-w-0">
             {subtitle && (
-              <p className="font-mono text-xs uppercase tracking-wider text-electric mb-1">
-                {subtitle}
-              </p>
+              <p className="text-xs font-medium text-[var(--color-accent-text)] mb-1">{subtitle}</p>
             )}
             <div className="flex flex-wrap items-center gap-2.5">
               <h2
                 id="admin-drawer-title"
-                className="font-display text-lg font-bold text-offwhite break-words"
+                className="font-display text-lg font-bold text-[var(--color-fg)] break-words"
               >
                 {title}
               </h2>
@@ -110,7 +110,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
             type="button"
             aria-label="Dismiss details drawer"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-900/15 bg-white text-slate-copy hover:border-electric/50 hover:text-offwhite cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

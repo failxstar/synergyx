@@ -16,7 +16,6 @@ export const AboutPage: React.FC = () => {
         breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
       <SectionWrapper
-        index="STUDIO // ABOUT"
         eyebrow="Who We Are"
         title="Engineering meaningful products from campus incubation to production."
         subtitle={SITE_CONFIG.brand.positioning}
@@ -35,28 +34,26 @@ export const AboutPage: React.FC = () => {
             const Icon = stat.icon;
             return (
               <ModuleCard key={stat.label}>
-                <Icon className="h-5 w-5 text-electric mb-3" />
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-muted">
-                  {stat.label}
-                </p>
-                <p className="text-lg font-bold text-offwhite mt-1">{stat.value}</p>
+                <Icon className="h-5 w-5 text-[var(--color-accent-text)] mb-3" />
+                <p className="text-xs font-medium text-[var(--color-fg-subtle)]">{stat.label}</p>
+                <p className="text-lg font-bold text-[var(--color-fg)] mt-1">{stat.value}</p>
               </ModuleCard>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-          <ModuleCard code="MISSION">
-            <h2 className="type-h3 font-bold text-offwhite mb-3">Our Mission</h2>
-            <p className="text-sm md:text-base text-slate-copy leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+          <ModuleCard variant="none">
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Mission</h2>
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
               To empower businesses and institutions with accessible, scalable, and thoughtfully
               engineered digital systems—bridging academic engineering with production software
               discipline.
             </p>
           </ModuleCard>
-          <ModuleCard code="VISION">
-            <h2 className="type-h3 font-bold text-offwhite mb-3">Our Vision</h2>
-            <p className="text-sm md:text-base text-slate-copy leading-relaxed">
+          <ModuleCard variant="none">
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Vision</h2>
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
               To grow a trusted, student-founded studio recognized for practical AI integration,
               clean full-stack architecture, and cohesive product design.
             </p>
@@ -64,37 +61,38 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="mb-14">
-          <ModuleCard code="STUDIO // AT A GLANCE">
+          <ModuleCard code="Studio at a Glance">
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
+                <dt className="text-xs font-medium text-[var(--color-accent-text)]">
                   Core Offerings
                 </dt>
-                <dd className="mt-1 text-slate-copy">
+                <dd className="mt-1 text-[var(--color-fg-muted)]">
                   {SITE_CONFIG.services.length} engineering, AI, design, SEO, cloud &amp; print
                   modules
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
-                  Incubation
-                </dt>
-                <dd className="mt-1 text-slate-copy">{SITE_CONFIG.origin.campusLocation}</dd>
+                <dt className="text-xs font-medium text-[var(--color-accent-text)]">Incubation</dt>
+                <dd className="mt-1 text-[var(--color-fg-muted)]">
+                  {SITE_CONFIG.origin.campusLocation}
+                </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
+                <dt className="text-xs font-medium text-[var(--color-accent-text)]">
                   Project Estimation
                 </dt>
-                <dd className="mt-1 text-slate-copy">
+                <dd className="mt-1 text-[var(--color-fg-muted)]">
                   Interactive range on /estimator; formal quote after brief review
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
+                <dt className="text-xs font-medium text-[var(--color-accent-text)]">
                   Direct Contact
                 </dt>
-                <dd className="mt-1 text-slate-copy break-all">
-                  {SITE_CONFIG.contact.email} • {SITE_CONFIG.contact.phone}
+                <dd className="mt-1 text-[var(--color-fg-muted)] break-all">
+                  <div>{SITE_CONFIG.contact.email}</div>
+                  <div>{SITE_CONFIG.contact.phone}</div>
                 </dd>
               </div>
             </dl>
@@ -102,14 +100,14 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="mb-14">
-          <h2 className="type-h3 font-bold text-offwhite mb-5">
+          <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-5">
             Collaborators &amp; Institutional Support
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {SITE_CONFIG.collaborators.map((collab) => (
-              <ModuleCard key={collab.name}>
-                <p className="font-display font-bold text-offwhite">{collab.name}</p>
-                <p className="text-xs text-slate-muted mt-1">{collab.domain}</p>
+              <ModuleCard key={collab.name} variant="none">
+                <p className="font-display font-bold text-[var(--color-fg)]">{collab.name}</p>
+                <p className="text-xs text-[var(--color-fg-subtle)] mt-1">{collab.domain}</p>
               </ModuleCard>
             ))}
           </div>

@@ -42,7 +42,6 @@ export const HeroSection: React.FC = () => {
     if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) return;
     if (!canUseWebGL()) return;
 
-    // Defer Three.js chunk hydration until idle so LCP paints uncontended
     const mountCanvas = () => setEnableCanvas(true);
     let idleId: number | undefined;
     let timerId: number | undefined;
@@ -63,30 +62,22 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
-  const lines = ['WE ENGINEER', "WHAT'S NEXT."];
-
   return (
     <section
-      className="relative min-h-[92vh] flex items-center border-b border-slate-900/12 overflow-hidden bg-midnight"
+      className="relative min-h-[90vh] flex items-center border-b border-[var(--color-border)] overflow-hidden bg-[var(--color-bg)]"
       style={{
         marginTop: 'calc(-1 * var(--sx-nav-h, 76px))',
         paddingTop: 'calc(var(--sx-nav-h, 76px) + 2rem)',
       }}
     >
-      {/* Static immediate-paint fallback architecture diagram */}
       <HeroBuildFallback />
 
-      {/* Subtle architectural gradient wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 h-[85%] w-[64%]"
-        style={{
-          background:
-            'radial-gradient(ellipse 52% 48% at 64% 40%, rgba(10, 111, 140, 0.09) 0%, rgba(71, 85, 105, 0.05) 42%, transparent 74%)',
-        }}
+        style={{ background: 'var(--color-hero-wash)' }}
       />
 
-      {/* Progressive idle-loaded 3D build node field on capable desktop viewports */}
       {enableCanvas && (
         <WebGLErrorBoundary>
           <Suspense fallback={null}>
@@ -95,10 +86,13 @@ export const HeroSection: React.FC = () => {
         </WebGLErrorBoundary>
       )}
 
-      {/* Left readability scrim so display headline contrasts crisply over 3D nodes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-midnight/95 via-midnight/75 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-3/4"
+        style={{
+          background:
+            'linear-gradient(90deg, var(--color-scrim-from) 0%, var(--color-scrim-via) 55%, transparent 100%)',
+        }}
       />
 
       <span className="sr-only">
@@ -107,42 +101,28 @@ export const HeroSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric">
-              00 // THE BUILD — DIGITAL INNOVATION STUDIO
+          <div className="hero-reveal stagger-1 mb-6 flex flex-wrap items-center gap-3">
+            <span className="text-sm font-medium text-[var(--color-fg-muted)]">
+              Digital Innovation Studio at JJ College of Engineering &amp; Technology
             </span>
             {SITE_CONFIG.brand.statusLine && (
               <StatusPill label={SITE_CONFIG.brand.statusLine} tone="live" />
             )}
           </div>
 
-          <h1 className="type-hero font-bold text-offwhite">
-            {lines.map((line, index) => (
-              <span
-                key={line}
-                className={`block hero-reveal ${index === 1 ? 'sx-stair-indent mt-1' : ''}`}
-                style={{ animationDelay: `${index * 90}ms` }}
-              >
-                {index === 1 ? (
-                  <span className="bg-gradient-to-r from-[#12212e] via-electric to-[#1e3a4c] bg-clip-text text-transparent">
-                    {line}
-                  </span>
-                ) : (
-                  line
-                )}
-              </span>
-            ))}
+          <h1 className="type-hero font-extrabold">
+            <span className="block hero-reveal stagger-2 text-[var(--color-fg)]">WE ENGINEER</span>
+            <span className="block hero-reveal stagger-3 sx-stair-indent mt-1 text-[var(--color-accent-text)]">
+              WHAT&apos;S NEXT.
+            </span>
           </h1>
 
           <div className="sx-stair-indent">
-            <p
-              className="type-body-lg mt-6 max-w-2xl text-slate-copy hero-reveal"
-              style={{ animationDelay: '180ms' }}
-            >
+            <p className="type-body-lg mt-6 text-[var(--color-fg-muted)] hero-reveal stagger-4">
               {SITE_CONFIG.brand.positioning}
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 hero-reveal stagger-5">
               <ButtonLink to="/contact" variant="primary" size="lg">
                 Start a Project
                 <ArrowRight className="h-4 w-4" />
@@ -152,7 +132,7 @@ export const HeroSection: React.FC = () => {
               </ButtonLink>
               <Link
                 to="/contact?mode=wizard"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline px-2 py-2"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline px-2 py-2"
               >
                 <Sparkles className="h-4 w-4" />
                 Guided Scope Wizard
@@ -160,22 +140,26 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-900/12 pt-6 text-xs font-mono text-slate-muted">
+          <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--color-divider)] pt-6 text-xs">
             <div>
-              <span className="block text-offwhite font-semibold">
+              <dt className="font-semibold text-[var(--color-fg)]">
                 {SITE_CONFIG.origin.registrationNote}
-              </span>
-              <span>Founded {SITE_CONFIG.origin.founded}</span>
+              </dt>
+              <dd className="text-[var(--color-fg-subtle)] mt-0.5">
+                Founded {SITE_CONFIG.origin.founded}
+              </dd>
             </div>
             <div>
-              <span className="block text-offwhite font-semibold">8 Core Modules</span>
-              <span>Web, AI, Design, Cloud &amp; Security</span>
+              <dt className="font-semibold text-[var(--color-fg)]">8 Focused Capabilities</dt>
+              <dd className="text-[var(--color-fg-subtle)] mt-0.5">
+                Web, AI, Design, Cloud &amp; Security
+              </dd>
             </div>
             <div>
-              <span className="block text-offwhite font-semibold">JJ College Incubation</span>
-              <span>Trichy, Tamil Nadu</span>
+              <dt className="font-semibold text-[var(--color-fg)]">Campus Incubated</dt>
+              <dd className="text-[var(--color-fg-subtle)] mt-0.5">Trichy, Tamil Nadu</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </section>

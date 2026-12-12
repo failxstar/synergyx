@@ -49,13 +49,12 @@ export const PortalDashboardPage: React.FC = () => {
         noindex
       />
       <SectionWrapper
-        index="PORTAL // DASHBOARD"
         eyebrow="Protected Scaffold"
         title="Client Project Workspace"
         subtitle="Phase 1 scaffold: authenticated shell, empty state, and backend schema models ready for Phase 2 build-out."
       >
         {loading ? (
-          <p className="text-sm text-slate-copy">Checking session...</p>
+          <p className="text-sm text-[var(--color-fg-muted)]">Checking session...</p>
         ) : (
           <div className="space-y-6">
             <div className="flex justify-end">
@@ -64,16 +63,16 @@ export const PortalDashboardPage: React.FC = () => {
               </Button>
             </div>
 
-            <ModuleCard code="WORKSPACE" status="EMPTY STATE" statusTone="neutral">
-              <h2 className="type-h3 font-bold text-offwhite mb-2">
+            <ModuleCard code="Workspace" status="Empty State" statusTone="neutral">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
                 No active client projects assigned
               </h2>
-              <p className="text-sm text-slate-copy mb-4">{data?.note}</p>
-              <div className="rounded-xl border border-slate-900/12 bg-midnight p-4 text-xs text-slate-copy">
-                <p className="font-mono uppercase text-electric-bright mb-2">
+              <p className="text-sm text-[var(--color-fg-muted)] mb-4">{data?.note}</p>
+              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 text-xs text-[var(--color-fg-muted)]">
+                <p className="font-semibold text-[var(--color-accent-text)] mb-2">
                   Phase 2 Backend Models Ready
                 </p>
-                <p>{data?.supportedModels.join(' • ')}</p>
+                <p>{data?.supportedModels.join(', ')}</p>
               </div>
             </ModuleCard>
           </div>

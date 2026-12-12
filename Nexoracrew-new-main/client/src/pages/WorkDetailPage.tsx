@@ -43,15 +43,14 @@ export const WorkDetailPage: React.FC = () => {
         jsonLd={workJsonLd}
       />
       <SectionWrapper
-        index={project.code}
-        eyebrow={`${project.category} • ${project.year}`}
+        eyebrow={`${project.category} (${project.year})`}
         title={project.title}
         subtitle={project.summary}
       >
         <div className="mb-8">
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm text-slate-copy hover:text-offwhite"
+            className="inline-flex items-center gap-2 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
           >
             <ArrowLeft className="h-4 w-4" />
             All Case Studies
@@ -60,43 +59,49 @@ export const WorkDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <ModuleCard code="SYSTEM PREVIEW">
+            <ModuleCard code="System Preview">
               <WorkMockupPreview slug={project.slug} category={project.category} />
             </ModuleCard>
-            <ModuleCard code="01 // PROBLEM" status={project.status} statusTone="live">
-              <p className="text-base text-slate-copy leading-relaxed">{project.problem}</p>
+            <ModuleCard code="01 Problem" status={project.status} statusTone="live">
+              <p className="text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                {project.problem}
+              </p>
             </ModuleCard>
 
-            <ModuleCard code="02 // SOLUTION">
-              <p className="text-base text-slate-copy leading-relaxed">{project.solution}</p>
+            <ModuleCard code="02 Solution">
+              <p className="text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                {project.solution}
+              </p>
             </ModuleCard>
 
-            <ModuleCard code="03 // REPORTED OUTCOME">
-              <p className="text-base text-offwhite leading-relaxed">{project.outcome}</p>
+            <ModuleCard code="03 Reported Outcome">
+              <p className="text-base text-[var(--color-fg)] leading-relaxed max-w-[65ch]">
+                {project.outcome}
+              </p>
             </ModuleCard>
           </div>
 
           <div className="space-y-6">
-            <ModuleCard code="STACK">
-              <h2 className="text-base font-bold text-offwhite mb-3">Technologies Used</h2>
+            <ModuleCard code="Stack">
+              <h2 className="text-base font-bold text-[var(--color-fg)] mb-3">Technologies Used</h2>
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-slate-900/15 bg-midnight px-3 py-1 font-mono text-xs text-offwhite"
+                    className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1 text-xs text-[var(--color-fg)]"
                   >
                     {item}
                   </span>
                 ))}
               </div>
               {(project.liveUrl || project.githubUrl) && (
-                <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-900/10 pt-4">
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--color-divider)] pt-4">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-electric-bright hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm text-[var(--color-accent-text)] hover:underline"
                     >
                       Live Site <ExternalLink className="h-4 w-4" />
                     </a>
@@ -106,7 +111,7 @@ export const WorkDetailPage: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-electric-bright hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm text-[var(--color-accent-text)] hover:underline"
                     >
                       GitHub Repo <Code2 className="h-4 w-4" />
                     </a>
@@ -115,9 +120,11 @@ export const WorkDetailPage: React.FC = () => {
               )}
             </ModuleCard>
 
-            <ModuleCard code="NEXT">
-              <h2 className="text-base font-bold text-offwhite mb-2">Planning a similar build?</h2>
-              <p className="text-sm text-slate-copy mb-5">
+            <ModuleCard variant="primary" interactive>
+              <h2 className="text-base font-bold text-[var(--color-fg)] mb-2">
+                Planning a similar build?
+              </h2>
+              <p className="text-sm text-[var(--color-fg-muted)] mb-5">
                 Start an enquiry or compute an indicative range with our project estimator.
               </p>
               <ButtonLink to="/contact" variant="primary" className="w-full">

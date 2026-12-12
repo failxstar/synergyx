@@ -73,20 +73,18 @@ export const EstimatorPage: React.FC = () => {
         path="/estimator"
       />
       <SectionWrapper
-        index="CALC // 01"
         eyebrow="Scope & Budget Estimator"
         title="Calculate an indicative build range."
         subtitle="Configure project modules below to preview an itemized indicative breakdown before requesting a formal quotation."
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Controls */}
           <div className="lg:col-span-2 space-y-6">
-            <ModuleCard code="CONFIGURATION">
+            <ModuleCard code="Configuration">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label
                     htmlFor="est-type"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
                     Project / Website Type
                   </label>
@@ -99,7 +97,7 @@ export const EstimatorPage: React.FC = () => {
                         websiteType: e.target.value as EstimatorInput['websiteType'],
                       })
                     }
-                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fg)]"
                   >
                     <option value="landing">Landing / Campaign Site</option>
                     <option value="corporate">Multi-Page Studio / Business Site</option>
@@ -112,7 +110,7 @@ export const EstimatorPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="est-design"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
                     Design Complexity
                   </label>
@@ -125,7 +123,7 @@ export const EstimatorPage: React.FC = () => {
                         designComplexity: e.target.value as EstimatorInput['designComplexity'],
                       })
                     }
-                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fg)]"
                   >
                     <option value="clean_modular">Clean Modular System (1.0x)</option>
                     <option value="custom_interactive">
@@ -138,10 +136,10 @@ export const EstimatorPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="est-pages"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
                     Estimated Pages / Screens:{' '}
-                    <strong className="text-offwhite">{input.pages}</strong>
+                    <strong className="text-[var(--color-accent-text)]">{input.pages}</strong>
                   </label>
                   <input
                     id="est-pages"
@@ -150,17 +148,19 @@ export const EstimatorPage: React.FC = () => {
                     max={40}
                     value={input.pages}
                     onChange={(e) => setInput({ ...input, pages: Number(e.target.value) })}
-                    className="w-full accent-electric"
+                    className="w-full accent-[var(--color-accent)]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="est-integrations"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
                     External Integrations (APIs, Payment, CRM):{' '}
-                    <strong className="text-offwhite">{input.integrationsCount}</strong>
+                    <strong className="text-[var(--color-accent-text)]">
+                      {input.integrationsCount}
+                    </strong>
                   </label>
                   <input
                     id="est-integrations"
@@ -171,14 +171,14 @@ export const EstimatorPage: React.FC = () => {
                     onChange={(e) =>
                       setInput({ ...input, integrationsCount: Number(e.target.value) })
                     }
-                    className="w-full accent-electric"
+                    className="w-full accent-[var(--color-accent)]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="est-ai"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
                     AI Functionality
                   </label>
@@ -191,7 +191,7 @@ export const EstimatorPage: React.FC = () => {
                         aiFunctionality: e.target.value as EstimatorInput['aiFunctionality'],
                       })
                     }
-                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fg)]"
                   >
                     <option value="none">None</option>
                     <option value="assistant">Grounded AI Chat Assistant</option>
@@ -201,13 +201,13 @@ export const EstimatorPage: React.FC = () => {
 
                 <div>
                   <label
-                    htmlFor="est-maint"
-                    className="block text-sm font-medium text-slate-copy mb-2"
+                    htmlFor="est-maintenance"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-2"
                   >
-                    Ongoing Maintenance Plan
+                    Ongoing Care
                   </label>
                   <select
-                    id="est-maint"
+                    id="est-maintenance"
                     value={input.maintenance}
                     onChange={(e) =>
                       setInput({
@@ -215,7 +215,7 @@ export const EstimatorPage: React.FC = () => {
                         maintenance: e.target.value as EstimatorInput['maintenance'],
                       })
                     }
-                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fg)]"
                   >
                     <option value="none">None (Handover Only)</option>
                     <option value="monthly_standard">Monthly Standard Care</option>
@@ -224,7 +224,7 @@ export const EstimatorPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-slate-900/10 pt-5">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-[var(--color-divider)] pt-5">
                 {[
                   { key: 'authentication' as const, label: 'Authentication & Roles' },
                   { key: 'adminDashboard' as const, label: 'Admin Dashboard' },
@@ -232,13 +232,13 @@ export const EstimatorPage: React.FC = () => {
                 ].map((toggle) => (
                   <label
                     key={toggle.key}
-                    className="flex items-center gap-3 rounded-xl border border-slate-900/12 bg-midnight px-4 py-3 text-sm text-offwhite cursor-pointer"
+                    className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm text-[var(--color-fg)] cursor-pointer"
                   >
                     <input
                       type="checkbox"
                       checked={input[toggle.key]}
                       onChange={(e) => setInput({ ...input, [toggle.key]: e.target.checked })}
-                      className="h-4 w-4 accent-electric"
+                      className="h-4 w-4 accent-[var(--color-accent)]"
                     />
                     <span>{toggle.label}</span>
                   </label>
@@ -247,19 +247,22 @@ export const EstimatorPage: React.FC = () => {
             </ModuleCard>
           </div>
 
-          {/* Output */}
           <div className="space-y-5">
-            <ModuleCard code="ESTIMATE" status="INDICATIVE" statusTone="beta">
+            <ModuleCard variant="primary" code="Estimate" status="Indicative" statusTone="beta">
               <div className="mb-4 flex items-center justify-between">
-                <span className="text-xs font-mono text-slate-muted">DISPLAY CURRENCY</span>
-                <div className="inline-flex rounded-lg border border-slate-900/15 bg-midnight p-0.5 text-xs">
+                <span className="text-xs font-medium text-[var(--color-fg-subtle)]">
+                  Display Currency
+                </span>
+                <div className="inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-0.5 text-xs">
                   {(['INR', 'USD'] as const).map((curr) => (
                     <button
                       key={curr}
                       type="button"
                       onClick={() => setInput({ ...input, currency: curr })}
-                      className={`rounded-md px-2.5 py-1 font-mono cursor-pointer ${
-                        input.currency === curr ? 'bg-electric text-white' : 'text-slate-copy'
+                      className={`rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
+                        input.currency === curr
+                          ? 'bg-[var(--color-accent)] text-white'
+                          : 'text-[var(--color-fg-muted)]'
                       }`}
                     >
                       {curr}
@@ -268,36 +271,36 @@ export const EstimatorPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-xs font-mono uppercase tracking-wider text-slate-muted">
+              <p className="text-xs font-medium text-[var(--color-fg-subtle)]">
                 Estimated Build Range
               </p>
-              <p className="type-h2 font-bold text-offwhite mt-1">
+              <p className="type-h2 font-bold text-[var(--color-fg)] mt-1">
                 {formatMoney(estimate.minTotal)} – {formatMoney(estimate.maxTotal)}
               </p>
 
               {estimate.monthlyMax > 0 && (
-                <p className="text-xs text-electric-bright mt-1">
+                <p className="text-xs text-[var(--color-accent-text)] mt-1">
                   + {formatMoney(estimate.monthlyMin)}–{formatMoney(estimate.monthlyMax)} / month
                   maintenance
                 </p>
               )}
 
-              <div className="my-4 rounded-xl border border-amber-700/25 bg-amber-50 p-3 flex items-start gap-2 text-xs text-amber-800">
+              <div className="my-4 rounded-xl border border-[var(--color-badge-warn-bd)] bg-[var(--color-badge-warn-bg)] p-3 flex items-start gap-2 text-xs text-[var(--color-badge-warn-fg)]">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{estimate.disclaimer} Final pricing follows a formal technical review.</span>
               </div>
 
-              <div className="space-y-2 border-t border-slate-900/10 pt-4 text-xs">
-                <p className="font-mono uppercase tracking-wider text-slate-muted mb-2">
+              <div className="space-y-2 border-t border-[var(--color-divider)] pt-4 text-xs">
+                <p className="text-xs font-semibold text-[var(--color-fg-subtle)] mb-2">
                   Breakdown
                 </p>
                 {estimate.breakdown.map((line) => (
                   <div
                     key={line.label}
-                    className="flex items-start justify-between gap-3 text-slate-copy"
+                    className="flex items-start justify-between gap-3 text-[var(--color-fg-muted)]"
                   >
                     <span>{line.label}</span>
-                    <span className="font-mono text-offwhite shrink-0">
+                    <span className="font-semibold text-[var(--color-fg)] shrink-0">
                       {formatMoney(line.min)}–{formatMoney(line.max)}
                     </span>
                   </div>

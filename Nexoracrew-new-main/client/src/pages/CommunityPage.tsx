@@ -143,26 +143,24 @@ export const CommunityPage: React.FC = () => {
         path="/community"
       />
       <SectionWrapper
-        index="COMM // HUB"
         eyebrow="Community & Learning"
         title="Workshops, studio notes, and builder sprints."
         subtitle="Explore articles written by our crew and register for upcoming cohorts."
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Articles */}
           <div className="lg:col-span-2 space-y-5">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-electric-bright flex items-center gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] flex items-center gap-2">
               <BookOpen className="h-4 w-4" /> Studio Notes &amp; Articles
             </h2>
             {articles.map((article) => (
               <ModuleCard key={article.slug} code={article.category} interactive>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-mono text-slate-muted mb-1">
+                    <p className="text-xs text-[var(--color-fg-subtle)] mb-1">
                       {article.publishedDate}
                     </p>
-                    <h3 className="type-h3 font-bold text-offwhite">{article.title}</h3>
-                    <p className="text-sm text-slate-copy mt-1">{article.summary}</p>
+                    <h3 className="type-h3 font-bold text-[var(--color-fg)]">{article.title}</h3>
+                    <p className="text-sm text-[var(--color-fg-muted)] mt-1">{article.summary}</p>
                   </div>
                   <Button
                     variant="secondary"
@@ -177,9 +175,8 @@ export const CommunityPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Events */}
           <div className="space-y-5">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-electric-bright flex items-center gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] flex items-center gap-2">
               <Calendar className="h-4 w-4" /> Events &amp; Cohorts
             </h2>
             {events.map((ev) => (
@@ -189,9 +186,11 @@ export const CommunityPage: React.FC = () => {
                 status={ev.status === 'upcoming' ? 'OPEN' : 'PAST'}
                 statusTone={ev.status === 'upcoming' ? 'live' : 'neutral'}
               >
-                <h3 className="text-lg font-bold text-offwhite">{ev.title}</h3>
-                <p className="text-xs text-slate-muted mt-1">{ev.location}</p>
-                <p className="text-sm text-slate-copy mt-3 leading-relaxed">{ev.description}</p>
+                <h3 className="text-lg font-bold text-[var(--color-fg)]">{ev.title}</h3>
+                <p className="text-xs text-[var(--color-fg-subtle)] mt-1">{ev.location}</p>
+                <p className="text-sm text-[var(--color-fg-muted)] mt-3 leading-relaxed">
+                  {ev.description}
+                </p>
                 {ev.status === 'upcoming' && (
                   <Button
                     variant="primary"
@@ -213,7 +212,6 @@ export const CommunityPage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* Article Reader Modal */}
       <Modal
         open={Boolean(activeArticle)}
         onClose={() => setActiveArticle(null)}
@@ -221,11 +219,14 @@ export const CommunityPage: React.FC = () => {
       >
         {activeArticle && (
           <div className="space-y-4">
-            <p className="font-mono text-xs text-electric-bright">
-              {activeArticle.category} • {activeArticle.publishedDate}
+            <p className="text-xs font-medium text-[var(--color-accent-text)]">
+              {activeArticle.category} ({activeArticle.publishedDate})
             </p>
             {activeArticle.content.map((p, idx) => (
-              <p key={idx} className="text-sm md:text-base text-slate-copy leading-relaxed">
+              <p
+                key={idx}
+                className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed"
+              >
                 {p}
               </p>
             ))}
@@ -233,7 +234,6 @@ export const CommunityPage: React.FC = () => {
         )}
       </Modal>
 
-      {/* Event Registration Modal */}
       <Modal
         open={Boolean(registerEvent)}
         onClose={() => setRegisterEvent(null)}
@@ -241,9 +241,9 @@ export const CommunityPage: React.FC = () => {
       >
         {regRef ? (
           <div className="py-6 text-center space-y-3">
-            <CheckCircle2 className="h-10 w-10 text-status-live mx-auto" />
-            <p className="text-base font-bold text-offwhite">Registration Confirmed</p>
-            <p className="font-mono text-sm text-electric-bright">{regRef}</p>
+            <CheckCircle2 className="h-10 w-10 text-[var(--color-status-live)] mx-auto" />
+            <p className="text-base font-bold text-[var(--color-fg)]">Registration Confirmed</p>
+            <p className="font-mono text-sm text-[var(--color-accent-text)]">{regRef}</p>
           </div>
         ) : (
           <form onSubmit={handleRegisterSubmit} noValidate className="space-y-4">
@@ -303,7 +303,7 @@ export const CommunityPage: React.FC = () => {
               onVerify={(token) => setRegForm((prev) => ({ ...prev, turnstileToken: token }))}
             />
 
-            {regError && <p className="text-sm text-red-700">{regError}</p>}
+            {regError && <p className="text-sm text-[var(--color-accent-warm)]">{regError}</p>}
 
             <Button type="submit" className="w-full" disabled={submitting}>
               {submitting ? 'Submitting...' : 'Confirm Registration'}

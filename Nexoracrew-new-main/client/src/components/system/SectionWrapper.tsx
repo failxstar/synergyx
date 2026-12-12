@@ -1,6 +1,5 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
-import { Reveal } from './Reveal';
 
 interface SectionWrapperProps {
   id?: string;
@@ -16,8 +15,8 @@ interface SectionWrapperProps {
 export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => (
   <div aria-hidden="true" className={cn('flex justify-center py-2', className)}>
     <div className="relative flex flex-col items-center">
-      <span className="h-2.5 w-2.5 rounded-full border border-electric/65 bg-white shadow-xs" />
-      <span className="h-12 w-px bg-gradient-to-b from-electric/45 via-slate-900/15 to-transparent" />
+      <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)]" />
+      <span className="h-10 w-px bg-gradient-to-b from-[var(--color-accent)] to-transparent opacity-60" />
     </div>
   </div>
 );
@@ -34,24 +33,27 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
 }) => {
   return (
     <section id={id} className={cn('relative py-16 md:py-24', className)}>
-      {showTopConnector && <BuildConnector className="mb-8" />}
+      {showTopConnector && <BuildConnector className="mb-6" />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {(eyebrow || title || subtitle) && (
-          <Reveal className="mb-12 md:mb-16 max-w-3xl">
+          <div className="mb-12 md:mb-14 max-w-[65ch]">
             {(index || eyebrow) && (
-              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-electric">
-                {index && <span className="text-slate-muted">{index}</span>}
-                {index && eyebrow && <span aria-hidden="true">//</span>}
+              <div className="mb-3 inline-flex items-center gap-2.5 text-sm font-medium text-[var(--color-accent-text)]">
+                {index && (
+                  <span className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--color-fg-muted)]">
+                    {index}
+                  </span>
+                )}
                 {eyebrow && <span>{eyebrow}</span>}
               </div>
             )}
-            {title && <h2 className="type-h2 font-bold text-offwhite">{title}</h2>}
+            {title && <h2 className="type-h2 font-bold text-[var(--color-fg)]">{title}</h2>}
             {subtitle && (
-              <p className="mt-4 text-base md:text-lg text-slate-copy leading-relaxed">
+              <p className="mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
                 {subtitle}
               </p>
             )}
-          </Reveal>
+          </div>
         )}
         {children}
       </div>

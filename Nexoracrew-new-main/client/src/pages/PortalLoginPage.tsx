@@ -48,13 +48,12 @@ export const PortalLoginPage: React.FC = () => {
         noindex
       />
       <SectionWrapper
-        index="PORTAL // SCAFFOLD"
         eyebrow="Client Workspace (Scaffold)"
         title="Client Portal Login"
         subtitle="Protected preview scaffold for future milestone, deliverable, approval, and document tracking."
       >
         <div className="max-w-md">
-          <ModuleCard code="AUTH" status="SCAFFOLD" statusTone="neutral">
+          <ModuleCard code="Auth" status="Scaffold" statusTone="neutral">
             <form onSubmit={handleLogin} className="space-y-4">
               <FormField id="portal-email" label="Client Email" required>
                 {(props) => (
@@ -76,7 +75,7 @@ export const PortalLoginPage: React.FC = () => {
                   />
                 )}
               </FormField>
-              {error && <p className="text-sm text-red-700">{error}</p>}
+              {error && <p className="text-sm text-[var(--color-accent-warm)]">{error}</p>}
               <Button type="submit" className="w-full" disabled={loading}>
                 <Lock className="h-4 w-4" />
                 {loading ? 'Signing in...' : 'Sign In to Portal'}

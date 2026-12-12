@@ -63,13 +63,12 @@ export const AdminLoginPage: React.FC = () => {
         noindex
       />
       <SectionWrapper
-        index="ADMIN // AUTH"
         eyebrow="Protected Area"
         title="Studio Admin Sign In"
-        subtitle="Authenticate using your seeded admin account to manage enquiries, applications, and estimator pricing rules."
+        subtitle="Sign in with your seeded admin account to manage enquiries, applications, and estimator pricing rules."
       >
         <div className="max-w-md">
-          <ModuleCard code="CREDENTIALS" status="HTTPONLY JWT">
+          <ModuleCard code="Credentials" status="Session Auth">
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <FormField id="admin-email" label="Admin Email" required error={fieldErrors.email}>
                 {(props) => (
@@ -96,7 +95,7 @@ export const AdminLoginPage: React.FC = () => {
               </FormField>
 
               {serverError && (
-                <p role="alert" className="text-sm text-red-700">
+                <p role="alert" className="text-sm text-[var(--color-accent-warm)]">
                   {serverError}
                 </p>
               )}

@@ -86,7 +86,7 @@ export const CareerDetailPage: React.FC = () => {
 
       setReferenceId(data.referenceId || 'LOGGED');
     } catch {
-      setServerError('Unable to reach application server. Please try again later.');
+      setServerError('Unable to reach application server. Try again in a moment.');
     } finally {
       setSubmitting(false);
     }
@@ -96,15 +96,14 @@ export const CareerDetailPage: React.FC = () => {
     <>
       <SEOHead title={role.title} description={role.summary} path={`/careers/${role.slug}`} />
       <SectionWrapper
-        index={role.track}
-        eyebrow={`${role.type} • ${role.location}`}
+        eyebrow={`${role.type} (${role.location})`}
         title={role.title}
         subtitle={role.summary}
       >
         <div className="mb-8">
           <Link
             to="/careers"
-            className="inline-flex items-center gap-2 text-sm text-slate-copy hover:text-offwhite"
+            className="inline-flex items-center gap-2 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
           >
             <ArrowLeft className="h-4 w-4" />
             All Open Tracks
@@ -113,26 +112,28 @@ export const CareerDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <ModuleCard code="RESPONSIBILITIES">
-              <ul className="space-y-2.5 text-sm text-slate-copy">
+            <ModuleCard variant="none">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Responsibilities</h2>
+              <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
                 {role.responsibilities.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 rounded-full bg-electric-bright shrink-0"
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] shrink-0"
                     />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </ModuleCard>
-            <ModuleCard code="REQUIREMENTS">
-              <ul className="space-y-2.5 text-sm text-slate-copy">
+            <ModuleCard variant="none">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Requirements</h2>
+              <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
                 {role.requirements.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 rounded-full bg-violet-accent shrink-0"
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--color-accent-warm)] shrink-0"
                     />
                     <span>{item}</span>
                   </li>
@@ -141,13 +142,13 @@ export const CareerDetailPage: React.FC = () => {
             </ModuleCard>
           </div>
 
-          <ModuleCard code="APPLICATION FORM" status="OPEN" statusTone="live">
+          <ModuleCard code="Application Form" status="Open" statusTone="live">
             {referenceId ? (
               <div className="py-8 text-center space-y-3">
-                <CheckCircle2 className="h-10 w-10 text-status-live mx-auto" />
-                <h2 className="type-h3 font-bold text-offwhite">Application Submitted</h2>
-                <p className="text-sm text-slate-copy">Tracking reference:</p>
-                <p className="inline-block rounded-lg border border-electric/35 bg-midnight px-4 py-2 font-mono font-bold text-electric">
+                <CheckCircle2 className="h-10 w-10 text-[var(--color-status-live)] mx-auto" />
+                <h2 className="type-h3 font-bold text-[var(--color-fg)]">Application Submitted</h2>
+                <p className="text-sm text-[var(--color-fg-muted)]">Tracking reference:</p>
+                <p className="inline-block rounded-lg border border-[var(--color-badge-active-bd)] bg-[var(--color-bg)] px-4 py-2 font-mono font-bold text-[var(--color-accent-text)]">
                   {referenceId}
                 </p>
               </div>
@@ -253,7 +254,7 @@ export const CareerDetailPage: React.FC = () => {
                 />
 
                 {serverError && (
-                  <p role="alert" className="text-sm text-red-700">
+                  <p role="alert" className="text-sm text-[var(--color-accent-warm)]">
                     {serverError}
                   </p>
                 )}

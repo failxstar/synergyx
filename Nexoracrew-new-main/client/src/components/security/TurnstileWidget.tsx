@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { SITE_CONFIG } from '@/config/site';
+import { useTheme } from '@/context/ThemeContext';
 
 interface TurnstileWidgetProps {
   onVerify: (token: string) => void;
@@ -25,6 +26,7 @@ declare global {
 export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({ onVerify }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const siteKey = SITE_CONFIG.contact.turnstileSiteKey;
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (!siteKey || !containerRef.current) return;
@@ -34,7 +36,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({ onVerify }) =>
       if (!containerRef.current || !window.turnstile) return;
       widgetId = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: 'light',
+        theme: theme === 'dark' ? 'dark' : 'light',
         callback: (token) => onVerify(token),
         'expired-callback': () => onVerify(''),
       });
@@ -62,7 +64,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({ onVerify }) =>
         window.turnstile.remove(widgetId);
       }
     };
-  }, [siteKey, onVerify]);
+  }, [siteKey, theme, onVerify]);
 
   if (!siteKey) return null;
 

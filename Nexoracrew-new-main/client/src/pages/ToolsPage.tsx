@@ -117,12 +117,10 @@ export const ToolsPage: React.FC = () => {
         path="/tools"
       />
       <SectionWrapper
-        index="TOOLS // 04"
         eyebrow="Studio Utilities"
         title="Four client-side developer utilities."
-        subtitle="Everything on this page runs 100% locally inside your browser—nothing you paste or type is sent to a server."
+        subtitle="Everything on this page runs locally inside your browser—nothing you paste or type is sent to a server."
       >
-        {/* Tab selector */}
         <div
           role="tablist"
           aria-label="Developer utilities"
@@ -145,11 +143,15 @@ export const ToolsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2.5 rounded-xl border p-4 text-left text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#12212e] bg-[#12212e] text-white'
-                    : 'border-slate-900/12 bg-navy-surface text-slate-copy hover:border-electric/45 hover:text-offwhite'
+                    ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-electric'}`} />
+                <Icon
+                  className={`h-4 w-4 shrink-0 ${
+                    active ? 'text-white' : 'text-[var(--color-accent-text)]'
+                  }`}
+                />
                 <span>{tab.label}</span>
               </button>
             );
@@ -158,18 +160,18 @@ export const ToolsPage: React.FC = () => {
 
         {/* 1. QR CODE GENERATOR */}
         {activeTab === 'qr' && (
-          <ModuleCard code="TOOL-01" status="CLIENT-SIDE" statusTone="live">
+          <ModuleCard code="QR Generator" status="Client-Side" statusTone="live">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="space-y-4">
-                <h2 className="type-h3 font-bold text-offwhite">QR Code Generator</h2>
-                <p className="text-sm text-slate-copy">
+                <h2 className="type-h3 font-bold text-[var(--color-fg)]">QR Code Generator</h2>
+                <p className="text-sm text-[var(--color-fg-muted)]">
                   Encode URLs, Wi-Fi payloads, or contact text and export crisp PNG or vector SVG
                   files.
                 </p>
                 <div>
                   <label
                     htmlFor="qr-content"
-                    className="block text-sm font-medium text-slate-copy mb-1.5"
+                    className="block text-sm font-medium text-[var(--color-fg)] mb-1.5"
                   >
                     Target URL or Text
                   </label>
@@ -178,14 +180,14 @@ export const ToolsPage: React.FC = () => {
                     rows={3}
                     value={qrText}
                     onChange={(e) => setQrText(e.target.value)}
-                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3.5 py-2.5 text-sm text-[var(--color-fg)]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="qr-fg"
-                      className="block text-xs font-mono text-slate-muted mb-1"
+                      className="block text-xs font-medium text-[var(--color-fg-subtle)] mb-1"
                     >
                       Foreground
                     </label>
@@ -194,13 +196,13 @@ export const ToolsPage: React.FC = () => {
                       type="color"
                       value={qrFg}
                       onChange={(e) => setQrFg(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-slate-900/18 bg-white p-1 cursor-pointer"
+                      className="h-10 w-full rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] p-1 cursor-pointer"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="qr-bg"
-                      className="block text-xs font-mono text-slate-muted mb-1"
+                      className="block text-xs font-medium text-[var(--color-fg-subtle)] mb-1"
                     >
                       Background
                     </label>
@@ -209,7 +211,7 @@ export const ToolsPage: React.FC = () => {
                       type="color"
                       value={qrBg}
                       onChange={(e) => setQrBg(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-slate-900/18 bg-white p-1 cursor-pointer"
+                      className="h-10 w-full rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] p-1 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -227,17 +229,19 @@ export const ToolsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-900/12 bg-midnight p-8">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-8">
                 {qrDataUrl ? (
                   <img
                     src={qrDataUrl}
                     alt="Generated QR code preview"
                     width={240}
                     height={240}
-                    className="rounded-xl border border-slate-900/12 bg-white"
+                    className="rounded-xl border border-[var(--color-border)] bg-white"
                   />
                 ) : (
-                  <p className="text-sm text-slate-muted">Enter content to generate preview.</p>
+                  <p className="text-sm text-[var(--color-fg-subtle)]">
+                    Enter content above to generate a preview.
+                  </p>
                 )}
               </div>
             </div>
@@ -246,17 +250,19 @@ export const ToolsPage: React.FC = () => {
 
         {/* 2. PASSWORD STRENGTH CHECKER */}
         {activeTab === 'password' && (
-          <ModuleCard code="TOOL-02" status="LOCAL ONLY" statusTone="live">
+          <ModuleCard code="Password Analyzer" status="Local Only" statusTone="live">
             <div className="max-w-2xl space-y-5">
-              <h2 className="type-h3 font-bold text-offwhite">Password Strength Checker</h2>
-              <p className="text-sm text-slate-copy">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)]">
+                Password Strength Checker
+              </h2>
+              <p className="text-sm text-[var(--color-fg-muted)]">
                 Evaluated strictly in browser memory—your password never leaves this device.
               </p>
 
               <div className="relative">
                 <label
                   htmlFor="pw-check-input"
-                  className="block text-sm font-medium text-slate-copy mb-1.5"
+                  className="block text-sm font-medium text-[var(--color-fg)] mb-1.5"
                 >
                   Test Password
                 </label>
@@ -267,31 +273,32 @@ export const ToolsPage: React.FC = () => {
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder="Type a password to evaluate..."
-                    className="w-full rounded-xl border border-slate-900/18 bg-white py-3 pl-4 pr-12 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] py-3 pl-4 pr-12 text-sm text-[var(--color-fg)]"
                   />
                   <button
                     type="button"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-copy hover:text-offwhite"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-900/12 bg-midnight p-4 space-y-3">
-                <div className="flex items-center justify-between text-sm">
+              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span>
-                    Strength: <strong className="text-offwhite">{passwordResult.rating}</strong>
+                    Strength:{' '}
+                    <strong className="text-[var(--color-fg)]">{passwordResult.rating}</strong>
                   </span>
-                  <span className="font-mono text-xs text-electric">
-                    {passwordResult.score}/100 • ~{passwordResult.entropyBits} bits entropy
+                  <span className="text-xs font-medium text-[var(--color-accent-text)]">
+                    {passwordResult.score}/100 score, ~{passwordResult.entropyBits} bits entropy
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-900/12 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-[var(--color-surface-elevated)] overflow-hidden">
                   <div
-                    className="h-full bg-electric transition-all duration-300"
+                    className="h-full bg-[var(--color-accent)] transition-all duration-300"
                     style={{ width: `${passwordResult.score}%` }}
                   />
                 </div>
@@ -309,11 +316,14 @@ export const ToolsPage: React.FC = () => {
                     label: 'No common/sequential patterns',
                   },
                 ].map((c) => (
-                  <div key={c.label} className="flex items-center gap-2 text-slate-copy">
+                  <div
+                    key={c.label}
+                    className="flex items-center gap-2 text-[var(--color-fg-muted)]"
+                  >
                     {c.ok ? (
-                      <CheckCircle2 className="h-4 w-4 text-status-live shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-[var(--color-status-live)] shrink-0" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-slate-muted shrink-0" />
+                      <XCircle className="h-4 w-4 text-[var(--color-fg-subtle)] shrink-0" />
                     )}
                     <span>{c.label}</span>
                   </div>
@@ -321,9 +331,9 @@ export const ToolsPage: React.FC = () => {
               </div>
 
               {passwordResult.feedback.length > 0 && (
-                <ul className="space-y-1 text-xs text-amber-800 border-t border-slate-900/10 pt-3">
+                <ul className="space-y-1 text-xs text-[var(--color-badge-warn-fg)] border-t border-[var(--color-divider)] pt-3">
                   {passwordResult.feedback.map((tip) => (
-                    <li key={tip}>• {tip}</li>
+                    <li key={tip}>{tip}</li>
                   ))}
                 </ul>
               )}
@@ -333,14 +343,14 @@ export const ToolsPage: React.FC = () => {
 
         {/* 3. JSON FORMATTER & VALIDATOR */}
         {activeTab === 'json' && (
-          <ModuleCard code="TOOL-03" status="CLIENT-SIDE" statusTone="live">
+          <ModuleCard code="JSON Formatter" status="Client-Side" statusTone="live">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="type-h3 font-bold text-offwhite">
+                  <h2 className="type-h3 font-bold text-[var(--color-fg)]">
                     JSON Formatter &amp; Validator
                   </h2>
-                  <p className="text-sm text-slate-copy">
+                  <p className="text-sm text-[var(--color-fg-muted)]">
                     Validate syntax with exact line/column error locations and format or minify
                     output.
                   </p>
@@ -355,10 +365,10 @@ export const ToolsPage: React.FC = () => {
                       key={String(opt.mode)}
                       type="button"
                       onClick={() => setJsonMode(opt.mode)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-mono border cursor-pointer ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium border cursor-pointer ${
                         jsonMode === opt.mode
-                          ? 'border-[#12212e] bg-[#12212e] text-white'
-                          : 'border-slate-900/12 bg-midnight text-slate-copy'
+                          ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
+                          : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)]'
                       }`}
                     >
                       {opt.label}
@@ -371,7 +381,7 @@ export const ToolsPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="json-raw"
-                    className="block text-xs font-mono text-slate-muted mb-1.5"
+                    className="block text-xs font-semibold text-[var(--color-fg-subtle)] mb-1.5"
                   >
                     RAW INPUT
                   </label>
@@ -380,13 +390,15 @@ export const ToolsPage: React.FC = () => {
                     rows={12}
                     value={jsonInput}
                     onChange={(e) => setJsonInput(e.target.value)}
-                    className="w-full rounded-xl border border-slate-900/18 bg-white p-3.5 font-mono text-xs text-offwhite"
+                    className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] p-3.5 font-mono text-xs text-[var(--color-fg)]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-mono text-slate-muted">VALIDATED OUTPUT</span>
+                    <span className="text-xs font-semibold text-[var(--color-fg-subtle)]">
+                      VALIDATED OUTPUT
+                    </span>
                     {jsonResult.valid && jsonResult.formatted && (
                       <button
                         type="button"
@@ -395,7 +407,7 @@ export const ToolsPage: React.FC = () => {
                           setCopiedJson(true);
                           window.setTimeout(() => setCopiedJson(false), 1500);
                         }}
-                        className="inline-flex items-center gap-1 text-xs text-electric-bright hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs text-[var(--color-accent-text)] hover:underline cursor-pointer"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         {copiedJson ? 'Copied' : 'Copy'}
@@ -403,13 +415,13 @@ export const ToolsPage: React.FC = () => {
                     )}
                   </div>
                   {jsonResult.valid ? (
-                    <pre className="h-[270px] overflow-auto rounded-xl border border-emerald-700/25 bg-emerald-50/70 p-3.5 font-mono text-xs text-emerald-900">
+                    <pre className="h-[270px] overflow-auto rounded-xl border border-[var(--color-badge-live-bd)] bg-[var(--color-badge-live-bg)] p-3.5 font-mono text-xs text-[var(--color-badge-live-fg)]">
                       {jsonResult.formatted}
                     </pre>
                   ) : (
                     <div
                       role="alert"
-                      className="h-[270px] rounded-xl border border-red-700/25 bg-red-50 p-4 font-mono text-xs text-red-700 space-y-2"
+                      className="h-[270px] rounded-xl border border-[var(--color-badge-err-bd)] bg-[var(--color-badge-err-bg)] p-4 font-mono text-xs text-[var(--color-badge-err-fg)] space-y-2"
                     >
                       <p className="font-bold">Invalid JSON</p>
                       <p>{jsonResult.error}</p>
@@ -424,8 +436,8 @@ export const ToolsPage: React.FC = () => {
               </div>
 
               {jsonResult.valid && jsonResult.stats && (
-                <p className="font-mono text-xs text-slate-muted">
-                  Valid {jsonResult.stats.topLevelType} • {jsonResult.stats.keyCount} keys •{' '}
+                <p className="text-xs text-[var(--color-fg-subtle)]">
+                  Valid {jsonResult.stats.topLevelType}, {jsonResult.stats.keyCount} keys,{' '}
                   {jsonResult.stats.bytes} bytes
                 </p>
               )}
@@ -435,11 +447,13 @@ export const ToolsPage: React.FC = () => {
 
         {/* 4. SEO CHECKLIST & LOCAL HTML AUDIT */}
         {activeTab === 'seo' && (
-          <ModuleCard code="TOOL-04" status="CLIENT-SIDE" statusTone="live">
+          <ModuleCard code="SEO Audit" status="Client-Side" statusTone="live">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-3">
-                <h2 className="type-h3 font-bold text-offwhite">Local HTML Meta &amp; Tag Audit</h2>
-                <p className="text-sm text-slate-copy">
+                <h2 className="type-h3 font-bold text-[var(--color-fg)]">
+                  Local HTML Meta &amp; Tag Audit
+                </h2>
+                <p className="text-sm text-[var(--color-fg-muted)]">
                   Paste raw HTML markup below to audit title, meta description, canonical, Open
                   Graph, headings, and image alt tags offline.
                 </p>
@@ -451,14 +465,16 @@ export const ToolsPage: React.FC = () => {
                   rows={12}
                   value={seoHtml}
                   onChange={(e) => setSeoHtml(e.target.value)}
-                  className="w-full rounded-xl border border-slate-900/18 bg-white p-3.5 font-mono text-xs text-offwhite focus:border-electric focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] p-3.5 font-mono text-xs text-[var(--color-fg)] focus:border-[var(--color-accent)] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center justify-between rounded-xl border border-slate-900/12 bg-midnight p-4">
-                  <span className="text-sm font-semibold text-offwhite">On-Page HTML Score</span>
-                  <span className="font-mono text-lg font-bold text-electric">
+                <div className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                  <span className="text-sm font-semibold text-[var(--color-fg)]">
+                    On-Page HTML Score
+                  </span>
+                  <span className="text-lg font-bold text-[var(--color-accent-text)]">
                     {seoResult.score}%
                   </span>
                 </div>
@@ -467,23 +483,23 @@ export const ToolsPage: React.FC = () => {
                   {seoResult.items.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl border border-slate-900/10 bg-midnight/70 p-3 flex items-start gap-2.5"
+                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 flex items-start gap-2.5"
                     >
                       {item.passed ? (
-                        <CheckCircle2 className="h-4 w-4 text-status-live shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[var(--color-status-live)] shrink-0 mt-0.5" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                        <XCircle className="h-4 w-4 text-[var(--color-accent-warm)] shrink-0 mt-0.5" />
                       )}
                       <div>
-                        <p className="text-sm font-medium text-offwhite">{item.label}</p>
-                        <p className="text-xs text-slate-muted">{item.detail}</p>
+                        <p className="text-sm font-medium text-[var(--color-fg)]">{item.label}</p>
+                        <p className="text-xs text-[var(--color-fg-subtle)]">{item.detail}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="border-t border-slate-900/10 pt-3">
-                  <p className="font-mono text-xs uppercase text-slate-muted mb-2">
+                <div className="border-t border-[var(--color-divider)] pt-3">
+                  <p className="text-xs font-semibold uppercase text-[var(--color-fg-subtle)] mb-2">
                     Deployment Checklist
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -495,7 +511,7 @@ export const ToolsPage: React.FC = () => {
                     ].map((chk) => (
                       <label
                         key={chk.id}
-                        className="flex items-center gap-2 text-slate-copy cursor-pointer"
+                        className="flex items-center gap-2 text-[var(--color-fg-muted)] cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -503,7 +519,7 @@ export const ToolsPage: React.FC = () => {
                           onChange={(e) =>
                             setManualChecks({ ...manualChecks, [chk.id]: e.target.checked })
                           }
-                          className="accent-electric"
+                          className="accent-[var(--color-accent)]"
                         />
                         <span>{chk.label}</span>
                       </label>
@@ -515,10 +531,14 @@ export const ToolsPage: React.FC = () => {
           </ModuleCard>
         )}
 
-        <div className="mt-10 rounded-2xl border border-slate-900/12 bg-navy-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mt-10 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-offwhite">Looking for budget scoping?</h2>
-            <p className="text-sm text-slate-copy">Try the interactive Project Cost Estimator.</p>
+            <h2 className="text-base font-bold text-[var(--color-fg)]">
+              Looking for budget scoping?
+            </h2>
+            <p className="text-sm text-[var(--color-fg-muted)]">
+              Try the interactive Project Cost Estimator.
+            </p>
           </div>
           <ButtonLink to="/estimator" variant="secondary">
             <Calculator className="h-4 w-4" /> Open Cost Estimator

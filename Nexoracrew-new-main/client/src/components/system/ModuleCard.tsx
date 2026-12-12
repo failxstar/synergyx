@@ -2,10 +2,13 @@ import React from 'react';
 import { cn } from '@/utils/cn';
 import { StatusPill } from './StatusPill';
 
+export type ModuleCardVariant = 'primary' | 'secondary' | 'none';
+
 interface ModuleCardProps {
   code?: string;
   status?: string;
   statusTone?: 'live' | 'active' | 'beta' | 'neutral' | 'warn';
+  variant?: ModuleCardVariant;
   interactive?: boolean;
   chamfer?: boolean;
   className?: string;
@@ -16,20 +19,23 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
   code,
   status,
   statusTone = 'active',
+  variant,
   interactive = false,
-  chamfer = true,
+  chamfer,
   className,
   children,
 }) => {
+  const resolvedVariant: ModuleCardVariant = variant ?? (chamfer ? 'primary' : 'secondary');
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!interactive) return;
+    if (!interactive || resolvedVariant !== 'primary') return;
     const target = e.currentTarget;
     const rect = target.getBoundingClientRect();
     target.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     target.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
-  if (chamfer) {
+  if (resolvedVariant === 'primary') {
     return (
       <div
         onMouseMove={handleMouseMove}
@@ -39,20 +45,11 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
           className
         )}
       >
-        <div
-          className={cn(
-            'sx-chamfer-frame-inner sx-spotlight flex h-full flex-col overflow-hidden p-6'
-          )}
-        >
-          {/* Top subtle architectural hairline rail */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/30 to-transparent"
-          />
+        <div className="sx-chamfer-frame-inner sx-spotlight flex h-full flex-col overflow-hidden p-6">
           {(code || status) && (
             <div className="mb-4 flex items-center justify-between gap-2">
               {code ? (
-                <span className="font-mono text-xs tracking-widest text-slate-muted">{code}</span>
+                <span className="text-xs font-medium text-[var(--color-fg-subtle)]">{code}</span>
               ) : (
                 <span />
               )}
@@ -65,29 +62,48 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
     );
   }
 
+  if (resolvedVariant === 'none') {
+    return (
+      <div
+        className={cn(
+          'relative flex flex-col border-t border-[var(--color-divider)] pt-5',
+          className
+        )}
+      >
+        {(code || status) && (
+          <div className="mb-3 flex items-center justify-between gap-2">
+            {code ? (
+              <span className="text-xs font-medium text-[var(--color-fg-subtle)]">{code}</span>
+            ) : (
+              <span />
+            )}
+            {status && <StatusPill label={status} tone={statusTone} />}
+          </div>
+        )}
+        <div className="flex flex-1 flex-col">{children}</div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
-        'module-surface relative overflow-hidden rounded-2xl p-6',
+        'module-surface relative flex flex-col overflow-hidden rounded-xl p-6',
         interactive && 'module-surface-interactive group',
         className
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/25 to-transparent"
-      />
       {(code || status) && (
         <div className="mb-4 flex items-center justify-between gap-2">
           {code ? (
-            <span className="font-mono text-xs tracking-widest text-slate-muted">{code}</span>
+            <span className="text-xs font-medium text-[var(--color-fg-subtle)]">{code}</span>
           ) : (
             <span />
           )}
           {status && <StatusPill label={status} tone={statusTone} />}
         </div>
       )}
-      {children}
+      <div className="flex flex-1 flex-col">{children}</div>
     </div>
   );
 };

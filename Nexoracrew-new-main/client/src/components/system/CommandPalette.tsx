@@ -47,7 +47,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'nav-home',
         group: 'Navigation',
         label: 'Home',
-        subtitle: 'Studio overview & live build canvas',
+        subtitle: 'Studio overview and interactive build architecture',
         keywords: 'home landing overview start',
         run: go('/'),
       },
@@ -55,7 +55,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'nav-services',
         group: 'Navigation',
         label: 'Services Index',
-        subtitle: 'All 8 modular engineering & design offerings',
+        subtitle: 'All 8 modular engineering and design offerings',
         keywords: 'services capabilities modules web ai design seo cloud security',
         run: go('/services'),
       },
@@ -71,7 +71,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'nav-process',
         group: 'Navigation',
         label: '5-Stage Build Process',
-        subtitle: 'Discover → Strategise → Design → Engineer → Launch',
+        subtitle: 'Discover, Strategise, Design, Engineer, Launch',
         keywords: 'process workflow timeline stages',
         run: go('/process'),
       },
@@ -79,7 +79,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'nav-faq',
         group: 'Navigation',
         label: 'Frequently Asked Questions',
-        subtitle: 'Straight answers on scope, stack, timeline & pricing',
+        subtitle: 'Straight answers on scope, stack, timeline, and pricing',
         keywords: 'faq answers help pricing questions',
         run: go('/faq'),
       },
@@ -87,14 +87,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'nav-estimator',
         group: 'Navigation',
         label: 'Project Cost Estimator',
-        subtitle: 'Interactive scope & indicative range calculator',
+        subtitle: 'Interactive scope and indicative range calculator',
         keywords: 'estimator pricing cost calculator quote',
         run: go('/estimator'),
       },
       {
         id: 'nav-tools',
         group: 'Navigation',
-        label: 'Developer Utilities (/tools)',
+        label: 'Developer Utilities',
         subtitle: 'QR generator, password analyzer, JSON formatter, HTML SEO check',
         keywords: 'tools qr password json seo checklist client-side',
         run: go('/tools'),
@@ -121,7 +121,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       id: `svc-${s.slug}`,
       group: 'Services',
       label: s.title,
-      subtitle: `${s.code} • ${s.tagline}`,
+      subtitle: `${s.code} — ${s.tagline}`,
       keywords: `${s.title} ${s.stack.join(' ')} ${s.tagline}`,
       run: go(`/services/${s.slug}`),
     }));
@@ -130,7 +130,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       id: `work-${p.slug}`,
       group: 'Case Studies',
       label: p.title,
-      subtitle: `${p.category} • ${p.stack.join(', ')}`,
+      subtitle: `${p.category} (${p.stack.join(', ')})`,
       keywords: `${p.title} ${p.category} ${p.stack.join(' ')}`,
       run: go(`/work/${p.slug}`),
     }));
@@ -148,7 +148,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         id: 'act-ai',
         group: 'Actions',
         label: 'Ask SynergyX AI Consultant',
-        subtitle: 'Interactive studio Q&A & brief builder',
+        subtitle: 'Interactive studio Q&A and brief builder',
         keywords: 'ai chatbot gemini consultant brief',
         run: () => {
           onClose();
@@ -228,24 +228,25 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
   };
 
   const getIcon = (item: PaletteAction) => {
-    if (item.id === 'act-ai') return <Bot className="h-4 w-4 text-electric shrink-0" />;
-    if (item.id === 'act-wizard') return <Sparkles className="h-4 w-4 text-electric shrink-0" />;
+    const cls = 'h-4 w-4 text-[var(--color-accent-text)] shrink-0';
+    if (item.id === 'act-ai') return <Bot className={cls} />;
+    if (item.id === 'act-wizard') return <Sparkles className={cls} />;
     if (item.id === 'act-copy-email')
       return copiedEmail ? (
-        <Check className="h-4 w-4 text-status-live shrink-0" />
+        <Check className="h-4 w-4 text-[var(--color-status-live)] shrink-0" />
       ) : (
-        <Copy className="h-4 w-4 text-electric shrink-0" />
+        <Copy className={cls} />
       );
-    if (item.id === 'nav-estimator')
-      return <Calculator className="h-4 w-4 text-electric shrink-0" />;
-    if (item.id === 'nav-tools') return <Wrench className="h-4 w-4 text-electric shrink-0" />;
-    if (item.id === 'nav-faq') return <HelpCircle className="h-4 w-4 text-electric shrink-0" />;
-    return <Compass className="h-4 w-4 text-electric shrink-0" />;
+    if (item.id === 'nav-estimator') return <Calculator className={cls} />;
+    if (item.id === 'nav-tools') return <Wrench className={cls} />;
+    if (item.id === 'nav-faq') return <HelpCircle className={cls} />;
+    return <Compass className={cls} />;
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#12212e]/40 p-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[12vh] backdrop-blur-sm"
+      style={{ backgroundColor: 'var(--color-backdrop)' }}
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation command palette"
@@ -253,9 +254,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="sx-chamfer w-full max-w-xl border border-slate-900/15 bg-white shadow-[0_24px_70px_rgba(18,33,46,0.22)] overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5">
-          <Search className="h-4 w-4 text-electric shrink-0" />
+      <div
+        className="sx-chamfer w-full max-w-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] overflow-hidden"
+        style={{ boxShadow: 'var(--color-shadow-overlay)' }}
+      >
+        <div className="flex items-center gap-3 border-b border-[var(--color-divider)] px-4 py-3.5">
+          <Search className="h-4 w-4 text-[var(--color-accent-text)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -264,13 +268,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             onKeyDown={handleInputKeyDown}
             placeholder="Search pages, services, tools, or launch scope wizard..."
             aria-label="Search quick navigation commands"
-            className="flex-1 bg-transparent text-sm text-offwhite placeholder:text-slate-muted focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-copy hover:bg-slate-900/8 hover:text-offwhite cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -278,7 +282,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
 
         <div className="max-h-[55vh] overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <p className="px-3 py-6 text-center text-sm text-slate-muted">
+            <p className="px-3 py-6 text-center text-sm text-[var(--color-fg-subtle)]">
               No matching routes or actions for &ldquo;{query}&rdquo;.
             </p>
           ) : (
@@ -292,26 +296,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                   onClick={item.run}
                   className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-electric/10 border border-electric/35 text-offwhite'
-                      : 'border border-transparent text-slate-copy hover:bg-slate-900/5'
+                      ? 'bg-[var(--color-badge-active-bg)] border border-[var(--color-badge-active-bd)] text-[var(--color-fg)]'
+                      : 'border border-transparent text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {getIcon(item)}
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-offwhite truncate">
+                      <p className="text-sm font-semibold text-[var(--color-fg)] truncate">
                         {item.id === 'act-copy-email' && copiedEmail
                           ? 'Copied studio email to clipboard!'
                           : item.label}
                       </p>
-                      <p className="text-xs text-slate-muted truncate">{item.subtitle}</p>
+                      <p className="text-xs text-[var(--color-fg-subtle)] truncate">
+                        {item.subtitle}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-slate-muted">
+                    <span className="hidden sm:inline text-xs font-medium text-[var(--color-fg-subtle)]">
                       {item.group}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-electric" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
                   </div>
                 </button>
               );
@@ -319,9 +325,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-900/10 bg-midnight px-4 py-2 text-[11px] font-mono text-slate-muted">
-          <span>↑↓ Navigate • ↵ Select</span>
-          <span>ESC Close</span>
+        <div className="flex items-center justify-between border-t border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-xs text-[var(--color-fg-subtle)]">
+          <span>Up/Down to move, Enter to open</span>
+          <span>ESC to close</span>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({ slug, cate
   return (
     <div
       aria-hidden="true"
-      className="relative mb-5 h-44 w-full overflow-hidden rounded-xl border border-slate-900/12 bg-[#12212e]"
+      className="relative mb-5 h-44 w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#12212e]"
     >
       <div
         className="absolute inset-0"

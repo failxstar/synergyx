@@ -156,24 +156,23 @@ export const ContactPage: React.FC = () => {
         breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />
       <SectionWrapper
-        index="INTAKE // 01"
         eyebrow="Start a Project"
         title="Tell us what you are building."
-        subtitle="Complete the structured brief below. Enquiries are persisted safely before notifications dispatch."
+        subtitle="Complete the structured brief below. Enquiries are saved before notifications dispatch."
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left info */}
           <div className="space-y-5">
-            <ModuleCard code="DIRECT CHANNELS">
+            <ModuleCard code="Direct Channels">
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
+                  <Mail className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-offwhite">Email</p>
+                    <p className="font-semibold text-[var(--color-fg)]">Email</p>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.contact.email}`}
-                        className="text-slate-copy hover:text-offwhite break-all"
+                        className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] break-all"
                       >
                         {SITE_CONFIG.contact.email}
                       </a>
@@ -181,11 +180,11 @@ export const ContactPage: React.FC = () => {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy studio email"
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-900/15 bg-midnight px-2 py-0.5 font-mono text-[11px] text-electric hover:border-electric/60 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-0.5 text-xs font-medium text-[var(--color-accent-text)] hover:border-[var(--color-accent)] cursor-pointer"
                       >
                         {copiedEmail ? (
                           <>
-                            <Check className="h-3 w-3 text-status-live" /> Copied
+                            <Check className="h-3 w-3 text-[var(--color-status-live)]" /> Copied
                           </>
                         ) : (
                           <>
@@ -198,12 +197,12 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
+                  <Phone className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-offwhite">Phone</p>
+                    <p className="font-semibold text-[var(--color-fg)]">Phone</p>
                     <a
                       href={SITE_CONFIG.contact.phoneHref}
-                      className="text-slate-copy hover:text-offwhite"
+                      className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
                     >
                       {SITE_CONFIG.contact.phone}
                     </a>
@@ -211,10 +210,12 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
+                  <MapPin className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-offwhite">Studio Location</p>
-                    <p className="text-slate-copy">{SITE_CONFIG.origin.campusLocation}</p>
+                    <p className="font-semibold text-[var(--color-fg)]">Studio Location</p>
+                    <p className="text-[var(--color-fg-muted)]">
+                      {SITE_CONFIG.origin.campusLocation}
+                    </p>
                   </div>
                 </div>
 
@@ -223,7 +224,7 @@ export const ContactPage: React.FC = () => {
                     href={`https://wa.me/${cleanWhatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-700/25 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-badge-live-bd)] bg-[var(--color-badge-live-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--color-badge-live-fg)] hover:opacity-90"
                   >
                     <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
                   </a>
@@ -231,30 +232,32 @@ export const ContactPage: React.FC = () => {
               </div>
             </ModuleCard>
 
-            <ModuleCard code="SCOPING">
-              <h2 className="text-base font-bold text-offwhite mb-2">
+            <ModuleCard code="Scoping">
+              <h2 className="text-base font-bold text-[var(--color-fg)] mb-2">
                 Not sure about budget range?
               </h2>
-              <p className="text-sm text-slate-copy mb-4">
+              <p className="text-sm text-[var(--color-fg-muted)] mb-4">
                 Try the Project Cost Estimator to explore indicative scope ranges before submitting.
               </p>
               <Link
                 to="/estimator"
-                className="text-sm font-semibold text-electric-bright hover:underline"
+                className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
               >
-                Open Cost Estimator →
+                Open Cost Estimator
               </Link>
             </ModuleCard>
 
             {locationState?.estimate && (
               <ModuleCard code="ATTACHED ESTIMATE" status="INDICATIVE" statusTone="beta">
-                <p className="text-xs text-slate-copy mb-1">{locationState.estimate.summary}</p>
-                <p className="text-base font-bold text-offwhite">
+                <p className="text-xs text-[var(--color-fg-muted)] mb-1">
+                  {locationState.estimate.summary}
+                </p>
+                <p className="text-base font-bold text-[var(--color-fg)]">
                   {locationState.estimate.currency}{' '}
                   {locationState.estimate.minTotal.toLocaleString()} –{' '}
                   {locationState.estimate.maxTotal.toLocaleString()}
                 </p>
-                <p className="text-[11px] text-amber-800 mt-1 font-medium">
+                <p className="text-xs text-[var(--color-badge-warn-fg)] mt-1 font-medium">
                   Indicative estimate, not a binding quotation.
                 </p>
               </ModuleCard>
@@ -263,12 +266,12 @@ export const ContactPage: React.FC = () => {
 
           {/* Right form */}
           <div className="lg:col-span-2">
-            <ModuleCard code="PROJECT BRIEF" status="ENCRYPTED">
+            <ModuleCard code="Project Brief" status="Encrypted">
               {!submittedRef && (
                 <div
                   role="tablist"
                   aria-label="Enquiry submission mode"
-                  className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-slate-900/12 bg-midnight p-1.5"
+                  className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-1.5"
                 >
                   <button
                     type="button"
@@ -277,8 +280,8 @@ export const ContactPage: React.FC = () => {
                     onClick={() => setIntakeMode('direct')}
                     className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'direct'
-                        ? 'bg-[#12212e] text-white'
-                        : 'text-slate-copy hover:text-offwhite'
+                        ? 'bg-[var(--color-accent)] text-white'
+                        : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
                     }`}
                   >
                     <FileText className="h-3.5 w-3.5" /> Direct Brief
@@ -290,8 +293,8 @@ export const ContactPage: React.FC = () => {
                     onClick={() => setIntakeMode('wizard')}
                     className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'wizard'
-                        ? 'bg-[#12212e] text-white'
-                        : 'text-slate-copy hover:text-offwhite'
+                        ? 'bg-[var(--color-accent)] text-white'
+                        : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
                     }`}
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Guided 4-Step Wizard
@@ -301,14 +304,14 @@ export const ContactPage: React.FC = () => {
 
               {submittedRef ? (
                 <div role="status" className="py-10 text-center space-y-4">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-status-live">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-badge-live-bg)] text-[var(--color-status-live)]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h2 className="type-h3 font-bold text-offwhite">Enquiry Received</h2>
-                  <p className="text-sm text-slate-copy max-w-md mx-auto">
+                  <h2 className="type-h3 font-bold text-[var(--color-fg)]">Enquiry Received</h2>
+                  <p className="text-sm text-[var(--color-fg-muted)] max-w-md mx-auto">
                     Your project brief has been saved. Keep your reference ID for follow-ups:
                   </p>
-                  <p className="inline-block rounded-lg border border-electric/35 bg-midnight px-4 py-2 font-mono text-base font-bold text-electric">
+                  <p className="inline-block rounded-lg border border-[var(--color-badge-active-bd)] bg-[var(--color-bg)] px-4 py-2 font-mono text-base font-bold text-[var(--color-accent-text)]">
                     {submittedRef}
                   </p>
                   <div className="pt-4">
@@ -546,7 +549,7 @@ export const ContactPage: React.FC = () => {
                   {serverError && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-red-700/25 bg-red-50 p-3.5 text-sm text-red-700"
+                      className="rounded-xl border border-[var(--color-badge-err-bd)] bg-[var(--color-badge-err-bg)] p-3.5 text-sm text-[var(--color-badge-err-fg)]"
                     >
                       {serverError}
                     </div>

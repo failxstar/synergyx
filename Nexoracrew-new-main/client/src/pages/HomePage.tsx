@@ -43,50 +43,37 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO */}
       <HeroSection />
 
-      {/* 2. STUDIO INTRODUCTION */}
+      {/* 2. STUDIO OVERVIEW — structural borderless ledger grid (variant="none") */}
       <SectionWrapper
         id="studio"
-        index="01"
         eyebrow="Studio Overview"
         title="Software, design, and AI built as one coherent system."
-        subtitle={
-          SITE_CONFIG.origin.registrationNote +
-          ' incubated at ' +
-          SITE_CONFIG.origin.campusLocation +
-          '.'
-        }
+        subtitle={`${SITE_CONFIG.origin.registrationNote} incubated at ${SITE_CONFIG.origin.campusLocation}.`}
         showTopConnector
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[
-            { code: 'INTRO-01', heading: 'What We Do', body: SITE_CONFIG.studioIntro.whatWeDo },
-            { code: 'INTRO-02', heading: 'Who We Help', body: SITE_CONFIG.studioIntro.whoWeHelp },
-            {
-              code: 'INTRO-03',
-              heading: 'Problems We Solve',
-              body: SITE_CONFIG.studioIntro.problemsWeSolve,
-            },
-            {
-              code: 'INTRO-04',
-              heading: 'Why We Are Different',
-              body: SITE_CONFIG.studioIntro.whyDifferent,
-            },
+            { heading: 'What We Do', body: SITE_CONFIG.studioIntro.whatWeDo },
+            { heading: 'Who We Help', body: SITE_CONFIG.studioIntro.whoWeHelp },
+            { heading: 'Problems We Solve', body: SITE_CONFIG.studioIntro.problemsWeSolve },
+            { heading: 'Why We Are Different', body: SITE_CONFIG.studioIntro.whyDifferent },
           ].map((block) => (
-            <ModuleCard key={block.code} code={block.code} status="ACTIVE">
-              <h3 className="type-h3 font-bold text-offwhite mb-2">{block.heading}</h3>
-              <p className="text-sm md:text-base text-slate-copy leading-relaxed">{block.body}</p>
+            <ModuleCard key={block.heading} variant="none">
+              <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">{block.heading}</h3>
+              <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                {block.body}
+              </p>
             </ModuleCard>
           ))}
         </div>
       </SectionWrapper>
 
-      {/* 3. SERVICES PREVIEW (8 MODULE CARDS) */}
+      {/* 3. SERVICES PREVIEW — secondary bordered cards */}
       <SectionWrapper
         id="services"
-        index="02"
         eyebrow="Service Modules"
-        title="Eight focused capabilities—from interface to infrastructure."
-        subtitle="Each module operates cleanly on its own or integrates into a full product build."
+        title="Eight focused capabilities from interface to infrastructure."
+        subtitle="Each module operates cleanly on its own or integrates into a complete product build."
         showTopConnector
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -94,22 +81,24 @@ export const HomePage: React.FC = () => {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+              className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
             >
               <ModuleCard
-                code={service.code}
+                variant="secondary"
                 status={service.status}
                 statusTone={service.status === 'LIVE' ? 'live' : 'active'}
                 interactive
                 className="h-full flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="type-h3 font-bold text-offwhite mb-2 group-hover:text-electric transition-colors">
+                  <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-slate-copy leading-relaxed">{service.tagline}</p>
+                  <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                    {service.tagline}
+                  </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3 text-xs font-mono text-electric">
+                <div className="mt-6 flex items-center justify-between border-t border-[var(--color-divider)] pt-3 text-xs font-semibold text-[var(--color-accent-text)]">
                   <span>Inspect module</span>
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -128,17 +117,16 @@ export const HomePage: React.FC = () => {
       {/* 4. FEATURED WORK */}
       <SectionWrapper
         id="work"
-        index="03"
         eyebrow="Deployed Builds"
         title="Real systems shipped for campus and institutional partners."
-        subtitle="Verified deployments from our studio logbook. Case study details expand on each project page."
+        subtitle="Verified deployments from our studio logbook. Case study details open on each project page."
         showTopConnector
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {SITE_CONFIG.projects.map((project, idx) => (
-            <Reveal key={project.slug} delayMs={idx * 70}>
+            <Reveal key={project.slug} delayMs={idx * 60}>
               <ModuleCard
-                code={project.code}
+                variant="secondary"
                 status={project.status}
                 statusTone="live"
                 interactive
@@ -146,28 +134,30 @@ export const HomePage: React.FC = () => {
               >
                 <div>
                   <WorkMockupPreview slug={project.slug} category={project.category} />
-                  <p className="text-xs font-mono text-electric mb-1">
-                    {project.category} • {project.year}
-                  </p>
-                  <h3 className="type-h3 font-bold text-offwhite mb-3">{project.title}</h3>
-                  <div className="space-y-3 text-sm text-slate-copy">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-accent-text)] font-medium mb-1.5">
+                    <span>{project.category}</span>
+                    <span className="text-[var(--color-fg-subtle)]">{project.year}</span>
+                  </div>
+                  <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-3">{project.title}</h3>
+                  <div className="space-y-3 text-sm text-[var(--color-fg-muted)]">
                     <p>
-                      <strong className="text-offwhite font-medium">Problem: </strong>
+                      <strong className="text-[var(--color-fg)] font-semibold">Problem: </strong>
                       {project.problem}
                     </p>
                     <p>
-                      <strong className="text-offwhite font-medium">Solution: </strong>
+                      <strong className="text-[var(--color-fg)] font-semibold">Solution: </strong>
                       {project.solution}
                     </p>
-                    <p className="rounded-lg border border-slate-900/10 bg-midnight p-3 text-xs text-slate-copy">
-                      <strong className="text-offwhite">Outcome:</strong> {project.outcome}
+                    <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-xs text-[var(--color-fg-muted)]">
+                      <strong className="text-[var(--color-fg)]">Outcome: </strong>
+                      {project.outcome}
                     </p>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-slate-900/12 bg-midnight px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
+                        className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-0.5 text-xs text-[var(--color-fg-muted)]"
                       >
                         {tech}
                       </span>
@@ -175,21 +165,21 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/10 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-divider)] pt-4">
                   <Link
                     to={`/work/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
                   >
                     Read Case Study
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <div className="flex items-center gap-3 text-xs text-slate-muted">
+                  <div className="flex items-center gap-3 text-xs text-[var(--color-fg-subtle)]">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-offwhite"
+                        className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
                       >
                         Live <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -199,7 +189,7 @@ export const HomePage: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-offwhite"
+                        className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
                       >
                         GitHub <Code2 className="h-3.5 w-3.5" />
                       </a>
@@ -211,66 +201,72 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        {/* Partner & Testimonial proof recorded in existing codebase */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Partner pull-quotes rendered as editorial citations rather than boxed cards */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 border-t border-[var(--color-divider)]">
           {SITE_CONFIG.testimonials.map((t) => (
-            <div key={t.author} className="module-surface rounded-2xl p-6">
-              <p className="text-sm text-slate-copy leading-relaxed">“{t.quote}”</p>
-              <div className="mt-4 border-t border-slate-900/10 pt-3">
-                <p className="text-sm font-semibold text-offwhite">{t.author}</p>
-                <p className="text-xs text-slate-muted">{t.affiliation}</p>
-              </div>
-            </div>
+            <blockquote
+              key={t.author}
+              className="border-l-2 border-[var(--color-accent)] pl-5 flex flex-col justify-between"
+            >
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <footer className="mt-4">
+                <p className="text-sm font-semibold text-[var(--color-fg)]">{t.author}</p>
+                <p className="text-xs text-[var(--color-fg-subtle)]">{t.affiliation}</p>
+              </footer>
+            </blockquote>
           ))}
         </div>
       </SectionWrapper>
 
-      {/* 5. CAPABILITIES */}
+      {/* 5. CAPABILITIES — architectural structural grid (variant="none") */}
       <SectionWrapper
         id="capabilities"
-        index="04"
         eyebrow="Engineering Matrix"
         title="Full-stack technical capabilities."
         subtitle="Eight engineering disciplines wired together so design, APIs, data, AI, and security never live in silos."
         showTopConnector
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SITE_CONFIG.capabilities.map((cap) => (
-            <ModuleCard key={cap.code} code={cap.code}>
-              <h3 className="text-base font-bold text-offwhite mb-2">{cap.title}</h3>
-              <p className="text-sm text-slate-copy leading-relaxed">{cap.summary}</p>
+            <ModuleCard key={cap.code} variant="none">
+              <h3 className="text-base font-bold text-[var(--color-fg)] mb-2">{cap.title}</h3>
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">{cap.summary}</p>
             </ModuleCard>
           ))}
         </div>
       </SectionWrapper>
 
-      {/* 6. WHY SYNERGYX */}
+      {/* 6. WHY SYNERGYX — numbered operating principles */}
       <SectionWrapper
         id="principles"
-        index="05"
         eyebrow="Operating Principles"
         title="Why teams choose SynergyX."
-        subtitle="How we work—stated as verifiable engineering practices rather than inflated promises."
+        subtitle="How we work, stated as verifiable engineering practices rather than inflated promises."
         showTopConnector
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SITE_CONFIG.principles.map((p) => (
-            <div key={p.code} className="module-surface rounded-2xl p-6">
-              <span className="font-mono text-xs text-electric">PRINCIPLE // {p.code}</span>
-              <h3 className="type-h3 font-bold text-offwhite mt-2 mb-2">{p.title}</h3>
-              <p className="text-sm text-slate-copy leading-relaxed">{p.description}</p>
+            <div key={p.code} className="border-t border-[var(--color-divider)] pt-5">
+              <span className="text-xs font-semibold text-[var(--color-accent-text)]">
+                Principle {p.code}
+              </span>
+              <h3 className="type-h3 font-bold text-[var(--color-fg)] mt-1.5 mb-2">{p.title}</h3>
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                {p.description}
+              </p>
             </div>
           ))}
         </div>
       </SectionWrapper>
 
-      {/* 7. PROCESS (5-STAGE INTERACTIVE BUILD PIPELINE) */}
+      {/* 7. PROCESS (5-STAGE SEQUENTIAL BUILD PIPELINE) */}
       <SectionWrapper
         id="process"
-        index="06"
         eyebrow="The Build Pipeline"
-        title="Five compiled stages from raw idea to live release."
-        subtitle="Inspect each stage of our build workflow. Every step outputs a tangible artifact before the next begins."
+        title="Five sequential stages from idea to release."
+        subtitle="Inspect each stage of our build workflow. Every step delivers a verified artifact before the next begins."
         showTopConnector
       >
         <div className="module-surface rounded-2xl p-6 md:p-8">
@@ -289,22 +285,28 @@ export const HomePage: React.FC = () => {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveStageIdx(idx)}
-                  className={`text-left rounded-xl border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-electric cursor-pointer ${
+                  className={`text-left rounded-xl border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer ${
                     selected
-                      ? 'border-electric bg-electric/10 text-offwhite'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
                       : compiled
-                        ? 'border-electric/35 bg-midnight text-offwhite hover:border-electric/60'
-                        : 'border-slate-900/12 bg-white text-slate-copy hover:border-slate-900/25 hover:text-offwhite'
+                        ? 'border-[var(--color-badge-active-bd)] bg-[var(--color-bg)] text-[var(--color-fg)] hover:border-[var(--color-accent)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between font-mono text-xs mb-1.5">
-                    <span className={selected ? 'text-electric font-semibold' : 'text-slate-muted'}>
-                      STAGE {stage.stage}
+                  <div className="flex items-center justify-between text-xs mb-1.5">
+                    <span
+                      className={
+                        selected
+                          ? 'text-[var(--color-accent-text)] font-semibold'
+                          : 'text-[var(--color-fg-subtle)]'
+                      }
+                    >
+                      Stage {stage.stage}
                     </span>
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 rounded-full ${
-                        compiled ? 'bg-electric' : 'bg-slate-900/20'
+                        compiled ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-border-strong)]'
                       }`}
                     />
                   </div>
@@ -314,25 +316,28 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div role="tabpanel" className="rounded-xl border border-slate-900/12 bg-midnight p-6">
+          <div
+            role="tabpanel"
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-electric">
+              <div className="flex items-center gap-2 text-xs font-medium text-[var(--color-accent-text)]">
                 <Terminal className="h-4 w-4" />
                 <span>{SITE_CONFIG.processStages[activeStageIdx].verb}</span>
               </div>
-              <StatusPill label={`Stage ${SITE_CONFIG.processStages[activeStageIdx].stage} / 05`} />
+              <StatusPill label={`Stage ${SITE_CONFIG.processStages[activeStageIdx].stage} of 5`} />
             </div>
-            <h3 className="type-h3 font-bold text-offwhite mb-2">
+            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
               {SITE_CONFIG.processStages[activeStageIdx].title}
             </h3>
-            <p className="text-sm md:text-base text-slate-copy leading-relaxed mb-5">
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed mb-5 max-w-[65ch]">
               {SITE_CONFIG.processStages[activeStageIdx].summary}
             </p>
             <div className="flex flex-wrap gap-2">
               {SITE_CONFIG.processStages[activeStageIdx].deliverables.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-slate-900/12 bg-white px-3 py-1.5 text-xs text-offwhite"
+                  className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-fg)]"
                 >
                   ✓ {item}
                 </span>
@@ -342,39 +347,38 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-6 flex justify-end">
             <ButtonLink to="/process" variant="ghost" size="sm">
-              Explore full process &amp; internship track →
+              Explore Full Process &amp; Cohort Metrics
             </ButtonLink>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* 8. TECHNOLOGY ECOSYSTEM */}
+      {/* 8. TECHNOLOGY ECOSYSTEM — clean layered columns */}
       <SectionWrapper
         id="ecosystem"
-        index="07"
         eyebrow="Technology Ecosystem"
         title="Tools our crew actively ships with."
-        subtitle="Organized by architectural layer—only frameworks and services we actively maintain in production or studio labs."
+        subtitle="Organized by architectural layer—only frameworks and services we maintain in production or studio labs."
         showTopConnector
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {SITE_CONFIG.ecosystem.map((group) => (
-            <ModuleCard key={group.layer}>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-electric mb-4">
+            <div key={group.layer} className="border-t-2 border-[var(--color-accent)] pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-4">
                 {group.layer}
               </h3>
-              <ul className="space-y-2 text-sm text-offwhite">
+              <ul className="space-y-2 text-sm text-[var(--color-fg)]">
                 {group.tools.map((tool) => (
                   <li key={tool} className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-violet-accent"
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-warm)]"
                     />
                     <span>{tool}</span>
                   </li>
                 ))}
               </ul>
-            </ModuleCard>
+            </div>
           ))}
         </div>
       </SectionWrapper>
@@ -382,42 +386,52 @@ export const HomePage: React.FC = () => {
       {/* 9. COMMUNITY & INNOVATION */}
       <SectionWrapper
         id="community"
-        index="08"
         eyebrow="Community & Studio Lab"
         title="Learning in the open and shipping practical utilities."
         subtitle="Explore our developer tools, technical notes, workshops, and student contributor tracks."
         showTopConnector
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <ModuleCard code="LAB-01" status="LIVE" statusTone="live" interactive>
-            <h3 className="type-h3 font-bold text-offwhite mb-2">Developer Utilities</h3>
-            <p className="text-sm text-slate-copy mb-5">
+          <ModuleCard variant="secondary" status="LIVE" statusTone="live" interactive>
+            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Developer Utilities</h3>
+            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
               Client-side QR generator, password strength analyzer, JSON formatter/validator, and
               HTML SEO tag checker.
             </p>
-            <Link to="/tools" className="text-sm font-semibold text-electric hover:underline">
-              Open /tools →
+            <Link
+              to="/tools"
+              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+            >
+              Open Tools
             </Link>
           </ModuleCard>
 
-          <ModuleCard code="LAB-02" status="ACTIVE">
-            <h3 className="type-h3 font-bold text-offwhite mb-2">Workshops &amp; Events</h3>
-            <p className="text-sm text-slate-copy mb-5">
+          <ModuleCard variant="secondary" status="ACTIVE">
+            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
+              Workshops &amp; Events
+            </h3>
+            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
               Campus technical sessions, 30 Days of AI notes, and hands-on engineering sprints at JJ
               College.
             </p>
-            <Link to="/community" className="text-sm font-semibold text-electric hover:underline">
-              Visit /community →
+            <Link
+              to="/community"
+              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+            >
+              Visit Community
             </Link>
           </ModuleCard>
 
-          <ModuleCard code="LAB-03" status="OPEN">
-            <h3 className="type-h3 font-bold text-offwhite mb-2">Student Internships</h3>
-            <p className="text-sm text-slate-copy mb-5">
+          <ModuleCard variant="secondary" status="OPEN">
+            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Student Internships</h3>
+            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
               {SITE_CONFIG.internshipOverview.duration}. {SITE_CONFIG.internshipOverview.mode}.
             </p>
-            <Link to="/careers" className="text-sm font-semibold text-electric hover:underline">
-              View open tracks →
+            <Link
+              to="/careers"
+              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+            >
+              View Open Tracks
             </Link>
           </ModuleCard>
         </div>
@@ -426,20 +440,17 @@ export const HomePage: React.FC = () => {
       {/* 10. STRAIGHT ANSWERS (FAQ PREVIEW) */}
       <SectionWrapper
         id="answers"
-        index="09"
         eyebrow="Straight Answers"
         title="Direct answers before you start."
         subtitle="Verified facts on scope, estimation, technology, browser tool privacy, and studio origin."
         showTopConnector
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SITE_CONFIG.faqs.slice(0, 4).map((faq, idx) => (
-            <Reveal key={faq.slug} delayMs={idx * 60}>
-              <ModuleCard code={`FAQ-0${idx + 1}`} interactive className="h-full">
-                <h3 className="type-h3 font-bold text-offwhite mb-2.5">{faq.question}</h3>
-                <p className="text-sm text-slate-copy leading-relaxed">{faq.answer}</p>
-              </ModuleCard>
-            </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {SITE_CONFIG.faqs.slice(0, 4).map((faq) => (
+            <ModuleCard key={faq.slug} variant="none" className="h-full">
+              <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2.5">{faq.question}</h3>
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">{faq.answer}</p>
+            </ModuleCard>
           ))}
         </div>
         <div className="mt-8 flex justify-end">
@@ -450,22 +461,19 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 11. FINAL CTA */}
+      {/* 11. FINAL CTA — ONE deliberate chamfered spotlight moment */}
       <SectionWrapper showTopConnector className="pb-24">
-        <div className="sx-chamfer-frame">
-          <div className="sx-chamfer-frame-inner relative overflow-hidden p-8 md:p-14 text-center">
+        <ModuleCard variant="primary" interactive className="text-center">
+          <div className="relative overflow-hidden py-6 md:py-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-build-grid opacity-40"
+              className="pointer-events-none absolute inset-0 bg-build-grid opacity-35"
             />
             <div className="relative z-10 mx-auto max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric mb-3">
-                10 // READY TO COMPILE
-              </p>
-              <h2 className="type-h1 font-bold text-offwhite mb-4">
+              <h2 className="type-h1 font-bold text-[var(--color-fg)] mb-4">
                 HAVE AN IDEA? LET&apos;S ENGINEER IT.
               </h2>
-              <p className="text-base text-slate-copy mb-8">
+              <p className="text-base text-[var(--color-fg-muted)] mb-8 max-w-[58ch] mx-auto">
                 Share your scope through our Guided Wizard, submit a direct brief, or calculate an
                 indicative build range first.
               </p>
@@ -481,7 +489,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </ModuleCard>
       </SectionWrapper>
     </>
   );

@@ -6,9 +6,16 @@ import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { useTheme } from '@/context/ThemeContext';
 
 export const ProcessPage: React.FC = () => {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
+  const axisColor = isDark ? '#9aa7b8' : '#3d4653';
+  const appliedColor = isDark ? '#475569' : '#94a3b8';
+  const selectedColor = isDark ? '#0f76c0' : '#0a6f8c';
 
   return (
     <>
@@ -18,10 +25,9 @@ export const ProcessPage: React.FC = () => {
         path="/process"
       />
       <SectionWrapper
-        index="PROC // 05"
         eyebrow="Engineering Workflow"
-        title="Discover → Strategise → Design → Engineer → Launch & Evolve."
-        subtitle="Each stage locks in clear deliverables and verification gates before advancing."
+        title="Five structured stages from discovery to release."
+        subtitle="Discover, Strategise, Design, Engineer, and Launch & Evolve. Each stage locks in clear deliverables before advancing."
       >
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -32,13 +38,15 @@ export const ProcessPage: React.FC = () => {
                   key={stage.stage}
                   type="button"
                   onClick={() => setActiveStageIdx(idx)}
-                  className={`text-left rounded-xl border p-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-electric ${
+                  className={`text-left rounded-xl border p-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
                     active
-                      ? 'border-electric bg-electric/10 text-offwhite'
-                      : 'border-slate-900/12 bg-white text-slate-copy hover:border-slate-900/30 hover:text-offwhite'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg)]'
                   }`}
                 >
-                  <p className="font-mono text-xs text-electric-bright mb-1">STAGE {stage.stage}</p>
+                  <p className="text-xs font-medium text-[var(--color-accent-text)] mb-1">
+                    Stage {stage.stage}
+                  </p>
                   <p className="font-display font-bold">{stage.title}</p>
                 </button>
               );
@@ -46,26 +54,26 @@ export const ProcessPage: React.FC = () => {
           </div>
 
           <ModuleCard
-            code={`STAGE ${SITE_CONFIG.processStages[activeStageIdx].stage}`}
+            code={`Stage ${SITE_CONFIG.processStages[activeStageIdx].stage}`}
             status={SITE_CONFIG.processStages[activeStageIdx].verb}
           >
-            <div className="flex items-center gap-2 text-electric-bright font-mono text-xs mb-2">
+            <div className="flex items-center gap-2 text-[var(--color-accent-text)] text-xs font-medium mb-2">
               <Terminal className="h-4 w-4" />
-              <span>ACTIVE BUILD STAGE</span>
+              <span>Active Build Stage</span>
             </div>
-            <h2 className="type-h2 font-bold text-offwhite mb-3">
+            <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-3">
               {SITE_CONFIG.processStages[activeStageIdx].title}
             </h2>
-            <p className="text-base text-slate-copy mb-6 max-w-3xl">
+            <p className="text-base text-[var(--color-fg-muted)] mb-6 max-w-[65ch]">
               {SITE_CONFIG.processStages[activeStageIdx].summary}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {SITE_CONFIG.processStages[activeStageIdx].deliverables.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-2 rounded-xl border border-slate-900/12 bg-midnight p-3 text-sm text-offwhite"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-sm text-[var(--color-fg)]"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-electric-bright shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--color-accent-text)] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -73,16 +81,15 @@ export const ProcessPage: React.FC = () => {
           </ModuleCard>
         </div>
 
-        {/* Cohort Chart from real codebase stats */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-bright mb-2">
-              STUDIO INTERNSHIP COHORT
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2">
+              Studio Internship Cohort
             </p>
-            <h2 className="type-h2 font-bold text-offwhite mb-4">
-              Built with mentorship and real client sprints.
+            <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-4">
+              Built with mentorship and live client sprints.
             </h2>
-            <p className="text-sm md:text-base text-slate-copy leading-relaxed mb-6">
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed mb-6 max-w-[60ch]">
               {SITE_CONFIG.internshipOverview.duration}.{' '}
               {SITE_CONFIG.internshipOverview.compensation}.{' '}
               {SITE_CONFIG.internshipOverview.certification}.
@@ -93,17 +100,25 @@ export const ProcessPage: React.FC = () => {
             </ButtonLink>
           </div>
 
-          <ModuleCard code="COHORT // SNAPSHOT">
+          <ModuleCard code="Cohort Intake Snapshot">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 className="text-sm font-semibold text-offwhite">
-                Cohort Intake Snapshot (Codebase Record)
+              <h3 className="text-sm font-semibold text-[var(--color-fg)]">
+                Intake Breakdown (Codebase Record)
               </h3>
-              <div className="flex items-center gap-4 text-xs text-slate-muted">
+              <div className="flex items-center gap-4 text-xs text-[var(--color-fg-subtle)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-slate-600" /> Applied
+                  <span
+                    className="h-2.5 w-2.5 rounded-sm"
+                    style={{ backgroundColor: appliedColor }}
+                  />
+                  Applied
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-electric" /> Selected
+                  <span
+                    className="h-2.5 w-2.5 rounded-sm"
+                    style={{ backgroundColor: selectedColor }}
+                  />
+                  Selected
                 </span>
               </div>
             </div>
@@ -112,20 +127,25 @@ export const ProcessPage: React.FC = () => {
                 <BarChart data={[...SITE_CONFIG.internshipOverview.cohortSnapshot]}>
                   <XAxis
                     dataKey="track"
-                    stroke="#525e6e"
-                    tick={{ fill: '#3d4653', fontSize: 12 }}
+                    stroke={axisColor}
+                    tick={{ fill: axisColor, fontSize: 12 }}
                   />
-                  <YAxis stroke="#525e6e" tick={{ fill: '#3d4653', fontSize: 12 }} width={32} />
+                  <YAxis stroke={axisColor} tick={{ fill: axisColor, fontSize: 12 }} width={32} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#ffffff',
-                      border: '1px solid rgba(18,33,46,0.16)',
+                      backgroundColor: isDark ? '#11151d' : '#ffffff',
+                      border: `1px solid ${isDark ? '#2a303d' : 'rgba(18,33,46,0.16)'}`,
                       borderRadius: '10px',
-                      color: '#12212e',
+                      color: isDark ? '#e8ebf0' : '#12212e',
                     }}
                   />
-                  <Bar dataKey="applied" name="Applied" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="selected" name="Selected" fill="#0a6f8c" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="applied" name="Applied" fill={appliedColor} radius={[4, 4, 0, 0]} />
+                  <Bar
+                    dataKey="selected"
+                    name="Selected"
+                    fill={selectedColor}
+                    radius={[4, 4, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>

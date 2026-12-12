@@ -42,47 +42,41 @@ export const ServiceDetailPage: React.FC = () => {
       />
 
       <SectionWrapper
-        index={service.code}
-        eyebrow="Service Module Specification"
+        eyebrow="Service Specification"
         title={service.title}
         subtitle={service.tagline}
       >
         <div className="mb-8">
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm text-slate-copy hover:text-offwhite"
+            className="inline-flex items-center gap-2 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
           >
             <ArrowLeft className="h-4 w-4" />
             All Services
           </Link>
         </div>
 
-        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-y border-slate-900/12 py-5">
+        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-y border-[var(--color-divider)] py-5">
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
-              Module ID
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-offwhite">{service.code}</dd>
+            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Module ID</dt>
+            <dd className="mt-1 text-sm font-semibold text-[var(--color-fg)]">{service.code}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
-              Ideal For
-            </dt>
-            <dd className="mt-1 text-sm text-slate-copy">{service.useCases[0]}</dd>
+            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Ideal For</dt>
+            <dd className="mt-1 text-sm text-[var(--color-fg-muted)]">{service.useCases[0]}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
-              Studio Base
-            </dt>
-            <dd className="mt-1 text-sm text-slate-copy">Trichy, Tamil Nadu</dd>
+            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Studio Base</dt>
+            <dd className="mt-1 text-sm text-[var(--color-fg-muted)]">Trichy, Tamil Nadu</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
-              Quick Action
-            </dt>
+            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Quick Action</dt>
             <dd className="mt-1 text-sm">
-              <Link to="/contact?mode=wizard" className="text-electric hover:underline">
-                Scope in Guided Wizard →
+              <Link
+                to="/contact?mode=wizard"
+                className="font-medium text-[var(--color-accent-text)] hover:underline"
+              >
+                Scope in Guided Wizard
               </Link>
             </dd>
           </div>
@@ -91,37 +85,41 @@ export const ServiceDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <ModuleCard
-              code="OVERVIEW"
+              code="Overview"
               status={service.status}
               statusTone={service.status === 'LIVE' ? 'live' : 'active'}
             >
-              <h2 className="type-h3 font-bold text-offwhite mb-3">Scope &amp; Approach</h2>
-              <p className="text-base text-slate-copy leading-relaxed">{service.description}</p>
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">
+                Scope &amp; Approach
+              </h2>
+              <p className="text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                {service.description}
+              </p>
             </ModuleCard>
 
-            <ModuleCard code="BENEFITS">
-              <h2 className="type-h3 font-bold text-offwhite mb-4">Key Benefits</h2>
+            <ModuleCard variant="none">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-4">Key Benefits</h2>
               <ul className="space-y-3">
                 {service.benefits.map((benefit) => (
                   <li
                     key={benefit}
-                    className="flex items-start gap-3 text-sm md:text-base text-slate-copy"
+                    className="flex items-start gap-3 text-sm md:text-base text-[var(--color-fg-muted)]"
                   >
-                    <CheckCircle2 className="h-5 w-5 text-electric shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
                     <span>{benefit}</span>
                   </li>
                 ))}
               </ul>
             </ModuleCard>
 
-            <ModuleCard code="USE CASES">
-              <h2 className="type-h3 font-bold text-offwhite mb-4">Typical Use Cases</h2>
-              <ul className="space-y-2.5 text-sm md:text-base text-slate-copy">
+            <ModuleCard variant="none">
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-4">Typical Use Cases</h2>
+              <ul className="space-y-2.5 text-sm md:text-base text-[var(--color-fg-muted)]">
                 {service.useCases.map((uc) => (
                   <li key={uc} className="flex items-center gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-violet-accent"
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-warm)]"
                     />
                     <span>{uc}</span>
                   </li>
@@ -131,13 +129,13 @@ export const ServiceDetailPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <ModuleCard code="TECH STACK">
-              <h2 className="text-base font-bold text-offwhite mb-4">Core Technologies</h2>
+            <ModuleCard code="Core Technologies">
+              <h2 className="text-base font-bold text-[var(--color-fg)] mb-4">Stack</h2>
               <div className="flex flex-wrap gap-2">
                 {service.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-slate-900/12 bg-midnight px-3 py-1.5 font-mono text-xs text-offwhite"
+                    className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-xs text-[var(--color-fg)]"
                   >
                     {tech}
                   </span>
@@ -145,12 +143,12 @@ export const ServiceDetailPage: React.FC = () => {
               </div>
             </ModuleCard>
 
-            <ModuleCard code="ENGAGE" status="ENQUIRY">
-              <h2 className="text-base font-bold text-offwhite mb-2">
+            <ModuleCard variant="primary" interactive status="Enquiry">
+              <h2 className="text-base font-bold text-[var(--color-fg)] mb-2">
                 Start a {service.shortTitle} build
               </h2>
-              <p className="text-sm text-slate-copy mb-5">
-                Tell us your requirements or generate an indicative estimate first.
+              <p className="text-sm text-[var(--color-fg-muted)] mb-5">
+                Tell us your requirements or calculate an indicative estimate first.
               </p>
               <div className="space-y-3">
                 <ButtonLink

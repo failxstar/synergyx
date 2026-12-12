@@ -400,11 +400,11 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
     <div className="space-y-6">
       {/* Progress telemetry bar */}
       <div>
-        <div className="mb-2 flex items-center justify-between font-mono text-xs uppercase tracking-widest">
-          <span className="text-slate-muted">
-            Wizard Step {step} of {TOTAL_STEPS}
+        <div className="mb-2 flex items-center justify-between text-xs font-semibold">
+          <span className="text-[var(--color-fg-subtle)]">
+            Step {step} of {TOTAL_STEPS}
           </span>
-          <span className="text-electric">{progressPct}%</span>
+          <span className="text-[var(--color-accent-text)]">{progressPct}%</span>
         </div>
         <div
           role="progressbar"
@@ -412,10 +412,10 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
           aria-valuemin={1}
           aria-valuemax={TOTAL_STEPS}
           aria-label="Guided scope wizard progress"
-          className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/10"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-surface-elevated)]"
         >
           <div
-            className="h-full bg-electric transition-all duration-300"
+            className="h-full bg-[var(--color-accent)] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -424,10 +424,10 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       {stepErrors.length > 0 && (
         <div
           role="alert"
-          className="rounded-xl border border-red-700/25 bg-red-50 p-3.5 text-sm text-red-800 space-y-1"
+          className="rounded-xl border border-[var(--color-badge-err-bd)] bg-[var(--color-badge-err-bg)] p-3.5 text-sm text-[var(--color-badge-err-fg)] space-y-1"
         >
           {stepErrors.map((err) => (
-            <p key={err}>• {err}</p>
+            <p key={err}>{err}</p>
           ))}
         </div>
       )}
@@ -435,8 +435,8 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       {/* STEP 1: SERVICE */}
       {step === 1 && (
         <div className="space-y-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-electric">
-            01 // Select Primary Module
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
+            Step 1 — Select Primary Module
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {SERVICE_OPTIONS.map((option) => {
@@ -453,18 +453,18 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                     }
                     setStepErrors([]);
                   }}
-                  className={`flex min-h-[52px] items-center gap-3 rounded-xl border px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide transition-colors cursor-pointer ${
+                  className={`flex min-h-[52px] items-center gap-3 rounded-xl border px-4 py-3 text-left text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
                     selected
-                      ? 'border-electric bg-electric/10 text-offwhite'
-                      : 'border-slate-900/12 bg-white text-slate-copy hover:border-electric/45 hover:text-offwhite'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                       selected
-                        ? 'border-electric bg-electric text-white'
-                        : 'border-slate-900/20 bg-slate-900/5'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
+                        : 'border-[var(--color-border-strong)] bg-[var(--color-surface)]'
                     }`}
                   >
                     {selected && <Check className="h-3.5 w-3.5" />}
@@ -480,15 +480,17 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       {/* STEP 2: TAILORED QUESTIONS */}
       {step === 2 && (
         <div className="space-y-6">
-          <p className="font-mono text-xs uppercase tracking-wider text-electric">
-            02 // Scope Parameters — {service}
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
+            Step 2 — Scope Parameters ({service})
           </p>
           {questions.map((q) => (
             <div key={q.id} className="space-y-2.5">
-              <p className="text-sm font-semibold text-offwhite">
+              <p className="text-sm font-semibold text-[var(--color-fg)]">
                 {q.label}
                 {q.optional && (
-                  <span className="ml-1.5 text-xs font-normal text-slate-muted">(optional)</span>
+                  <span className="ml-1.5 text-xs font-normal text-[var(--color-fg-subtle)]">
+                    (optional)
+                  </span>
                 )}
               </p>
               {q.type === 'text' ? (
@@ -500,7 +502,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                     setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }));
                   }}
                   placeholder={q.placeholder}
-                  className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
                 />
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -524,13 +526,15 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                         }}
                         className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                           selected
-                            ? 'border-electric bg-electric/10 text-offwhite'
-                            : 'border-slate-900/12 bg-white text-slate-copy hover:border-electric/45 hover:text-offwhite'
+                            ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                            : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                         }`}
                       >
                         <CheckCircle2
                           className={`h-3.5 w-3.5 ${
-                            selected ? 'text-electric' : 'text-slate-muted/50'
+                            selected
+                              ? 'text-[var(--color-accent-text)]'
+                              : 'text-[var(--color-fg-subtle)]'
                           }`}
                         />
                         {opt}
@@ -548,8 +552,8 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       {step === 3 && (
         <div className="space-y-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-electric mb-3">
-              03 // Indicative Budget Band
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-3">
+              Step 3 — Indicative Budget Band
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {BUDGET_BANDS.map((band) => {
@@ -565,13 +569,15 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                     }}
                     className={`flex min-h-[48px] items-center gap-2.5 rounded-xl border px-4 py-2.5 text-left text-xs font-semibold transition-colors cursor-pointer ${
                       selected
-                        ? 'border-electric bg-electric/10 text-offwhite'
-                        : 'border-slate-900/12 bg-white text-slate-copy hover:border-electric/45 hover:text-offwhite'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                     }`}
                   >
                     <CheckCircle2
                       className={`h-4 w-4 shrink-0 ${
-                        selected ? 'text-electric' : 'text-slate-muted/50'
+                        selected
+                          ? 'text-[var(--color-accent-text)]'
+                          : 'text-[var(--color-fg-subtle)]'
                       }`}
                     />
                     <span>{band}</span>
@@ -582,7 +588,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
           </div>
 
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-electric mb-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-3">
               Target Timeline
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -599,13 +605,15 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                     }}
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       selected
-                        ? 'border-electric bg-electric/10 text-offwhite'
-                        : 'border-slate-900/12 bg-white text-slate-copy hover:border-electric/45 hover:text-offwhite'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                     }`}
                   >
                     <CheckCircle2
                       className={`h-3.5 w-3.5 ${
-                        selected ? 'text-electric' : 'text-slate-muted/50'
+                        selected
+                          ? 'text-[var(--color-accent-text)]'
+                          : 'text-[var(--color-fg-subtle)]'
                       }`}
                     />
                     <span>{item}</span>
@@ -631,8 +639,8 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
             />
           </div>
 
-          <div className="rounded-xl border border-slate-900/12 bg-midnight p-3.5 text-xs text-slate-copy whitespace-pre-wrap">
-            <p className="font-mono uppercase tracking-wider text-electric mb-1.5">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5 text-xs text-[var(--color-fg-muted)] whitespace-pre-wrap">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-1.5">
               Compiled Scope Preview
             </p>
             {composedDescription}
@@ -739,9 +747,9 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
             <div className="flex flex-wrap gap-2">
               <a
                 href={mailtoHref}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/15 bg-white px-3 py-2 text-xs text-slate-copy hover:border-slate-900/25 hover:text-offwhite"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]"
               >
-                <Mail className="h-3.5 w-3.5 text-electric" /> Email Copy
+                <Mail className="h-3.5 w-3.5 text-[var(--color-accent-text)]" /> Email Copy
               </a>
               {cleanWhatsapp && (
                 <a
@@ -750,9 +758,10 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/15 bg-white px-3 py-2 text-xs text-slate-copy hover:border-slate-900/25 hover:text-offwhite"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-fg-muted)] hover:border-[var(--color-status-live)] hover:text-[var(--color-fg)]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-status-live" /> WhatsApp Copy
+                  <MessageCircle className="h-3.5 w-3.5 text-[var(--color-status-live)]" /> WhatsApp
+                  Copy
                 </a>
               )}
             </div>
@@ -765,7 +774,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       )}
 
       {/* Navigation bar */}
-      <div className="flex items-center justify-between border-t border-slate-900/10 pt-5">
+      <div className="flex items-center justify-between border-t border-[var(--color-divider)] pt-5">
         <div className="flex items-center gap-2">
           {step > 1 && (
             <Button

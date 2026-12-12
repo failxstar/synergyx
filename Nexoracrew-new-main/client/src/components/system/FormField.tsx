@@ -17,7 +17,7 @@ interface FormFieldProps {
 }
 
 const INPUT_BASE =
-  'w-full rounded-xl border bg-white px-4 py-3 text-sm text-offwhite placeholder:text-slate-muted/75 focus:outline-none focus:ring-2 transition-colors';
+  'w-full rounded-xl border bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none focus:ring-2 transition-colors';
 
 export const FormField: React.FC<FormFieldProps> = ({
   id,
@@ -35,10 +35,10 @@ export const FormField: React.FC<FormFieldProps> = ({
 
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={id} className="block text-sm font-medium text-slate-copy">
+      <label htmlFor={id} className="block text-sm font-medium text-[var(--color-fg)]">
         {label}
         {required && (
-          <span aria-hidden="true" className="ml-1 text-electric">
+          <span aria-hidden="true" className="ml-1 text-[var(--color-accent-text)]">
             *
           </span>
         )}
@@ -50,17 +50,21 @@ export const FormField: React.FC<FormFieldProps> = ({
         className: cn(
           INPUT_BASE,
           error
-            ? 'border-status-error focus:border-status-error focus:ring-status-error/25'
-            : 'border-slate-900/18 focus:border-electric focus:ring-electric/25'
+            ? 'border-[var(--color-accent-warm)] focus:border-[var(--color-accent-warm)] focus:ring-[var(--color-badge-warn-bd)]'
+            : 'border-[var(--color-border-strong)] focus:border-[var(--color-accent)] focus:ring-[var(--color-badge-active-bd)]'
         ),
       })}
       {hint && !error && (
-        <p id={hintId} className="text-xs text-slate-muted">
+        <p id={hintId} className="text-xs text-[var(--color-fg-subtle)]">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-red-700">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-[var(--color-accent-warm)]"
+        >
           {error}
         </p>
       )}

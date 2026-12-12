@@ -217,4 +217,50 @@ test.describe('SynergyX 2.0 E2E suite', () => {
     await expect(page.getByText('Enquiry Received')).toBeVisible();
     await expect(page.getByText(/SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
   });
+
+  test('Dual-theme toggle switches between Light Editorial and Engineered Dark, persists on reload, and preserves a11y structure', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    // Light Editorial default
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
+
+    // Toggle to Engineered Dark
+    await page.getByRole('button', { name: /Switch to engineered dark theme/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const darkBg = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
+    );
+    expect(darkBg.toLowerCase()).toBe('#0a0e17');
+
+    // Reload and verify persistence without CSP or runtime errors
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    // Check dark mode routes have zero horizontal overflow
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow, `Dark mode horizontal overflow at ${width}px`).toBe(false);
+    }
+
+    // Switch back to Light Editorial cleanly
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole('button', { name: /Switch to light editorial theme/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    expect(errors).toEqual([]);
+  });
 });
