@@ -364,11 +364,11 @@ body {
   left: 0.75rem;
 }
 
-/* Single orchestrated hero load reveal */
+/* Single orchestrated hero load reveal (keeps opacity: 1 on first frame so LCP never flashes blank) */
 @keyframes heroReveal {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 1;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;

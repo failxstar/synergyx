@@ -174,12 +174,18 @@ export const Navbar: React.FC = () => {
             aria-label={themeToggleLabel}
             aria-pressed={theme === 'dark'}
             title={themeToggleLabel}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 xl:px-3 text-xs font-semibold text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+              <>
+                <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+                <span className="hidden xl:inline">Light</span>
+              </>
             ) : (
-              <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+              <>
+                <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+                <span className="hidden xl:inline">Dark</span>
+              </>
             )}
           </button>
 

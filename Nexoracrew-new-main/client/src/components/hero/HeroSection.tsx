@@ -38,21 +38,30 @@ export const HeroSection: React.FC = () => {
 
   useEffect(() => {
     if (prefersReducedMotion() || prefersDataSaver()) return;
-    if (window.innerWidth < 768) return;
     if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) return;
     if (!canUseWebGL()) return;
 
-    const mountCanvas = () => setEnableCanvas(true);
+    const mq = window.matchMedia('(min-width: 768px)');
     let idleId: number | undefined;
     let timerId: number | undefined;
 
-    if (typeof window.requestIdleCallback === 'function') {
-      idleId = window.requestIdleCallback(mountCanvas, { timeout: 1400 });
-    } else {
-      timerId = window.setTimeout(mountCanvas, 350);
-    }
+    const syncCanvas = () => {
+      if (!mq.matches) {
+        setEnableCanvas(false);
+        return;
+      }
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => setEnableCanvas(true), { timeout: 1400 });
+      } else {
+        timerId = window.setTimeout(() => setEnableCanvas(true), 350);
+      }
+    };
+
+    syncCanvas();
+    mq.addEventListener('change', syncCanvas);
 
     return () => {
+      mq.removeEventListener('change', syncCanvas);
       if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(idleId);
       }

@@ -13,15 +13,15 @@ interface NodePoint {
 
 const BUILD_NODES: NodePoint[] = [
   // Central SynergyX mark vertices (triangle + core relay)
-  { start: [-3.4, 2.2, -1.2], target: [-0.9, 0.9, 0], role: 'primary' },
-  { start: [3.2, 2.4, -0.8], target: [0.9, 0.9, 0], role: 'warm' },
-  { start: [0.2, -2.8, 1.1], target: [0, -0.95, 0], role: 'ink' },
-  // Architectural relay ring
-  { start: [-4.2, -1.4, -1.6], target: [-2.1, -0.2, -0.3], role: 'primary' },
-  { start: [4.0, -1.8, -1.4], target: [2.1, -0.2, -0.3], role: 'ink' },
-  { start: [-2.4, 3.0, -1.5], target: [-1.7, 1.5, -0.4], role: 'muted' },
-  { start: [2.8, -3.1, -1.2], target: [1.5, -1.5, -0.4], role: 'primary' },
-  { start: [0.1, 3.3, -1.4], target: [0, 1.85, -0.2], role: 'muted' },
+  { start: [-1.4, 1.3, -0.8], target: [-0.85, 0.85, 0], role: 'primary' },
+  { start: [1.5, 1.4, -0.6], target: [0.85, 0.85, 0], role: 'warm' },
+  { start: [0.1, -1.5, 0.7], target: [0, -0.9, 0], role: 'ink' },
+  // Architectural relay ring kept cleanly framed on the right viewport
+  { start: [-1.8, -0.8, -1.0], target: [-1.65, -0.15, -0.25], role: 'primary' },
+  { start: [1.9, -0.9, -0.9], target: [1.75, -0.15, -0.25], role: 'ink' },
+  { start: [-1.3, 1.7, -1.0], target: [-1.4, 1.35, -0.35], role: 'muted' },
+  { start: [1.4, -1.6, -0.8], target: [1.25, -1.25, -0.35], role: 'primary' },
+  { start: [0.05, 1.85, -0.9], target: [0, 1.55, -0.2], role: 'muted' },
 ];
 
 const EDGES: Array<[number, number]> = [
@@ -48,8 +48,8 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
   const nodeRefs = useRef<Array<THREE.Mesh | null>>([]);
 
   // Share low-poly icosahedron geometries (< 200 total triangles across all 8 nodes)
-  const coreGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.095, 0), []);
-  const relayGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.065, 0), []);
+  const coreGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.062, 0), []);
+  const relayGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.044, 0), []);
 
   const materials = useMemo(() => {
     const palette = isDark
@@ -85,7 +85,7 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
 
   useFrame((state, delta) => {
     if (!reducedMotion) {
-      progressRef.current = Math.min(1, progressRef.current + delta * 0.45);
+      progressRef.current = Math.min(1, progressRef.current + delta * 0.9);
     }
     const eased = reducedMotion ? 1 : 1 - Math.pow(1 - progressRef.current, 3);
 
@@ -95,8 +95,8 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
     });
 
     if (groupRef.current && !reducedMotion) {
-      const targetRotY = state.pointer.x * 0.16;
-      const targetRotX = -state.pointer.y * 0.1;
+      const targetRotY = state.pointer.x * 0.14;
+      const targetRotX = -state.pointer.y * 0.08;
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         targetRotY,
@@ -114,7 +114,7 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
   const relayEdgeColor = isDark ? '#2A303D' : '#64748B';
 
   return (
-    <group ref={groupRef} position={[1.35, 0.1, 0]}>
+    <group ref={groupRef} position={[1.55, 0.08, 0]}>
       {BUILD_NODES.map((node, idx) => (
         <mesh
           key={idx}
@@ -133,7 +133,7 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
           color={idx < 3 ? primaryEdgeColor : relayEdgeColor}
           lineWidth={idx < 3 ? 1.8 : 1}
           transparent
-          opacity={idx < 3 ? 0.68 : 0.35}
+          opacity={idx < 3 ? 0.65 : 0.34}
         />
       ))}
     </group>
