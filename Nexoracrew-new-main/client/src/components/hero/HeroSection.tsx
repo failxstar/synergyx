@@ -105,14 +105,14 @@ export const HeroSection: React.FC = () => {
       />
 
       <span className="sr-only">
-        Interactive architectural node diagram assembling into the SynergyX mark.
+        Interactive architectural node diagram assembling into the INSYRAA mark.
       </span>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <div className="hero-reveal stagger-1 mb-6 flex flex-wrap items-center gap-3">
             <span className="text-sm font-medium text-[var(--color-fg-muted)]">
-              Digital Innovation Studio at JJ College of Engineering &amp; Technology
+              {SITE_CONFIG.origin.companyType}
             </span>
             {SITE_CONFIG.brand.statusLine && (
               <StatusPill label={SITE_CONFIG.brand.statusLine} tone="live" />
@@ -152,7 +152,7 @@ export const HeroSection: React.FC = () => {
           <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--color-divider)] pt-6 text-xs">
             <div>
               <dt className="font-semibold text-[var(--color-fg)]">
-                {SITE_CONFIG.origin.registrationNote}
+                {SITE_CONFIG.origin.companyType}
               </dt>
               <dd className="text-[var(--color-fg-subtle)] mt-0.5">
                 Founded {SITE_CONFIG.origin.founded}
@@ -165,8 +165,10 @@ export const HeroSection: React.FC = () => {
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-[var(--color-fg)]">Campus Incubated</dt>
-              <dd className="text-[var(--color-fg-subtle)] mt-0.5">Trichy, Tamil Nadu</dd>
+              <dt className="font-semibold text-[var(--color-fg)]">10 Architecture Layers</dt>
+              <dd className="text-[var(--color-fg-subtle)] mt-0.5">
+                Frontend, APIs, Data, DevOps &amp; QA
+              </dd>
             </div>
           </dl>
         </div>

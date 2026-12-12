@@ -43,14 +43,15 @@ export const PortalLoginPage: React.FC = () => {
     <>
       <SEOHead
         title="Client Portal Login"
-        description="Sign in to the SynergyX Client Portal scaffold."
+        description="Sign in to the INSYRAA Client Portal scaffold."
         path="/portal/login"
         noindex
       />
       <SectionWrapper
         eyebrow="Client Workspace (Scaffold)"
         title="Client Portal Login"
-        subtitle="Protected preview scaffold for future milestone, deliverable, approval, and document tracking."
+        asH1
+        subtitle="Protected workspace scaffold for milestone, deliverable, approval, and document tracking."
       >
         <div className="max-w-md">
           <ModuleCard code="Auth" status="Scaffold" statusTone="neutral">

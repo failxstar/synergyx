@@ -8,7 +8,8 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = 'synergyx-theme';
+const STORAGE_KEY = 'insyraa-theme';
+const LEGACY_STORAGE_KEY = 'synergyx-theme';
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
@@ -18,7 +19,8 @@ function readInitialTheme(): ThemeMode {
     if (attr === 'dark' || attr === 'light') return attr;
   }
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    const saved =
+      window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Storage unavailable in restricted browser context

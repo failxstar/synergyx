@@ -58,14 +58,15 @@ export const AdminLoginPage: React.FC = () => {
     <>
       <SEOHead
         title="Admin Login"
-        description="SynergyX protected studio admin login."
+        description="INSYRAA protected admin login."
         path="/admin/login"
         noindex
       />
       <SectionWrapper
         eyebrow="Protected Area"
-        title="Studio Admin Sign In"
-        subtitle="Sign in with your seeded admin account to manage enquiries, applications, and estimator pricing rules."
+        title="INSYRAA Admin Sign In"
+        asH1
+        subtitle="Sign in with your seeded admin account to manage incoming project enquiries and historical operations records."
       >
         <div className="max-w-md">
           <ModuleCard code="Credentials" status="Session Auth">

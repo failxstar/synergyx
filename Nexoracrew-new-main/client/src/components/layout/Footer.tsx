@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { BrandMark } from './Navbar';
 
@@ -29,12 +29,6 @@ export const Footer: React.FC = () => {
             <p className="max-w-sm text-sm leading-relaxed text-[var(--color-fg-muted)]">
               {SITE_CONFIG.brand.positioning}
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--color-fg-subtle)]">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
-                {SITE_CONFIG.origin.campusLocation}
-              </span>
-            </div>
             {socialEntries.length > 0 && (
               <div className="flex flex-wrap gap-3 pt-2">
                 {socialEntries.map((social) => (
@@ -54,9 +48,14 @@ export const Footer: React.FC = () => {
 
           <div className="lg:col-span-2 min-w-0">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-fg)] mb-4">
-              Studio
+              Company
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
+              <li>
+                <Link to="/" className="hover:text-[var(--color-fg)] transition-colors">
+                  Home
+                </Link>
+              </li>
               <li>
                 <Link to="/services" className="hover:text-[var(--color-fg)] transition-colors">
                   Services
@@ -77,11 +76,6 @@ export const Footer: React.FC = () => {
                   About
                 </Link>
               </li>
-              <li>
-                <Link to="/team" className="hover:text-[var(--color-fg)] transition-colors">
-                  Team
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -91,38 +85,30 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
               <li>
-                <Link to="/estimator" className="hover:text-[var(--color-fg)] transition-colors">
-                  Project Cost Estimator
+                <Link
+                  to="/#capabilities"
+                  className="hover:text-[var(--color-fg)] transition-colors"
+                >
+                  Technical Expertise
                 </Link>
               </li>
               <li>
                 <Link to="/tools" className="hover:text-[var(--color-fg)] transition-colors">
-                  Developer Tools
+                  QR Code Generator
                 </Link>
               </li>
               <li>
-                <Link to="/community" className="hover:text-[var(--color-fg)] transition-colors">
-                  Community &amp; Events
-                </Link>
-              </li>
-              <li>
-                <Link to="/careers" className="hover:text-[var(--color-fg)] transition-colors">
-                  Careers &amp; Internships
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/faq"
-                  className="inline-block py-0.5 hover:text-[var(--color-fg)] transition-colors"
-                >
+                <Link to="/faq" className="hover:text-[var(--color-fg)] transition-colors">
                   FAQ &amp; Answers
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/portal/login"
-                  className="inline-block py-0.5 hover:text-[var(--color-fg)] transition-colors"
-                >
+                <Link to="/contact" className="hover:text-[var(--color-fg)] transition-colors">
+                  Contact &amp; Enquiry
+                </Link>
+              </li>
+              <li>
+                <Link to="/portal/login" className="hover:text-[var(--color-fg)] transition-colors">
                   Client Portal
                 </Link>
               </li>
@@ -161,7 +147,7 @@ export const Footer: React.FC = () => {
                     className="inline-flex items-center gap-2 hover:text-[var(--color-fg)] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-[var(--color-status-live)]" />
-                    WhatsApp Studio
+                    WhatsApp INSYRAA
                   </a>
                 </li>
               )}
@@ -191,8 +177,8 @@ export const Footer: React.FC = () => {
             </Link>
             <a
               href="/llms.txt"
-              title="AI-readable studio summary"
-              aria-label="AI-readable studio summary (llms.txt)"
+              title="AI-readable company summary"
+              aria-label="AI-readable company summary (llms.txt)"
               className="hover:text-[var(--color-fg)] transition-colors"
             >
               llms.txt

@@ -46,14 +46,15 @@ export const DevSystemPage: React.FC = () => {
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
       <SEOHead
         title="Design System Preview"
-        description="Internal SynergyX design tokens and component primitives."
+        description="Internal INSYRAA design tokens and component primitives."
         path="/dev/system"
         noindex
       />
 
       <SectionWrapper
         eyebrow="Design System"
-        title="SYNERGYX 2.0 Tokens & Primitives"
+        title="INSYRAA Tokens & Primitives"
+        asH1
         subtitle={`Active theme: ${isDark ? 'Engineered Dark' : 'Light Editorial'}. Switch modes from the navigation bar to verify live CSS custom property tokens.`}
       >
         <div className="space-y-12">

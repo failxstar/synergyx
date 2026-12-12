@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import {
   Check,
   CheckCircle2,
   Copy,
   FileText,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Sparkles,
@@ -17,9 +16,7 @@ import {
   EnquirySchema,
   formatZodFieldErrors,
   TIMELINES,
-  type EstimateSnapshotSchema,
 } from '@synergyx/shared';
-import type { z } from 'zod';
 import { SITE_CONFIG } from '@/config/site';
 import { GuidedScopeWizard } from '@/components/contact/GuidedScopeWizard';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
@@ -30,12 +27,8 @@ import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { apiUrl } from '@/utils/api';
 
-type EstimateSnapshot = z.infer<typeof EstimateSnapshotSchema>;
-
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const location = useLocation();
-  const locationState = location.state as { estimate?: EstimateSnapshot } | null;
 
   const initialService = searchParams.get('service') || '';
   const initialMode = searchParams.get('mode') === 'wizard' ? 'wizard' : 'direct';
@@ -50,9 +43,7 @@ export const ContactPage: React.FC = () => {
     service: initialService,
     budgetBand: '' as string,
     timeline: '' as string,
-    projectDescription: locationState?.estimate
-      ? `Formal quotation request based on indicative estimator (${locationState.estimate.summary}).\n\nProject goals: `
-      : '',
+    projectDescription: '',
     preferredContact: 'Email' as (typeof CONTACT_METHODS)[number],
     honeypot: '',
     turnstileToken: '',
@@ -100,8 +91,7 @@ export const ContactPage: React.FC = () => {
 
     const payload = {
       ...formData,
-      source: locationState?.estimate ? ('estimator' as const) : ('contact_form' as const),
-      estimateSnapshot: locationState?.estimate,
+      source: 'contact_form' as const,
     };
 
     const parsed = EnquirySchema.safeParse(payload);
@@ -151,14 +141,15 @@ export const ContactPage: React.FC = () => {
     <>
       <SEOHead
         title="Contact & Project Enquiry"
-        description="Start a project enquiry with SynergyX or request a formal quotation."
+        description="Start a project enquiry with INSYRAA or launch our guided scoping workflow."
         path="/contact"
         breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />
       <SectionWrapper
         eyebrow="Start a Project"
         title="Tell us what you are building."
-        subtitle="Complete the structured brief below. Enquiries are saved before notifications dispatch."
+        asH1
+        subtitle="Complete the structured brief below. Enquiries are saved reliably to our database before notifications dispatch."
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left info */}
@@ -209,16 +200,6 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-[var(--color-fg)]">Studio Location</p>
-                    <p className="text-[var(--color-fg-muted)]">
-                      {SITE_CONFIG.origin.campusLocation}
-                    </p>
-                  </div>
-                </div>
-
                 {cleanWhatsapp && (
                   <a
                     href={`https://wa.me/${cleanWhatsapp}`}
@@ -234,34 +215,20 @@ export const ContactPage: React.FC = () => {
 
             <ModuleCard code="Scoping">
               <h2 className="text-base font-bold text-[var(--color-fg)] mb-2">
-                Not sure about budget range?
+                Prefer guided qualification?
               </h2>
               <p className="text-sm text-[var(--color-fg-muted)] mb-4">
-                Try the Project Cost Estimator to explore indicative scope ranges before submitting.
+                Switch to the Guided 4-Step Wizard to break down your modules, goals, and timeline,
+                or open the INSYRAA AI Consultant in the corner.
               </p>
-              <Link
-                to="/estimator"
-                className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+              <button
+                type="button"
+                onClick={() => setIntakeMode('wizard')}
+                className="min-h-[44px] inline-flex items-center text-sm font-semibold text-[var(--color-accent-text)] hover:underline cursor-pointer"
               >
-                Open Cost Estimator
-              </Link>
+                Switch to Guided Wizard
+              </button>
             </ModuleCard>
-
-            {locationState?.estimate && (
-              <ModuleCard code="ATTACHED ESTIMATE" status="INDICATIVE" statusTone="beta">
-                <p className="text-xs text-[var(--color-fg-muted)] mb-1">
-                  {locationState.estimate.summary}
-                </p>
-                <p className="text-base font-bold text-[var(--color-fg)]">
-                  {locationState.estimate.currency}{' '}
-                  {locationState.estimate.minTotal.toLocaleString()} –{' '}
-                  {locationState.estimate.maxTotal.toLocaleString()}
-                </p>
-                <p className="text-xs text-[var(--color-badge-warn-fg)] mt-1 font-medium">
-                  Indicative estimate, not a binding quotation.
-                </p>
-              </ModuleCard>
-            )}
           </div>
 
           {/* Right form */}
@@ -336,7 +303,6 @@ export const ContactPage: React.FC = () => {
               ) : intakeMode === 'wizard' ? (
                 <GuidedScopeWizard
                   initialService={initialService}
-                  estimate={locationState?.estimate}
                   onSubmitted={(refId) => setSubmittedRef(refId)}
                 />
               ) : (

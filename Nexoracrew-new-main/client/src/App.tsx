@@ -18,20 +18,7 @@ const ProcessPage = lazy(() =>
   import('@/pages/ProcessPage').then((m) => ({ default: m.ProcessPage }))
 );
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const TeamPage = lazy(() => import('@/pages/TeamPage').then((m) => ({ default: m.TeamPage })));
-const CommunityPage = lazy(() =>
-  import('@/pages/CommunityPage').then((m) => ({ default: m.CommunityPage }))
-);
-const CareersPage = lazy(() =>
-  import('@/pages/CareersPage').then((m) => ({ default: m.CareersPage }))
-);
-const CareerDetailPage = lazy(() =>
-  import('@/pages/CareerDetailPage').then((m) => ({ default: m.CareerDetailPage }))
-);
 const ToolsPage = lazy(() => import('@/pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
-const EstimatorPage = lazy(() =>
-  import('@/pages/EstimatorPage').then((m) => ({ default: m.EstimatorPage }))
-);
 const ContactPage = lazy(() =>
   import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
@@ -59,11 +46,19 @@ const DevSystemPage = lazy(() =>
   import('@/pages/DevSystemPage').then((m) => ({ default: m.DevSystemPage }))
 );
 
-const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+const ScrollToLocation: React.FC = () => {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 };
 
@@ -79,7 +74,7 @@ export const App: React.FC = () => {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <ScrollToTop />
+        <ScrollToLocation />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route element={<PublicLayout />}>
@@ -90,12 +85,7 @@ export const App: React.FC = () => {
               <Route path="/work/:slug" element={<WorkDetailPage />} />
               <Route path="/process" element={<ProcessPage />} />
               <Route path="/about" element={<AboutPage />} />
-              <Route path="/team" element={<TeamPage />} />
-              <Route path="/community" element={<CommunityPage />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/careers/:slug" element={<CareerDetailPage />} />
               <Route path="/tools" element={<ToolsPage />} />
-              <Route path="/estimator" element={<EstimatorPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />

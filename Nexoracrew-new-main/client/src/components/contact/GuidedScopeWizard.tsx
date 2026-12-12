@@ -14,16 +14,12 @@ import {
   EnquirySchema,
   formatZodFieldErrors,
   TIMELINES,
-  type EstimateSnapshotSchema,
 } from '@synergyx/shared';
-import type { z } from 'zod';
 import { SITE_CONFIG } from '@/config/site';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
 import { apiUrl } from '@/utils/api';
-
-type EstimateSnapshot = z.infer<typeof EstimateSnapshotSchema>;
 
 interface WizardQuestion {
   id: string;
@@ -102,7 +98,7 @@ const FOLLOW_UP_QUESTIONS: Record<string, WizardQuestion[]> = {
     },
     {
       id: 'dev_handoff',
-      label: 'Should SynergyX engineer the frontend too?',
+      label: 'Should INSYRAA engineer the frontend too?',
       type: 'single',
       options: ['Design + Code', 'Design specs only', 'Undecided'],
     },
@@ -223,7 +219,6 @@ const FOLLOW_UP_QUESTIONS: Record<string, WizardQuestion[]> = {
 
 interface GuidedScopeWizardProps {
   initialService?: string;
-  estimate?: EstimateSnapshot;
   onSubmitted: (referenceId: string) => void;
 }
 
@@ -231,7 +226,6 @@ const TOTAL_STEPS = 4;
 
 export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
   initialService = '',
-  estimate,
   onSubmitted,
 }) => {
   const [step, setStep] = useState(1);
@@ -269,11 +263,8 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
     if (extraNotes.trim()) {
       lines.push(`Additional Goals: ${extraNotes.trim()}`);
     }
-    if (estimate) {
-      lines.push(`Attached Estimate: ${estimate.summary}`);
-    }
     return lines.join('\n');
-  }, [answers, estimate, extraNotes, questions, service]);
+  }, [answers, extraNotes, questions, service]);
 
   const validateCurrentStep = (targetStep: number): boolean => {
     const errs: string[] = [];
@@ -334,8 +325,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
       preferredContact,
       honeypot,
       turnstileToken,
-      source: estimate ? ('estimator' as const) : ('contact_form' as const),
-      estimateSnapshot: estimate,
+      source: 'contact_form' as const,
     };
 
     const parsed = EnquirySchema.safeParse(payload);
@@ -391,7 +381,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
 
   const progressPct = Math.round((step / TOTAL_STEPS) * 100);
   const mailtoHref = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(
-    `Guided Project Brief (${service || 'SynergyX'})`
+    `Guided Project Brief (${service || 'INSYRAA'})`
   )}&body=${encodeURIComponent(
     `Name: ${fullName}\nEmail: ${email}\nBudget: ${budgetBand}\nTimeline: ${timeline}\n\n${composedDescription}`
   )}`;
@@ -754,7 +744,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
               {cleanWhatsapp && (
                 <a
                   href={`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-                    `Hi SynergyX!\n${composedDescription}`
+                    `Hi INSYRAA!\n${composedDescription}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

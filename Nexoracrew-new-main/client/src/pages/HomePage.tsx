@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Calculator, ChevronRight, Code2, ExternalLink, Terminal } from 'lucide-react';
+import { ArrowRight, ChevronRight, Code2, ExternalLink, Terminal } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { ButtonLink } from '@/components/system/Button';
@@ -10,6 +10,13 @@ import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { StatusPill } from '@/components/system/StatusPill';
 import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
+import { getProjectStatusTone } from '@/utils/projectStatus';
+
+const LazyTechnicalExplorer = lazy(() =>
+  import('@/components/expertise/TechnicalExplorer').then((m) => ({
+    default: m.TechnicalExplorer,
+  }))
+);
 
 export const HomePage: React.FC = () => {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
@@ -22,19 +29,12 @@ export const HomePage: React.FC = () => {
     email: SITE_CONFIG.contact.email,
     telephone: SITE_CONFIG.contact.phone,
     foundingDate: '2025-09-25',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'JJ College of Engineering and Technology',
-      addressLocality: 'Trichy',
-      addressRegion: 'Tamil Nadu',
-      addressCountry: 'IN',
-    },
   };
 
   return (
     <>
       <SEOHead
-        title="SYNERGYX | We Engineer What's Next"
+        title="INSYRAA | Intelligent Software & Digital Systems"
         description={SITE_CONFIG.brand.positioning}
         path="/"
         jsonLd={orgJsonLd}
@@ -43,20 +43,20 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO */}
       <HeroSection />
 
-      {/* 2. STUDIO OVERVIEW — structural borderless ledger grid (variant="none") */}
+      {/* 2. COMPANY INTRODUCTION */}
       <SectionWrapper
         id="studio"
-        eyebrow="Studio Overview"
-        title="Software, design, and AI built as one coherent system."
-        subtitle={`${SITE_CONFIG.origin.registrationNote} incubated at ${SITE_CONFIG.origin.campusLocation}.`}
+        eyebrow="Company Overview"
+        title="Software, design, and AI engineered as one coherent system."
+        subtitle={SITE_CONFIG.brand.positioning}
         showTopConnector
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[
-            { heading: 'What We Do', body: SITE_CONFIG.studioIntro.whatWeDo },
+            { heading: 'What We Build', body: SITE_CONFIG.studioIntro.whatWeDo },
             { heading: 'Who We Help', body: SITE_CONFIG.studioIntro.whoWeHelp },
             { heading: 'Problems We Solve', body: SITE_CONFIG.studioIntro.problemsWeSolve },
-            { heading: 'Why We Are Different', body: SITE_CONFIG.studioIntro.whyDifferent },
+            { heading: 'Engineering Discipline', body: SITE_CONFIG.studioIntro.whyDifferent },
           ].map((block) => (
             <ModuleCard key={block.heading} variant="none">
               <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">{block.heading}</h3>
@@ -68,12 +68,12 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 3. SERVICES PREVIEW — secondary bordered cards */}
+      {/* 3. CORE SERVICES */}
       <SectionWrapper
         id="services"
-        eyebrow="Service Modules"
+        eyebrow="Core Services"
         title="Eight focused capabilities from interface to infrastructure."
-        subtitle="Each module operates cleanly on its own or integrates into a complete product build."
+        subtitle="Each module operates cleanly on its own or integrates into a complete production build."
         showTopConnector
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -114,12 +114,12 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 4. FEATURED WORK */}
+      {/* 4. FEATURED WORK (VERIFIED INSYRAA SYSTEMS) */}
       <SectionWrapper
         id="work"
-        eyebrow="Deployed Builds"
-        title="Real systems shipped for campus and institutional partners."
-        subtitle="Verified deployments from our studio logbook. Case study details open on each project page."
+        eyebrow="Featured Systems"
+        title="Built systems running across the INSYRAA platform."
+        subtitle="Inspect architecture, problem statements, stacks, and case studies for products we actively engineer and maintain."
         showTopConnector
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -127,18 +127,31 @@ export const HomePage: React.FC = () => {
             <Reveal key={project.slug} delayMs={idx * 60}>
               <ModuleCard
                 variant="secondary"
+                code={project.code}
                 status={project.status}
-                statusTone="live"
+                statusTone={getProjectStatusTone(project.status)}
                 interactive
                 className="h-full flex flex-col justify-between"
               >
                 <div>
-                  <WorkMockupPreview slug={project.slug} category={project.category} />
-                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-accent-text)] font-medium mb-1.5">
-                    <span>{project.category}</span>
-                    <span className="text-[var(--color-fg-subtle)]">{project.year}</span>
-                  </div>
-                  <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-3">{project.title}</h3>
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                  >
+                    <WorkMockupPreview
+                      slug={project.slug}
+                      title={project.title}
+                      category={project.category}
+                      screenshotUrl={project.screenshotUrl}
+                    />
+                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-accent-text)] font-medium mb-1.5">
+                      <span>{project.category}</span>
+                      <span className="text-[var(--color-fg-subtle)]">{project.year}</span>
+                    </div>
+                    <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-3 group-hover:text-[var(--color-accent-text)] transition-colors">
+                      {project.title}
+                    </h3>
+                  </Link>
                   <div className="space-y-3 text-sm text-[var(--color-fg-muted)]">
                     <p>
                       <strong className="text-[var(--color-fg)] font-semibold">Problem: </strong>
@@ -168,31 +181,44 @@ export const HomePage: React.FC = () => {
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-divider)] pt-4">
                   <Link
                     to={`/work/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
                   >
                     Read Case Study
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <div className="flex items-center gap-3 text-xs text-[var(--color-fg-subtle)]">
-                    {project.liveUrl && (
+                    {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
+                        className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
                       >
                         Live <ExternalLink className="h-3.5 w-3.5" />
                       </a>
+                    ) : (
+                      project.appRoute && (
+                        <Link
+                          to={project.appRoute}
+                          className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
+                        >
+                          Open Module <ExternalLink className="h-3.5 w-3.5" />
+                        </Link>
+                      )
                     )}
-                    {project.githubUrl && (
+                    {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-[var(--color-fg)]"
+                        className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
                       >
                         GitHub <Code2 className="h-3.5 w-3.5" />
                       </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[var(--color-fg-subtle)]">
+                        <Code2 className="h-3.5 w-3.5" /> Private
+                      </span>
                     )}
                   </div>
                 </div>
@@ -200,79 +226,45 @@ export const HomePage: React.FC = () => {
             </Reveal>
           ))}
         </div>
-
-        {/* Partner pull-quotes rendered as editorial citations rather than boxed cards */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 border-t border-[var(--color-divider)]">
-          {SITE_CONFIG.testimonials.map((t) => (
-            <blockquote
-              key={t.author}
-              className="border-l-2 border-[var(--color-accent)] pl-5 flex flex-col justify-between"
-            >
-              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <footer className="mt-4">
-                <p className="text-sm font-semibold text-[var(--color-fg)]">{t.author}</p>
-                <p className="text-xs text-[var(--color-fg-subtle)]">{t.affiliation}</p>
-              </footer>
-            </blockquote>
-          ))}
+        <div className="mt-8 flex justify-end">
+          <ButtonLink to="/work" variant="secondary" size="md">
+            View All Case Studies
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
         </div>
       </SectionWrapper>
 
-      {/* 5. CAPABILITIES — architectural structural grid (variant="none") */}
+      {/* 5. FULL-STACK TECHNICAL EXPERTISE EXPLORER */}
       <SectionWrapper
         id="capabilities"
         eyebrow="Engineering Matrix"
-        title="Full-stack technical capabilities."
-        subtitle="Eight engineering disciplines wired together so design, APIs, data, AI, and security never live in silos."
+        title="Full-stack technical expertise explorer."
+        subtitle="Inspect ten connected engineering layers spanning frontend UI, REST & GraphQL backends, relational/document data stores, API security, cloud workflows, AI automation, and quality assurance."
         showTopConnector
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SITE_CONFIG.capabilities.map((cap) => (
-            <ModuleCard key={cap.code} variant="none">
-              <h3 className="text-base font-bold text-[var(--color-fg)] mb-2">{cap.title}</h3>
-              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">{cap.summary}</p>
-            </ModuleCard>
-          ))}
-        </div>
-      </SectionWrapper>
-
-      {/* 6. WHY SYNERGYX — numbered operating principles */}
-      <SectionWrapper
-        id="principles"
-        eyebrow="Operating Principles"
-        title="Why teams choose SynergyX."
-        subtitle="How we work, stated as verifiable engineering practices rather than inflated promises."
-        showTopConnector
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SITE_CONFIG.principles.map((p) => (
-            <div key={p.code} className="border-t border-[var(--color-divider)] pt-5">
-              <span className="text-xs font-semibold text-[var(--color-accent-text)]">
-                Principle {p.code}
-              </span>
-              <h3 className="type-h3 font-bold text-[var(--color-fg)] mt-1.5 mb-2">{p.title}</h3>
-              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-                {p.description}
-              </p>
+        <Suspense
+          fallback={
+            <div className="min-h-[420px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-fg-subtle)]">
+              Loading technical architecture explorer...
             </div>
-          ))}
-        </div>
+          }
+        >
+          <LazyTechnicalExplorer />
+        </Suspense>
       </SectionWrapper>
 
-      {/* 7. PROCESS (5-STAGE SEQUENTIAL BUILD PIPELINE) */}
+      {/* 6. ENGINEERING PROCESS (5-STAGE PIPELINE) */}
       <SectionWrapper
         id="process"
         eyebrow="The Build Pipeline"
-        title="Five sequential stages from idea to release."
+        title="Five sequential stages from discovery to release."
         subtitle="Inspect each stage of our build workflow. Every step delivers a verified artifact before the next begins."
         showTopConnector
       >
         <div className="module-surface rounded-2xl p-6 md:p-8">
           <div
             role="tablist"
-            aria-label="SynergyX 5-stage process"
+            aria-label="INSYRAA 5-stage process"
             className="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-8"
           >
             {SITE_CONFIG.processStages.map((stage, idx) => {
@@ -347,18 +339,18 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-6 flex justify-end">
             <ButtonLink to="/process" variant="ghost" size="sm">
-              Explore Full Process &amp; Cohort Metrics
+              Explore Full Engineering Process
             </ButtonLink>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* 8. TECHNOLOGY ECOSYSTEM — clean layered columns */}
+      {/* 7. TECHNOLOGY ECOSYSTEM */}
       <SectionWrapper
         id="ecosystem"
         eyebrow="Technology Ecosystem"
-        title="Tools our crew actively ships with."
-        subtitle="Organized by architectural layer—only frameworks and services we maintain in production or studio labs."
+        title="Tools our engineering team actively ships with."
+        subtitle="Organized by architectural layer—verified frameworks and tooling maintained across production and active development."
         showTopConnector
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -383,66 +375,35 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 9. COMMUNITY & INNOVATION */}
+      {/* 8. WHY INSYRAA */}
       <SectionWrapper
-        id="community"
-        eyebrow="Community & Studio Lab"
-        title="Learning in the open and shipping practical utilities."
-        subtitle="Explore our developer tools, technical notes, workshops, and student contributor tracks."
+        id="principles"
+        eyebrow="Operating Principles"
+        title="Why teams build with INSYRAA."
+        subtitle="How we work, stated as verifiable engineering practices rather than inflated promises."
         showTopConnector
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <ModuleCard variant="secondary" status="LIVE" statusTone="live" interactive>
-            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Developer Utilities</h3>
-            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
-              Client-side QR generator, password strength analyzer, JSON formatter/validator, and
-              HTML SEO tag checker.
-            </p>
-            <Link
-              to="/tools"
-              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
-            >
-              Open Tools
-            </Link>
-          </ModuleCard>
-
-          <ModuleCard variant="secondary" status="ACTIVE">
-            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
-              Workshops &amp; Events
-            </h3>
-            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
-              Campus technical sessions, 30 Days of AI notes, and hands-on engineering sprints at JJ
-              College.
-            </p>
-            <Link
-              to="/community"
-              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
-            >
-              Visit Community
-            </Link>
-          </ModuleCard>
-
-          <ModuleCard variant="secondary" status="OPEN">
-            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Student Internships</h3>
-            <p className="text-sm text-[var(--color-fg-muted)] mb-5">
-              {SITE_CONFIG.internshipOverview.duration}. {SITE_CONFIG.internshipOverview.mode}.
-            </p>
-            <Link
-              to="/careers"
-              className="text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
-            >
-              View Open Tracks
-            </Link>
-          </ModuleCard>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {SITE_CONFIG.principles.map((p) => (
+            <div key={p.code} className="border-t border-[var(--color-divider)] pt-5">
+              <span className="text-xs font-semibold text-[var(--color-accent-text)]">
+                Principle {p.code}
+              </span>
+              <h3 className="type-h3 font-bold text-[var(--color-fg)] mt-1.5 mb-2">{p.title}</h3>
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                {p.description}
+              </p>
+            </div>
+          ))}
         </div>
       </SectionWrapper>
 
-      {/* 10. STRAIGHT ANSWERS (FAQ PREVIEW) */}
+      {/* 9. FAQ */}
       <SectionWrapper
         id="answers"
         eyebrow="Straight Answers"
         title="Direct answers before you start."
-        subtitle="Verified facts on scope, estimation, technology, browser tool privacy, and studio origin."
+        subtitle="Verified facts on scope, engineering workflow, AI assistant security, and local browser tools."
         showTopConnector
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -461,7 +422,7 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 11. FINAL CTA — ONE deliberate chamfered spotlight moment */}
+      {/* 10. FINAL CONTACT CTA */}
       <SectionWrapper showTopConnector className="pb-24">
         <ModuleCard variant="primary" interactive className="text-center">
           <div className="relative overflow-hidden py-6 md:py-10">
@@ -474,17 +435,16 @@ export const HomePage: React.FC = () => {
                 HAVE AN IDEA? LET&apos;S ENGINEER IT.
               </h2>
               <p className="text-base text-[var(--color-fg-muted)] mb-8 max-w-[58ch] mx-auto">
-                Share your scope through our Guided Wizard, submit a direct brief, or calculate an
-                indicative build range first.
+                Walk through our 4-Step Guided Scope Wizard or submit a project enquiry directly to
+                our engineering team.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
                 <ButtonLink to="/contact?mode=wizard" variant="primary" size="lg">
                   Guided Scope Wizard
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
-                <ButtonLink to="/estimator" variant="secondary" size="lg">
-                  <Calculator className="h-4 w-4" />
-                  Project Cost Estimator
+                <ButtonLink to="/contact" variant="secondary" size="lg">
+                  Start a Project
                 </ButtonLink>
               </div>
             </div>

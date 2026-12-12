@@ -44,6 +44,7 @@ export const ServiceDetailPage: React.FC = () => {
       <SectionWrapper
         eyebrow="Service Specification"
         title={service.title}
+        asH1
         subtitle={service.tagline}
       >
         <div className="mb-8">
@@ -66,8 +67,10 @@ export const ServiceDetailPage: React.FC = () => {
             <dd className="mt-1 text-sm text-[var(--color-fg-muted)]">{service.useCases[0]}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Studio Base</dt>
-            <dd className="mt-1 text-sm text-[var(--color-fg-muted)]">Trichy, Tamil Nadu</dd>
+            <dt className="text-xs font-medium text-[var(--color-accent-text)]">Status</dt>
+            <dd className="mt-1 text-sm text-[var(--color-fg-muted)]">
+              {service.status === 'LIVE' ? 'Active AI & Growth Module' : 'Core Engineering Module'}
+            </dd>
           </div>
           <div>
             <dt className="text-xs font-medium text-[var(--color-accent-text)]">Quick Action</dt>
@@ -148,7 +151,7 @@ export const ServiceDetailPage: React.FC = () => {
                 Start a {service.shortTitle} build
               </h2>
               <p className="text-sm text-[var(--color-fg-muted)] mb-5">
-                Tell us your requirements or calculate an indicative estimate first.
+                Tell us your technical requirements or walk through our guided scope wizard.
               </p>
               <div className="space-y-3">
                 <ButtonLink
@@ -159,8 +162,8 @@ export const ServiceDetailPage: React.FC = () => {
                   Enquire About {service.shortTitle}
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
-                <ButtonLink to="/estimator" variant="secondary" className="w-full">
-                  Open Cost Estimator
+                <ButtonLink to="/contact?mode=wizard" variant="secondary" className="w-full">
+                  Launch Guided Wizard
                 </ButtonLink>
               </div>
             </ModuleCard>

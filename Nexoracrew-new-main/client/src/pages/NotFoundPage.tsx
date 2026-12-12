@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => (
   <>
     <SEOHead
       title="404 — Page Not Found"
-      description="The requested page could not be located on SynergyX."
+      description="The requested page could not be located on INSYRAA."
       path="/404"
       noindex
     />
@@ -15,7 +15,8 @@ export const NotFoundPage: React.FC = () => (
       index="404"
       eyebrow="Route Unavailable"
       title="This page does not exist."
-      subtitle="The address may have moved or is not enabled in the current environment."
+      asH1
+      subtitle="The address may have been retired or is not enabled in the current environment."
     >
       <div className="flex flex-wrap gap-4">
         <ButtonLink to="/" variant="primary">

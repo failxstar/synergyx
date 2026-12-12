@@ -44,14 +44,15 @@ export const PortalDashboardPage: React.FC = () => {
     <>
       <SEOHead
         title="Client Portal"
-        description="SynergyX Client Portal scaffold."
+        description="INSYRAA Client Portal workspace."
         path="/portal"
         noindex
       />
       <SectionWrapper
         eyebrow="Protected Scaffold"
         title="Client Project Workspace"
-        subtitle="Phase 1 scaffold: authenticated shell, empty state, and backend schema models ready for Phase 2 build-out."
+        asH1
+        subtitle="Authenticated layout, empty state, and backend schema models preserved for milestone and deliverable tracking."
       >
         {loading ? (
           <p className="text-sm text-[var(--color-fg-muted)]">Checking session...</p>

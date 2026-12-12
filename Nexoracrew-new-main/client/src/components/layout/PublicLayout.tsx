@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -14,6 +14,7 @@ export const PublicLayout: React.FC = () => {
   const [mountChat, setMountChat] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setMountChat(true), 400);
@@ -24,16 +25,16 @@ export const PublicLayout: React.FC = () => {
   useEffect(() => {
     const onOpenEvent = () => setPaletteOpen(true);
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 'k' || e.code === 'KeyK')) {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
       }
     };
-    window.addEventListener('synergyx:open-palette', onOpenEvent);
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('insyraa:open-palette', onOpenEvent);
+    document.addEventListener('keydown', onKeyDown, true);
     return () => {
-      window.removeEventListener('synergyx:open-palette', onOpenEvent);
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('insyraa:open-palette', onOpenEvent);
+      document.removeEventListener('keydown', onKeyDown, true);
     };
   }, []);
 
@@ -87,7 +88,7 @@ export const PublicLayout: React.FC = () => {
       )}
       {paletteOpen && (
         <Suspense fallback={null}>
-          <LazyCommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+          <LazyCommandPalette open={paletteOpen} onClose={closePalette} />
         </Suspense>
       )}
     </div>

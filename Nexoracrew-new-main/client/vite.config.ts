@@ -16,16 +16,12 @@ const PUBLIC_STATIC_ROUTES = [
   '/services/network-infrastructure',
   '/services/corporate-printing',
   '/work',
-  '/work/jj-canteen-portal',
-  '/work/payslip-system',
-  '/work/techfest-visual-identity',
+  '/work/ai-discovery-brief-engine',
+  '/work/enquiry-admin-operations',
+  '/work/browser-local-qr-studio',
   '/process',
   '/about',
-  '/team',
-  '/community',
-  '/careers',
   '/tools',
-  '/estimator',
   '/contact',
   '/faq',
   '/privacy',
@@ -33,7 +29,7 @@ const PUBLIC_STATIC_ROUTES = [
 ];
 
 const seoAssetsPlugin = (siteUrl: string): Plugin => ({
-  name: 'synergyx-seo-assets',
+  name: 'insyraa-seo-assets',
   closeBundle() {
     const outDir = path.resolve(import.meta.dirname, 'dist');
     if (!fs.existsSync(outDir)) return;
@@ -76,43 +72,42 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
     ].join('\n');
 
     const llmsTxt = [
-      '# SynergyX',
+      '# INSYRAA',
       '',
-      '> SynergyX is an MSME-registered digital innovation studio incubated at JJ College of Engineering and Technology in Trichy, Tamil Nadu (founded 25 Sep 2025).',
+      '> INSYRAA is an independent technology company building intelligent software, AI-powered products and scalable digital systems.',
       '',
       '## Key Facts',
-      '- Studio: SynergyX (SYNERGYX)',
-      '- Location: JJ College of Engineering and Technology, Trichy, Tamil Nadu, India',
+      '- Company: INSYRAA',
+      '- Founded: 25 Sep 2025',
       '- Contact Email: sivag20060525@gmail.com',
       '- Contact Phone: 7092104410',
       '- Process: Discover -> Strategise -> Design -> Engineer -> Launch & Evolve',
-      '- Indicative Project Estimator: Available at /estimator (non-binding range)',
-      '- Browser-Only Developer Tools: QR Code Generator, Password Strength Checker, JSON Formatter, and HTML SEO Audit at /tools',
+      '- Browser-Local Utility: QR Code Generator (PNG and SVG export) at /tools',
+      '- Project Scoping: Direct Brief & Guided 4-Step Wizard at /contact',
       '',
       '## Core Service Modules',
-      `- [Web & Mobile Development](${cleanBase}/services/web-mobile-development): React, TypeScript, Node.js, MongoDB, Firebase, Flutter`,
-      `- [AI Automation & Assistants](${cleanBase}/services/ai-automation): Google Gemini, OpenAI, Python, Node.js, Zod`,
-      `- [Product & UI/UX Design](${cleanBase}/services/product-ui-ux-design): Figma, Spline, Tailwind CSS, Motion`,
-      `- [Branding & Visual Identity](${cleanBase}/services/branding-identity): Adobe Creative Suite, Figma, Motion Graphics`,
-      `- [SEO & Digital Growth](${cleanBase}/services/seo-growth): Technical SEO, Analytics Suite, JSON-LD, Lighthouse`,
+      `- [Web & Mobile Development](${cleanBase}/services/web-mobile-development): React, TypeScript, Node.js, MongoDB, PostgreSQL`,
+      `- [AI Automation & Assistants](${cleanBase}/services/ai-automation): Google Gemini, OpenAI API, Python, Node.js, Zod`,
+      `- [Product & UI/UX Design](${cleanBase}/services/product-ui-ux-design): Figma, Tailwind CSS, Three.js / R3F, Motion`,
+      `- [Branding & Visual Identity](${cleanBase}/services/branding-identity): Figma, Adobe Creative Suite, Motion Graphics`,
+      `- [SEO & Digital Growth](${cleanBase}/services/seo-growth): Technical SEO, JSON-LD, Lighthouse, Analytics`,
       `- [Cloud & Hosting Architecture](${cleanBase}/services/cloud-hosting): Vercel, Node.js, MongoDB Atlas, Cloudflare`,
-      `- [Network & Security Hardening](${cleanBase}/services/network-infrastructure): Express Security, Helmet, LAN Architecture, TLS`,
-      `- [Corporate & Event Print Media](${cleanBase}/services/corporate-printing): Adobe Illustrator, InDesign, Print Prepress`,
+      `- [Security Engineering & Hardening](${cleanBase}/services/network-infrastructure): Express Security, Helmet, JWT Cookies, Zod Validation`,
+      `- [Digital Product Collateral & Print Media](${cleanBase}/services/corporate-printing): Adobe Illustrator, InDesign, Figma, Print Prepress`,
       '',
-      '## Documented Case Studies',
-      `- [JJ Canteen Portal](${cleanBase}/work/jj-canteen-portal): Campus ordering platform reported to reduce queue wait times by 40%.`,
-      `- [Faculty Payslip System](${cleanBase}/work/payslip-system): Authenticated payroll PDF distribution for 500+ faculty members.`,
-      `- [TechFest 2025 Visual Identity](${cleanBase}/work/techfest-visual-identity): Digital, 3D motion, and print event identity.`,
+      '## Platform Systems',
+      `- [INSYRAA AI Discovery & Brief Engine](${cleanBase}/work/ai-discovery-brief-engine): Grounded AI scoping assistant extracting confirmed Zod project briefs.`,
+      `- [Enquiry & Operations Control Platform](${cleanBase}/work/enquiry-admin-operations): Full-stack intake, MongoDB persistence, and RBAC triage dashboard.`,
+      `- [Browser-Local QR Code Utility](${cleanBase}/work/browser-local-qr-studio): Zero-network QR encoder with PNG and SVG export.`,
       '',
       '## Pages',
       `- [Home](${cleanBase}/)`,
-      `- [FAQ](${cleanBase}/faq)`,
+      `- [Services](${cleanBase}/services)`,
       `- [Work](${cleanBase}/work)`,
       `- [Process](${cleanBase}/process)`,
       `- [About](${cleanBase}/about)`,
-      `- [Careers](${cleanBase}/careers)`,
-      `- [Tools](${cleanBase}/tools)`,
-      `- [Estimator](${cleanBase}/estimator)`,
+      `- [QR Code Generator](${cleanBase}/tools)`,
+      `- [FAQ](${cleanBase}/faq)`,
       `- [Contact](${cleanBase}/contact)`,
       `- [Full Summary](${cleanBase}/llms-full.txt)`,
       `- [Sitemap](${cleanBase}/sitemap.xml)`,
@@ -122,10 +117,9 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
     const llmsFullTxt = [
       llmsTxt,
       '## Frequently Asked Questions',
-      '- What does SynergyX engineer? Full-stack web/mobile software, server-proxied AI automation, UI/UX design systems, brand identity, technical SEO, cloud deployments, security hardening, and print media.',
-      '- How are project costs estimated? Visit /estimator for a transparent non-binding estimate, or submit/use the Guided Scope Wizard on /contact for a formal quotation.',
-      '- Do /tools inputs leave the browser? No. All four developer tools run locally inside browser memory.',
-      '- Where do student internships apply? View tracks and apply at /careers (3 to 6 months, hybrid supported, MSME-verified).',
+      '- What does INSYRAA engineer? Full-stack web/mobile software, server-proxied AI automation, UI/UX design systems, API architectures, security hardening, and technical SEO foundations.',
+      '- How do teams start a project? Submit a brief or launch the Guided 4-Step Scope Wizard on /contact, or consult the INSYRAA AI Consultant.',
+      '- Does the QR tool send data to a server? No. The QR Code Generator under /tools executes strictly inside browser memory.',
       '',
     ].join('\n');
 
@@ -138,7 +132,7 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(import.meta.dirname, '..'), '');
-  const siteUrl = env.VITE_SITE_URL || 'https://synergyx.example.com';
+  const siteUrl = env.VITE_SITE_URL || 'https://insyraa.example.com';
   const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:5000';
 
   return {

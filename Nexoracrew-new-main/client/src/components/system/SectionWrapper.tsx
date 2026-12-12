@@ -6,6 +6,7 @@ interface SectionWrapperProps {
   index?: string;
   eyebrow?: string;
   title?: React.ReactNode;
+  asH1?: boolean;
   subtitle?: string;
   className?: string;
   children: React.ReactNode;
@@ -26,6 +27,7 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   index,
   eyebrow,
   title,
+  asH1 = false,
   subtitle,
   className,
   children,
@@ -47,7 +49,12 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
                 {eyebrow && <span>{eyebrow}</span>}
               </div>
             )}
-            {title && <h2 className="type-h2 font-bold text-[var(--color-fg)]">{title}</h2>}
+            {title &&
+              (asH1 ? (
+                <h1 className="type-h1 font-bold text-[var(--color-fg)]">{title}</h1>
+              ) : (
+                <h2 className="type-h2 font-bold text-[var(--color-fg)]">{title}</h2>
+              ))}
             {subtitle && (
               <p className="mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
                 {subtitle}

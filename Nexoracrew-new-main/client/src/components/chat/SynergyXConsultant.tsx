@@ -24,7 +24,7 @@ interface ChatTurn {
 
 const INITIAL_MESSAGE: ChatTurn = {
   role: 'model',
-  text: 'Welcome to SynergyX. Ask about our services and process, or tell me what you want to build and I can prepare a structured project brief for the team.',
+  text: 'Welcome to INSYRAA. Ask about our services, architecture layers, and process, or tell me what you want to build and I can prepare a structured project brief.',
 };
 
 export const SynergyXConsultant: React.FC = () => {
@@ -47,8 +47,8 @@ export const SynergyXConsultant: React.FC = () => {
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true);
-    window.addEventListener('synergyx:open-consultant', onOpen);
-    return () => window.removeEventListener('synergyx:open-consultant', onOpen);
+    window.addEventListener('insyraa:open-consultant', onOpen);
+    return () => window.removeEventListener('insyraa:open-consultant', onOpen);
   }, []);
 
   const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
@@ -155,7 +155,7 @@ export const SynergyXConsultant: React.FC = () => {
       {isOpen && (
         <div
           role="dialog"
-          aria-label="SynergyX AI Consultant"
+          aria-label="INSYRAA AI Consultant"
           className="glass-overlay mb-3 flex h-[min(540px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)]"
           style={{ boxShadow: 'var(--color-shadow-overlay)' }}
         >
@@ -166,7 +166,7 @@ export const SynergyXConsultant: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-display text-sm font-bold text-[var(--color-fg)]">
-                  SynergyX AI Consultant
+                  INSYRAA AI Consultant
                 </h2>
                 <p className="text-xs text-[var(--color-fg-subtle)]">
                   Project discovery &amp; brief builder
@@ -294,7 +294,7 @@ export const SynergyXConsultant: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about services or scope a build..."
-                aria-label="Message SynergyX AI Consultant"
+                aria-label="Message INSYRAA AI Consultant"
                 className="flex-1 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
               />
               <button
@@ -334,7 +334,7 @@ export const SynergyXConsultant: React.FC = () => {
 
       <button
         type="button"
-        aria-label={isOpen ? 'Close SynergyX AI Consultant' : 'Open SynergyX AI Consultant'}
+        aria-label={isOpen ? 'Close INSYRAA AI Consultant' : 'Open INSYRAA AI Consultant'}
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer"
         style={{ boxShadow: 'var(--color-shadow-nav-scrolled)' }}

@@ -8,10 +8,10 @@ import { SEOHead } from '@/components/system/SEOHead';
 
 const CATEGORIES: Array<'All' | FaqItem['category']> = [
   'All',
-  'Studio',
-  'Services & Pricing',
-  'Process & Tech',
-  'Tools & Careers',
+  'Company',
+  'Services & Scoping',
+  'Process & Architecture',
+  'Tools & Security',
 ];
 
 export const FaqPage: React.FC = () => {
@@ -51,7 +51,7 @@ export const FaqPage: React.FC = () => {
     <>
       <SEOHead
         title="FAQ & Answers"
-        description="Direct, verified answers about SynergyX services, indicative project estimation, our 5-stage build process, local browser tools, and internships."
+        description="Direct, verified answers about INSYRAA services, project scoping, our 5-stage engineering process, and browser-local QR tools."
         path="/faq"
         breadcrumbs={[{ name: 'FAQ', path: '/faq' }]}
         jsonLd={faqSchema}
@@ -59,7 +59,8 @@ export const FaqPage: React.FC = () => {
       <SectionWrapper
         eyebrow="Straight Answers"
         title="Questions we hear before every build."
-        subtitle="Factual answers grounded in how SynergyX works—covering capabilities, cost estimation, privacy in our browser tools, and internships."
+        asH1
+        subtitle="Factual answers grounded in how INSYRAA works—covering capabilities, project scoping, browser tool privacy, and engineering process."
       >
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter FAQ by category">
@@ -68,7 +69,7 @@ export const FaqPage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   category === cat
                     ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
                     : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
@@ -97,7 +98,7 @@ export const FaqPage: React.FC = () => {
             {filtered.length === 0 ? (
               <ModuleCard code="No Match">
                 <p className="text-sm text-[var(--color-fg-muted)]">
-                  No matching FAQ entries found. Try clearing your filter or ask the SynergyX AI
+                  No matching FAQ entries found. Try clearing your filter or ask the INSYRAA AI
                   Consultant directly.
                 </p>
               </ModuleCard>
@@ -112,7 +113,7 @@ export const FaqPage: React.FC = () => {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggle(item.slug)}
-                      className="flex w-full items-start justify-between gap-4 text-left cursor-pointer"
+                      className="flex w-full min-h-[44px] items-start justify-between gap-4 text-left cursor-pointer"
                     >
                       <h2 className="type-h3 font-bold text-[var(--color-fg)] group-hover:text-[var(--color-accent-text)] transition-colors">
                         {item.question}
@@ -151,15 +152,16 @@ export const FaqPage: React.FC = () => {
                 Ready to scope your build?
               </h2>
               <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mb-5">
-                Walk through our 4-step Guided Scope Wizard or calculate an indicative range first.
+                Walk through our 4-step Guided Scope Wizard or submit a direct brief to receive a
+                tailored engineering proposal.
               </p>
               <div className="space-y-3">
                 <ButtonLink to="/contact?mode=wizard" variant="primary" className="w-full">
                   <Sparkles className="h-4 w-4" />
                   Launch Guided Wizard
                 </ButtonLink>
-                <ButtonLink to="/estimator" variant="secondary" className="w-full">
-                  Open Cost Estimator
+                <ButtonLink to="/contact" variant="secondary" className="w-full">
+                  Contact Engineering
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
               </div>
@@ -187,12 +189,6 @@ export const FaqPage: React.FC = () => {
                     >
                       {SITE_CONFIG.contact.phone}
                     </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[var(--color-fg-subtle)]">Location</dt>
-                  <dd className="mt-0.5 text-[var(--color-fg-muted)]">
-                    {SITE_CONFIG.origin.campusLocation}
                   </dd>
                 </div>
               </dl>

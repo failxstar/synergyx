@@ -1,6 +1,8 @@
 (() => {
   try {
-    const saved = window.localStorage.getItem('synergyx-theme');
+    const saved =
+      window.localStorage.getItem('insyraa-theme') ||
+      window.localStorage.getItem('synergyx-theme');
     const theme = saved === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');

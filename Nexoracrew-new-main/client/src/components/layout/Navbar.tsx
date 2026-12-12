@@ -7,14 +7,13 @@ import { useTheme } from '@/context/ThemeContext';
 import { cn } from '@/utils/cn';
 
 const NAV_LINKS = [
+  { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
   { label: 'Process', to: '/process' },
   { label: 'Tools', to: '/tools' },
-  { label: 'FAQ', to: '/faq' },
-  { label: 'Careers', to: '/careers' },
-  { label: 'Community', to: '/community' },
   { label: 'About', to: '/about' },
+  { label: 'FAQ', to: '/faq' },
 ];
 
 export const BrandMark: React.FC<{ className?: string }> = ({ className }) => (
@@ -127,6 +126,10 @@ export const Navbar: React.FC = () => {
     };
   }, [menuOpen]);
 
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /mac/i.test(navigator.platform || navigator.userAgent || '');
+
   const themeToggleLabel =
     theme === 'dark' ? 'Switch to light editorial theme' : 'Switch to engineered dark theme';
 
@@ -153,6 +156,7 @@ export const Navbar: React.FC = () => {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
                   'rounded-lg px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
@@ -191,18 +195,15 @@ export const Navbar: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new Event('synergyx:open-palette'))}
+            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
             aria-label="Open quick navigation command palette"
-            title="Quick Jump (Ctrl+K)"
+            title={isMac ? 'Quick Search (Cmd+K)' : 'Quick Search (Ctrl+K)'}
             className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 text-xs font-medium text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
           >
             <Search className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
-            <span className="hidden xl:inline">⌘K</span>
+            <span className="hidden xl:inline">{isMac ? '⌘K' : 'Ctrl+K'}</span>
           </button>
 
-          <ButtonLink to="/estimator" variant="ghost" size="sm">
-            Estimator
-          </ButtonLink>
           <ButtonLink to="/contact" variant="primary" size="sm">
             Start a Project
           </ButtonLink>
@@ -224,7 +225,7 @@ export const Navbar: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new Event('synergyx:open-palette'))}
+            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
             aria-label="Open search and navigation palette"
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
           >
@@ -256,6 +257,7 @@ export const Navbar: React.FC = () => {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
                     'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
@@ -268,12 +270,6 @@ export const Navbar: React.FC = () => {
                 {item.label}
               </NavLink>
             ))}
-            <NavLink
-              to="/estimator"
-              className="block rounded-xl px-4 py-3 text-base font-medium text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]"
-            >
-              Cost Estimator
-            </NavLink>
           </nav>
           <div className="pt-3">
             <ButtonLink to="/contact" variant="primary" size="md" className="w-full">

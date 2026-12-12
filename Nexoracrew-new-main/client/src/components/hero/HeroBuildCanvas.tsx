@@ -12,7 +12,7 @@ interface NodePoint {
 }
 
 const BUILD_NODES: NodePoint[] = [
-  // Central SynergyX mark vertices (triangle + core relay)
+  // Central INSYRAA mark vertices (triangle + core relay)
   { start: [-1.4, 1.3, -0.8], target: [-0.85, 0.85, 0], role: 'primary' },
   { start: [1.5, 1.4, -0.6], target: [0.85, 0.85, 0], role: 'warm' },
   { start: [0.1, -1.5, 0.7], target: [0, -0.9, 0], role: 'ink' },

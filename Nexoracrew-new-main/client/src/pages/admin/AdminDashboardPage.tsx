@@ -11,12 +11,7 @@ import {
   Save,
   Search,
 } from 'lucide-react';
-import {
-  APPLICATION_STATUSES,
-  DEFAULT_PRICING_RULES,
-  ENQUIRY_STATUSES,
-  type PricingRules,
-} from '@synergyx/shared';
+import { APPLICATION_STATUSES, ENQUIRY_STATUSES } from '@synergyx/shared';
 import { DetailDrawer } from '@/components/admin/DetailDrawer';
 import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -67,7 +62,7 @@ interface AdminApplication {
   createdAt: string;
 }
 
-type AdminTab = 'enquiries' | 'applications' | 'pricing' | 'stubs';
+type AdminTab = 'enquiries' | 'applications' | 'stubs';
 type SortOrder = 'newest' | 'oldest' | 'name';
 
 function sanitizeCsvCell(value: unknown): string {
@@ -115,8 +110,6 @@ export const AdminDashboardPage: React.FC = () => {
   const [selectedApp, setSelectedApp] = useState<AdminApplication | null>(null);
   const [appNotes, setAppNotes] = useState('');
 
-  const [pricingRules, setPricingRules] = useState<PricingRules>(DEFAULT_PRICING_RULES);
-  const [pricingSaved, setPricingSaved] = useState<string | null>(null);
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
@@ -132,7 +125,7 @@ export const AdminDashboardPage: React.FC = () => {
         return;
       }
 
-      const [ovRes, enqRes, appRes, prRes] = await Promise.all([
+      const [ovRes, enqRes, appRes] = await Promise.all([
         fetch(apiUrl('/api/admin/overview'), { credentials: 'include' }),
         fetch(
           apiUrl(
@@ -146,7 +139,6 @@ export const AdminDashboardPage: React.FC = () => {
           ),
           { credentials: 'include' }
         ),
-        fetch(apiUrl('/api/pricing')),
       ]);
 
       if (ovRes.ok) {
@@ -160,10 +152,6 @@ export const AdminDashboardPage: React.FC = () => {
       if (appRes.ok) {
         const ap = (await appRes.json()) as { applications: AdminApplication[] };
         setApplications(ap.applications);
-      }
-      if (prRes.ok) {
-        const pr = (await prRes.json()) as { rules: PricingRules };
-        setPricingRules(pr.rules);
       }
     } catch {
       navigate('/admin/login');
@@ -264,21 +252,6 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
-  const handleSavePricing = async () => {
-    setPricingSaved(null);
-    const res = await fetch(apiUrl('/api/admin/pricing'), {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ rules: pricingRules }),
-    });
-    if (res.ok) {
-      setPricingSaved('Pricing configuration saved to MongoDB.');
-    } else {
-      setPricingSaved('Failed to save pricing rules.');
-    }
-  };
-
   const handleLogout = async () => {
     await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
     navigate('/admin/login');
@@ -289,7 +262,7 @@ export const AdminDashboardPage: React.FC = () => {
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) return '';
     const target = digits.length === 10 ? `91${digits}` : digits;
-    const text = `Hi ${name || ''}, thanks for reaching out to SynergyX regarding ${service || 'your project'}.`;
+    const text = `Hi ${name || ''}, thanks for reaching out to INSYRAA regarding ${service || 'your project'}.`;
     return `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
   };
 
@@ -297,13 +270,14 @@ export const AdminDashboardPage: React.FC = () => {
     <>
       <SEOHead
         title="Admin Dashboard"
-        description="Protected SynergyX studio admin MVP."
+        description="Protected INSYRAA operations dashboard."
         path="/admin"
         noindex
       />
       <SectionWrapper
-        eyebrow="Studio Operations"
+        eyebrow="Operations"
         title="Admin Dashboard"
+        asH1
         subtitle="Real counts computed directly from MongoDB collections, searchable inbox controls, and slide-over review drawers."
       >
         {loading ? (
@@ -315,8 +289,7 @@ export const AdminDashboardPage: React.FC = () => {
                 {(
                   [
                     { id: 'enquiries', label: 'Enquiries' },
-                    { id: 'applications', label: 'Job Applications' },
-                    { id: 'pricing', label: 'Pricing Config' },
+                    { id: 'applications', label: 'Historical Applications' },
                     { id: 'stubs', label: 'Project & Content Modules' },
                   ] as const
                 ).map((item) => (
@@ -427,7 +400,7 @@ export const AdminDashboardPage: React.FC = () => {
                       disabled={visibleEnquiries.length === 0}
                       onClick={() =>
                         triggerCsvDownload(
-                          `synergyx-enquiries-${new Date().toISOString().slice(0, 10)}.csv`,
+                          `insyraa-enquiries-${new Date().toISOString().slice(0, 10)}.csv`,
                           [
                             'referenceId',
                             'createdAt',
@@ -555,7 +528,7 @@ export const AdminDashboardPage: React.FC = () => {
                       disabled={visibleApplications.length === 0}
                       onClick={() =>
                         triggerCsvDownload(
-                          `synergyx-applications-${new Date().toISOString().slice(0, 10)}.csv`,
+                          `insyraa-applications-${new Date().toISOString().slice(0, 10)}.csv`,
                           [
                             'referenceId',
                             'createdAt',
@@ -622,70 +595,6 @@ export const AdminDashboardPage: React.FC = () => {
                   </div>
                 )}
               </div>
-            )}
-
-            {/* PRICING CONFIG TAB */}
-            {tab === 'pricing' && (
-              <ModuleCard code="Pricing Rules" status="Configurable">
-                <div className="space-y-5 max-w-2xl">
-                  <h2 className="text-lg font-bold text-[var(--color-fg)]">
-                    Estimator Pricing Configuration (INR Base)
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <label
-                        htmlFor="pr-rate"
-                        className="block text-xs text-[var(--color-fg-subtle)] mb-1"
-                      >
-                        INR per USD Conversion Rate
-                      </label>
-                      <input
-                        id="pr-rate"
-                        type="number"
-                        value={pricingRules.inrPerUsd}
-                        onChange={(e) =>
-                          setPricingRules({
-                            ...pricingRules,
-                            inrPerUsd: Number(e.target.value) || 85,
-                          })
-                        }
-                        className="w-full rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 text-[var(--color-fg)] focus:border-[var(--color-accent)] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="pr-page-min"
-                        className="block text-xs text-[var(--color-fg-subtle)] mb-1"
-                      >
-                        Additional Page Min (INR)
-                      </label>
-                      <input
-                        id="pr-page-min"
-                        type="number"
-                        value={pricingRules.perAdditionalPage.min}
-                        onChange={(e) =>
-                          setPricingRules({
-                            ...pricingRules,
-                            perAdditionalPage: {
-                              ...pricingRules.perAdditionalPage,
-                              min: Number(e.target.value) || 0,
-                            },
-                          })
-                        }
-                        className="w-full rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 text-[var(--color-fg)] focus:border-[var(--color-accent)] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                  {pricingSaved && (
-                    <p className="text-xs font-medium text-[var(--color-badge-live-fg)]">
-                      {pricingSaved}
-                    </p>
-                  )}
-                  <Button onClick={handleSavePricing}>
-                    <Save className="h-4 w-4" /> Save Pricing Rules
-                  </Button>
-                </div>
-              </ModuleCard>
             )}
 
             {/* HONEST STUBS TAB */}

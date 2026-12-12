@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Building2, Calendar, CheckCircle2 } from 'lucide-react';
+import { Calendar, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -10,24 +10,29 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="About SynergyX"
-        description="About SynergyX—an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy."
+        title="About INSYRAA"
+        description={SITE_CONFIG.brand.positioning}
         path="/about"
         breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
       <SectionWrapper
         eyebrow="Who We Are"
-        title="Engineering meaningful products from campus incubation to production."
+        title="Engineering intelligent software and resilient digital systems."
+        asH1
         subtitle={SITE_CONFIG.brand.positioning}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
           {[
             { label: 'Founded', value: SITE_CONFIG.origin.founded, icon: Calendar },
-            { label: 'Incubation Access', value: SITE_CONFIG.origin.incubation, icon: Building2 },
-            { label: 'Registration', value: 'MSME Registered', icon: Award },
+            { label: 'Entity Focus', value: SITE_CONFIG.origin.companyType, icon: Cpu },
             {
-              label: 'Documented Builds',
-              value: `${SITE_CONFIG.projects.length} Flagship Projects`,
+              label: 'Capabilities',
+              value: `${SITE_CONFIG.services.length} Core Modules`,
+              icon: ShieldCheck,
+            },
+            {
+              label: 'Portfolio Systems',
+              value: `${SITE_CONFIG.projects.length} Shipped Builds`,
               icon: CheckCircle2,
             },
           ].map((stat) => {
@@ -46,44 +51,46 @@ export const AboutPage: React.FC = () => {
           <ModuleCard variant="none">
             <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Mission</h2>
             <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
-              To empower businesses and institutions with accessible, scalable, and thoughtfully
-              engineered digital systems—bridging academic engineering with production software
-              discipline.
+              To empower businesses and product teams with accessible, scalable, and thoughtfully
+              engineered software systems combining reliable backend architecture with clear UI
+              craft.
             </p>
           </ModuleCard>
           <ModuleCard variant="none">
             <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Vision</h2>
             <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
-              To grow a trusted, student-founded studio recognized for practical AI integration,
-              clean full-stack architecture, and cohesive product design.
+              To build trusted, enduring technology platforms recognized for practical AI
+              integration, strict engineering discipline, and high-clarity design systems.
             </p>
           </ModuleCard>
         </div>
 
         <div className="mb-14">
-          <ModuleCard code="Studio at a Glance">
+          <ModuleCard code="Company Overview">
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
               <div>
                 <dt className="text-xs font-medium text-[var(--color-accent-text)]">
                   Core Offerings
                 </dt>
                 <dd className="mt-1 text-[var(--color-fg-muted)]">
-                  {SITE_CONFIG.services.length} engineering, AI, design, SEO, cloud &amp; print
+                  {SITE_CONFIG.services.length} engineering, AI, design, SEO, security &amp; cloud
                   modules
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-[var(--color-accent-text)]">Incubation</dt>
+                <dt className="text-xs font-medium text-[var(--color-accent-text)]">
+                  Architecture
+                </dt>
                 <dd className="mt-1 text-[var(--color-fg-muted)]">
-                  {SITE_CONFIG.origin.campusLocation}
+                  Full-stack TypeScript, React, Node.js, MongoDB &amp; Python AI pipelines
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-[var(--color-accent-text)]">
-                  Project Estimation
+                  Project Scoping
                 </dt>
                 <dd className="mt-1 text-[var(--color-fg-muted)]">
-                  Interactive range on /estimator; formal quote after brief review
+                  Guided 4-Step Wizard, direct enquiry, or INSYRAA AI Consultant
                 </dd>
               </div>
               <div>
@@ -99,23 +106,9 @@ export const AboutPage: React.FC = () => {
           </ModuleCard>
         </div>
 
-        <div className="mb-14">
-          <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-5">
-            Collaborators &amp; Institutional Support
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {SITE_CONFIG.collaborators.map((collab) => (
-              <ModuleCard key={collab.name} variant="none">
-                <p className="font-display font-bold text-[var(--color-fg)]">{collab.name}</p>
-                <p className="text-xs text-[var(--color-fg-subtle)] mt-1">{collab.domain}</p>
-              </ModuleCard>
-            ))}
-          </div>
-        </div>
-
         <div className="flex flex-wrap gap-4">
-          <ButtonLink to="/team" variant="secondary">
-            Meet the Crew
+          <ButtonLink to="/work" variant="secondary">
+            Explore Our Work
           </ButtonLink>
           <ButtonLink to="/contact" variant="primary">
             Start a Conversation

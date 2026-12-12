@@ -1,33 +1,27 @@
 import React, { useState } from 'react';
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ArrowRight, CheckCircle2, Terminal } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, Terminal } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
-import { useTheme } from '@/context/ThemeContext';
 
 export const ProcessPage: React.FC = () => {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-
-  const axisColor = isDark ? '#9aa7b8' : '#3d4653';
-  const appliedColor = isDark ? '#475569' : '#94a3b8';
-  const selectedColor = isDark ? '#0f76c0' : '#0a6f8c';
 
   return (
     <>
       <SEOHead
-        title="Process & Delivery"
-        description="How SynergyX takes products from Discovery and Strategy to Design, Engineering, and Launch."
+        title="Engineering Process"
+        description="How INSYRAA delivers digital systems from Discovery and Strategy to Design, Engineering, and Release."
         path="/process"
+        breadcrumbs={[{ name: 'Process', path: '/process' }]}
       />
       <SectionWrapper
         eyebrow="Engineering Workflow"
         title="Five structured stages from discovery to release."
-        subtitle="Discover, Strategise, Design, Engineer, and Launch & Evolve. Each stage locks in clear deliverables before advancing."
+        asH1
+        subtitle="Discover, Strategise, Design, Engineer, and Launch & Evolve. Each stage locks in verified deliverables before advancing."
       >
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -81,76 +75,42 @@ export const ProcessPage: React.FC = () => {
           </ModuleCard>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2">
-              Studio Internship Cohort
-            </p>
-            <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-4">
-              Built with mentorship and live client sprints.
-            </h2>
-            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed mb-6 max-w-[60ch]">
-              {SITE_CONFIG.internshipOverview.duration}.{' '}
-              {SITE_CONFIG.internshipOverview.compensation}.{' '}
-              {SITE_CONFIG.internshipOverview.certification}.
-            </p>
-            <ButtonLink to="/careers" variant="primary">
-              Explore Careers &amp; Internships
-              <ArrowRight className="h-4 w-4" />
-            </ButtonLink>
-          </div>
-
-          <ModuleCard code="Cohort Intake Snapshot">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 className="text-sm font-semibold text-[var(--color-fg)]">
-                Intake Breakdown (Codebase Record)
-              </h3>
-              <div className="flex items-center gap-4 text-xs text-[var(--color-fg-subtle)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-2.5 w-2.5 rounded-sm"
-                    style={{ backgroundColor: appliedColor }}
-                  />
-                  Applied
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-2.5 w-2.5 rounded-sm"
-                    style={{ backgroundColor: selectedColor }}
-                  />
-                  Selected
-                </span>
-              </div>
-            </div>
-            <div className="h-56 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={[...SITE_CONFIG.internshipOverview.cohortSnapshot]}>
-                  <XAxis
-                    dataKey="track"
-                    stroke={axisColor}
-                    tick={{ fill: axisColor, fontSize: 12 }}
-                  />
-                  <YAxis stroke={axisColor} tick={{ fill: axisColor, fontSize: 12 }} width={32} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: isDark ? '#11151d' : '#ffffff',
-                      border: `1px solid ${isDark ? '#2a303d' : 'rgba(18,33,46,0.16)'}`,
-                      borderRadius: '10px',
-                      color: isDark ? '#e8ebf0' : '#12212e',
-                    }}
-                  />
-                  <Bar dataKey="applied" name="Applied" fill={appliedColor} radius={[4, 4, 0, 0]} />
-                  <Bar
-                    dataKey="selected"
-                    name="Selected"
-                    fill={selectedColor}
-                    radius={[4, 4, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </ModuleCard>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {SITE_CONFIG.principles.slice(0, 3).map((item) => (
+            <ModuleCard key={item.code} variant="none">
+              <p className="text-xs font-semibold text-[var(--color-accent-text)]">
+                Principle {item.code}
+              </p>
+              <h2 className="type-h3 font-bold text-[var(--color-fg)] mt-1.5 mb-2">{item.title}</h2>
+              <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                {item.description}
+              </p>
+            </ModuleCard>
+          ))}
         </div>
+
+        <ModuleCard variant="primary" interactive className="mt-12">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="type-h3 font-bold text-[var(--color-fg)]">
+                Explore our full-stack technical capabilities
+              </h2>
+              <p className="text-sm text-[var(--color-fg-muted)] mt-1 max-w-[60ch]">
+                Inspect all 10 engineering layers—from React &amp; TypeScript interfaces to Node.js
+                APIs, database modeling, cloud pipelines, and AI orchestration.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink to="/#capabilities" variant="secondary">
+                <Layers className="h-4 w-4" /> Technical Explorer
+              </ButtonLink>
+              <ButtonLink to="/contact" variant="primary">
+                Start a Project
+                <ArrowRight className="h-4 w-4" />
+              </ButtonLink>
+            </div>
+          </div>
+        </ModuleCard>
       </SectionWrapper>
     </>
   );
