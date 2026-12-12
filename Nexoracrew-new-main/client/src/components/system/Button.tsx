@@ -7,12 +7,12 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-electric text-white hover:bg-cyan-telemetry hover:text-midnight border border-electric-bright/45 shadow-[0_0_26px_rgba(37,99,235,0.32)] hover:shadow-[0_10px_28px_rgba(34,211,238,0.28)] sx-chamfer-sm',
+    'bg-electric text-white hover:bg-[#12212e] hover:text-white border border-electric hover:border-[#12212e] shadow-sm sx-chamfer-sm',
   secondary:
-    'bg-navy-elevated text-offwhite hover:bg-navy-border border border-white/15 hover:border-cyan-telemetry/60 sx-chamfer-sm',
+    'bg-white text-offwhite hover:bg-navy-elevated border border-slate-900/18 hover:border-electric/50 sx-chamfer-sm',
   ghost:
-    'bg-transparent text-slate-copy hover:text-offwhite hover:bg-white/5 border border-transparent rounded-xl',
-  danger: 'bg-red-600/20 text-red-200 hover:bg-red-600/35 border border-red-500/40 sx-chamfer-sm',
+    'bg-transparent text-slate-copy hover:text-offwhite hover:bg-slate-900/5 border border-transparent rounded-xl',
+  danger: 'bg-red-50 text-red-800 hover:bg-red-100 border border-red-700/25 sx-chamfer-sm',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -22,7 +22,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-telemetry disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer';
+  'inline-flex items-center justify-center gap-2 font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

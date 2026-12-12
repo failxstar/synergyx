@@ -17,7 +17,7 @@ interface FormFieldProps {
 }
 
 const INPUT_BASE =
-  'w-full rounded-xl border bg-midnight/90 px-4 py-3 text-sm text-offwhite placeholder:text-slate-muted/70 focus:outline-none focus:ring-2 transition-colors';
+  'w-full rounded-xl border bg-white px-4 py-3 text-sm text-offwhite placeholder:text-slate-muted/75 focus:outline-none focus:ring-2 transition-colors';
 
 export const FormField: React.FC<FormFieldProps> = ({
   id,
@@ -38,7 +38,7 @@ export const FormField: React.FC<FormFieldProps> = ({
       <label htmlFor={id} className="block text-sm font-medium text-slate-copy">
         {label}
         {required && (
-          <span aria-hidden="true" className="ml-1 text-electric-bright">
+          <span aria-hidden="true" className="ml-1 text-electric">
             *
           </span>
         )}
@@ -50,8 +50,8 @@ export const FormField: React.FC<FormFieldProps> = ({
         className: cn(
           INPUT_BASE,
           error
-            ? 'border-status-error focus:border-status-error focus:ring-status-error/30'
-            : 'border-white/15 focus:border-electric-bright focus:ring-electric-bright/30'
+            ? 'border-status-error focus:border-status-error focus:ring-status-error/25'
+            : 'border-slate-900/18 focus:border-electric focus:ring-electric/25'
         ),
       })}
       {hint && !error && (
@@ -60,7 +60,7 @@ export const FormField: React.FC<FormFieldProps> = ({
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-red-300">
+        <p id={errorId} role="alert" className="text-xs font-medium text-red-700">
           {error}
         </p>
       )}

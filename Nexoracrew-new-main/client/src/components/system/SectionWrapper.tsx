@@ -16,8 +16,8 @@ interface SectionWrapperProps {
 export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => (
   <div aria-hidden="true" className={cn('flex justify-center py-2', className)}>
     <div className="relative flex flex-col items-center">
-      <span className="h-2.5 w-2.5 rounded-full border border-cyan-telemetry/80 bg-midnight shadow-[0_0_10px_rgba(34,211,238,0.45)]" />
-      <span className="h-12 w-px bg-gradient-to-b from-cyan-telemetry/70 via-electric-bright/40 to-transparent" />
+      <span className="h-2.5 w-2.5 rounded-full border border-electric/65 bg-white shadow-xs" />
+      <span className="h-12 w-px bg-gradient-to-b from-electric/45 via-slate-900/15 to-transparent" />
     </div>
   </div>
 );
@@ -39,7 +39,7 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
         {(eyebrow || title || subtitle) && (
           <Reveal className="mb-12 md:mb-16 max-w-3xl">
             {(index || eyebrow) && (
-              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-telemetry">
+              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-electric">
                 {index && <span className="text-slate-muted">{index}</span>}
                 {index && eyebrow && <span aria-hidden="true">//</span>}
                 {eyebrow && <span>{eyebrow}</span>}

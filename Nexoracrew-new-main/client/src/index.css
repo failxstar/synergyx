@@ -1,22 +1,22 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-midnight: #05070d;
-  --color-navy-surface: #0a0f1c;
-  --color-navy-elevated: #101729;
-  --color-navy-border: #1c2640;
+  --color-midnight: #f2f1f0;
+  --color-navy-surface: #ffffff;
+  --color-navy-elevated: #e8eaee;
+  --color-navy-border: #cbd5e1;
 
-  --color-electric: #2563eb;
-  --color-electric-bright: #3b82f6;
-  --color-cyan-telemetry: #22d3ee;
-  --color-violet-accent: #7c3aed;
-  --color-offwhite: #f4f6fb;
-  --color-slate-copy: #a6b2c9;
-  --color-slate-muted: #8290aa;
+  --color-electric: #0a6f8c;
+  --color-electric-bright: #085d76;
+  --color-cyan-telemetry: #0a6f8c;
+  --color-violet-accent: #475569;
+  --color-offwhite: #12212e;
+  --color-slate-copy: #3d4653;
+  --color-slate-muted: #525e6e;
 
-  --color-status-live: #10b981;
-  --color-status-warn: #f59e0b;
-  --color-status-error: #ef4444;
+  --color-status-live: #15803d;
+  --color-status-warn: #b45309;
+  --color-status-error: #b91c1c;
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -24,7 +24,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --text-hero: clamp(2.35rem, 5.4vw, 5.15rem);
   --text-h1: clamp(2rem, 3.8vw, 3.4rem);
   --text-h2: clamp(1.55rem, 2.8vw, 2.35rem);
@@ -91,8 +91,8 @@ body {
 /* Architectural Blueprint Grid */
 .bg-build-grid {
   background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 33, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 33, 46, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -103,16 +103,16 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.25;
+  opacity: 0.14;
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")
     repeat;
 }
 
 /* Glassmorphism restricted strictly to navigation & modal overlays */
 .glass-overlay {
-  background: linear-gradient(125deg, rgba(10, 15, 28, 0.84), rgba(5, 7, 13, 0.72));
-  backdrop-filter: blur(22px) saturate(1.5);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.88), rgba(242, 241, 240, 0.78));
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
 }
 
 /* Chamfered diagonal cuts inspired by aerospace/cybernetic telemetry panels */
@@ -144,9 +144,9 @@ body {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(59, 130, 246, 0.35),
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(124, 58, 237, 0.25)
+    rgba(18, 33, 46, 0.16),
+    rgba(18, 33, 46, 0.08) 50%,
+    rgba(10, 111, 140, 0.16)
   );
   clip-path: polygon(
     18px 0,
@@ -176,12 +176,12 @@ body {
 }
 
 .sx-chamfer-frame-interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background: linear-gradient(
     135deg,
-    rgba(34, 211, 238, 0.72),
-    rgba(59, 130, 246, 0.48) 50%,
-    rgba(124, 58, 237, 0.6)
+    rgba(10, 111, 140, 0.45),
+    rgba(18, 33, 46, 0.18) 50%,
+    rgba(10, 111, 140, 0.35)
   );
 }
 
@@ -194,8 +194,8 @@ body {
   transition: opacity 260ms ease;
   background: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(59, 130, 246, 0.14),
-    rgba(34, 211, 238, 0.05) 40%,
+    rgba(10, 111, 140, 0.06),
+    rgba(18, 33, 46, 0.02) 40%,
     transparent 70%
   );
 }
@@ -211,14 +211,14 @@ body {
 /* Module Surface */
 .module-surface {
   background-color: var(--color-navy-surface);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(18, 33, 46, 0.12);
   transition:
     border-color 220ms ease,
     transform 220ms ease;
 }
 
 .module-surface-interactive:hover {
-  border-color: rgba(59, 130, 246, 0.45);
+  border-color: rgba(10, 111, 140, 0.42);
   transform: translateY(-2px);
 }
 
@@ -258,16 +258,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-midnight);
+  background: var(--color-navy-elevated);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e3a8a;
+  background: #94a3b8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-electric-bright);
+  background: var(--color-electric);
 }
 
 @media (prefers-reduced-motion: reduce) {

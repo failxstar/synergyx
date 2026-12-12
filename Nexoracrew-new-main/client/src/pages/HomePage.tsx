@@ -94,7 +94,7 @@ export const HomePage: React.FC = () => {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-bright"
+              className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
             >
               <ModuleCard
                 code={service.code}
@@ -104,12 +104,12 @@ export const HomePage: React.FC = () => {
                 className="h-full flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="type-h3 font-bold text-offwhite mb-2 group-hover:text-electric-bright transition-colors">
+                  <h3 className="type-h3 font-bold text-offwhite mb-2 group-hover:text-electric transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-sm text-slate-copy leading-relaxed">{service.tagline}</p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-mono text-electric-bright">
+                <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3 text-xs font-mono text-electric">
                   <span>Inspect module</span>
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -146,7 +146,7 @@ export const HomePage: React.FC = () => {
               >
                 <div>
                   <WorkMockupPreview slug={project.slug} category={project.category} />
-                  <p className="text-xs font-mono text-electric-bright mb-1">
+                  <p className="text-xs font-mono text-electric mb-1">
                     {project.category} • {project.year}
                   </p>
                   <h3 className="type-h3 font-bold text-offwhite mb-3">{project.title}</h3>
@@ -159,7 +159,7 @@ export const HomePage: React.FC = () => {
                       <strong className="text-offwhite font-medium">Solution: </strong>
                       {project.solution}
                     </p>
-                    <p className="rounded-lg border border-white/10 bg-midnight/70 p-3 text-xs text-slate-copy">
+                    <p className="rounded-lg border border-slate-900/10 bg-midnight p-3 text-xs text-slate-copy">
                       <strong className="text-offwhite">Outcome:</strong> {project.outcome}
                     </p>
                   </div>
@@ -167,7 +167,7 @@ export const HomePage: React.FC = () => {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
+                        className="rounded-md border border-slate-900/12 bg-midnight px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
                       >
                         {tech}
                       </span>
@@ -175,10 +175,10 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/10 pt-4">
                   <Link
                     to={`/work/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-telemetry hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline"
                   >
                     Read Case Study
                     <ArrowRight className="h-4 w-4" />
@@ -216,7 +216,7 @@ export const HomePage: React.FC = () => {
           {SITE_CONFIG.testimonials.map((t) => (
             <div key={t.author} className="module-surface rounded-2xl p-6">
               <p className="text-sm text-slate-copy leading-relaxed">“{t.quote}”</p>
-              <div className="mt-4 border-t border-white/10 pt-3">
+              <div className="mt-4 border-t border-slate-900/10 pt-3">
                 <p className="text-sm font-semibold text-offwhite">{t.author}</p>
                 <p className="text-xs text-slate-muted">{t.affiliation}</p>
               </div>
@@ -256,7 +256,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SITE_CONFIG.principles.map((p) => (
             <div key={p.code} className="module-surface rounded-2xl p-6">
-              <span className="font-mono text-xs text-electric-bright">PRINCIPLE // {p.code}</span>
+              <span className="font-mono text-xs text-electric">PRINCIPLE // {p.code}</span>
               <h3 className="type-h3 font-bold text-offwhite mt-2 mb-2">{p.title}</h3>
               <p className="text-sm text-slate-copy leading-relaxed">{p.description}</p>
             </div>
@@ -289,22 +289,22 @@ export const HomePage: React.FC = () => {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveStageIdx(idx)}
-                  className={`text-left rounded-xl border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-electric-bright cursor-pointer ${
+                  className={`text-left rounded-xl border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-electric cursor-pointer ${
                     selected
-                      ? 'border-electric-bright bg-electric/15 text-offwhite'
+                      ? 'border-electric bg-electric/10 text-offwhite'
                       : compiled
-                        ? 'border-electric-bright/30 bg-midnight/80 text-offwhite hover:border-electric-bright/60'
-                        : 'border-white/10 bg-midnight/60 text-slate-copy hover:border-white/25 hover:text-offwhite'
+                        ? 'border-electric/35 bg-midnight text-offwhite hover:border-electric/60'
+                        : 'border-slate-900/12 bg-white text-slate-copy hover:border-slate-900/25 hover:text-offwhite'
                   }`}
                 >
                   <div className="flex items-center justify-between font-mono text-xs mb-1.5">
-                    <span className={selected ? 'text-electric-bright' : 'text-slate-muted'}>
+                    <span className={selected ? 'text-electric font-semibold' : 'text-slate-muted'}>
                       STAGE {stage.stage}
                     </span>
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 rounded-full ${
-                        compiled ? 'bg-electric-bright' : 'bg-white/20'
+                        compiled ? 'bg-electric' : 'bg-slate-900/20'
                       }`}
                     />
                   </div>
@@ -314,9 +314,9 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div role="tabpanel" className="rounded-xl border border-white/10 bg-midnight/80 p-6">
+          <div role="tabpanel" className="rounded-xl border border-slate-900/12 bg-midnight p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-electric-bright">
+              <div className="flex items-center gap-2 font-mono text-xs text-electric">
                 <Terminal className="h-4 w-4" />
                 <span>{SITE_CONFIG.processStages[activeStageIdx].verb}</span>
               </div>
@@ -332,7 +332,7 @@ export const HomePage: React.FC = () => {
               {SITE_CONFIG.processStages[activeStageIdx].deliverables.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-white/10 bg-navy-surface px-3 py-1.5 text-xs text-offwhite"
+                  className="rounded-lg border border-slate-900/12 bg-white px-3 py-1.5 text-xs text-offwhite"
                 >
                   ✓ {item}
                 </span>
@@ -360,7 +360,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {SITE_CONFIG.ecosystem.map((group) => (
             <ModuleCard key={group.layer}>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-electric-bright mb-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-electric mb-4">
                 {group.layer}
               </h3>
               <ul className="space-y-2 text-sm text-offwhite">
@@ -395,10 +395,7 @@ export const HomePage: React.FC = () => {
               Client-side QR generator, password strength analyzer, JSON formatter/validator, and
               HTML SEO tag checker.
             </p>
-            <Link
-              to="/tools"
-              className="text-sm font-semibold text-electric-bright hover:underline"
-            >
+            <Link to="/tools" className="text-sm font-semibold text-electric hover:underline">
               Open /tools →
             </Link>
           </ModuleCard>
@@ -409,10 +406,7 @@ export const HomePage: React.FC = () => {
               Campus technical sessions, 30 Days of AI notes, and hands-on engineering sprints at JJ
               College.
             </p>
-            <Link
-              to="/community"
-              className="text-sm font-semibold text-electric-bright hover:underline"
-            >
+            <Link to="/community" className="text-sm font-semibold text-electric hover:underline">
               Visit /community →
             </Link>
           </ModuleCard>
@@ -422,10 +416,7 @@ export const HomePage: React.FC = () => {
             <p className="text-sm text-slate-copy mb-5">
               {SITE_CONFIG.internshipOverview.duration}. {SITE_CONFIG.internshipOverview.mode}.
             </p>
-            <Link
-              to="/careers"
-              className="text-sm font-semibold text-electric-bright hover:underline"
-            >
+            <Link to="/careers" className="text-sm font-semibold text-electric hover:underline">
               View open tracks →
             </Link>
           </ModuleCard>
@@ -468,7 +459,7 @@ export const HomePage: React.FC = () => {
               className="pointer-events-none absolute inset-0 bg-build-grid opacity-40"
             />
             <div className="relative z-10 mx-auto max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-telemetry mb-3">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric mb-3">
                 10 // READY TO COMPILE
               </p>
               <h2 className="type-h1 font-bold text-offwhite mb-4">

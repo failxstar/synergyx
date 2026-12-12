@@ -16,9 +16,9 @@ export const Footer: React.FC = () => {
   const cleanWhatsapp = whatsappNumber.replace(/[^\d]/g, '');
 
   return (
-    <footer className="border-t border-white/10 bg-navy-surface/70 pt-16 pb-10">
+    <footer className="border-t border-slate-900/12 bg-white pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-slate-900/10">
           <div className="lg:col-span-4 space-y-4 min-w-0">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <BrandMark />
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-muted">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-electric-bright" />
+                <MapPin className="h-3.5 w-3.5 text-electric" />
                 {SITE_CONFIG.origin.campusLocation}
               </span>
             </div>
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-copy hover:border-electric-bright/50 hover:text-offwhite transition-colors"
+                    className="rounded-lg border border-slate-900/15 bg-midnight px-3 py-1.5 text-xs text-slate-copy hover:border-electric/50 hover:text-offwhite transition-colors"
                   >
                     {social.label}
                   </a>
@@ -139,7 +139,7 @@ export const Footer: React.FC = () => {
                   href={`mailto:${SITE_CONFIG.contact.email}`}
                   className="inline-flex items-start gap-2 hover:text-offwhite transition-colors break-all"
                 >
-                  <Mail className="h-4 w-4 shrink-0 mt-0.5 text-electric-bright" />
+                  <Mail className="h-4 w-4 shrink-0 mt-0.5 text-electric" />
                   <span>{SITE_CONFIG.contact.email}</span>
                 </a>
               </li>
@@ -148,7 +148,7 @@ export const Footer: React.FC = () => {
                   href={SITE_CONFIG.contact.phoneHref}
                   className="inline-flex items-center gap-2 hover:text-offwhite transition-colors"
                 >
-                  <Phone className="h-4 w-4 text-electric-bright" />
+                  <Phone className="h-4 w-4 text-electric" />
                   {SITE_CONFIG.contact.phone}
                 </a>
               </li>
@@ -166,7 +166,7 @@ export const Footer: React.FC = () => {
                 </li>
               )}
               <li>
-                <Link to="/contact" className="text-electric-bright hover:underline font-medium">
+                <Link to="/contact" className="text-electric hover:underline font-medium">
                   Start an Enquiry →
                 </Link>
               </li>

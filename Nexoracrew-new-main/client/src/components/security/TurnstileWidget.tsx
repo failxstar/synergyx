@@ -34,7 +34,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({ onVerify }) =>
       if (!containerRef.current || !window.turnstile) return;
       widgetId = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: 'dark',
+        theme: 'light',
         callback: (token) => onVerify(token),
         'expired-callback': () => onVerify(''),
       });

@@ -11,15 +11,15 @@ interface NodePoint {
 
 const BUILD_NODES: NodePoint[] = [
   // Central SynergyX mark vertices (triangle + core relay)
-  { start: [-3.4, 2.2, -1.2], target: [-0.9, 0.9, 0], color: '#3B82F6' },
-  { start: [3.2, 2.4, -0.8], target: [0.9, 0.9, 0], color: '#7C3AED' },
-  { start: [0.2, -2.8, 1.1], target: [0, -0.95, 0], color: '#F4F6FB' },
+  { start: [-3.4, 2.2, -1.2], target: [-0.9, 0.9, 0], color: '#0A6F8C' },
+  { start: [3.2, 2.4, -0.8], target: [0.9, 0.9, 0], color: '#475569' },
+  { start: [0.2, -2.8, 1.1], target: [0, -0.95, 0], color: '#12212E' },
   // Architectural relay ring
-  { start: [-4.2, -1.4, -1.6], target: [-2.1, -0.2, -0.3], color: '#2563EB' },
-  { start: [4.0, -1.8, -1.4], target: [2.1, -0.2, -0.3], color: '#3B82F6' },
-  { start: [-2.4, 3.0, -1.5], target: [-1.7, 1.5, -0.4], color: '#2563EB' },
-  { start: [2.8, -3.1, -1.2], target: [1.5, -1.5, -0.4], color: '#7C3AED' },
-  { start: [0.1, 3.3, -1.4], target: [0, 1.85, -0.2], color: '#3B82F6' },
+  { start: [-4.2, -1.4, -1.6], target: [-2.1, -0.2, -0.3], color: '#0A6F8C' },
+  { start: [4.0, -1.8, -1.4], target: [2.1, -0.2, -0.3], color: '#12212E' },
+  { start: [-2.4, 3.0, -1.5], target: [-1.7, 1.5, -0.4], color: '#475569' },
+  { start: [2.8, -3.1, -1.2], target: [1.5, -1.5, -0.4], color: '#085D76' },
+  { start: [0.1, 3.3, -1.4], target: [0, 1.85, -0.2], color: '#12212E' },
 ];
 
 const EDGES: Array<[number, number]> = [
@@ -88,10 +88,10 @@ const BuildField: React.FC = () => {
         <Line
           key={idx}
           points={[BUILD_NODES[a].target, BUILD_NODES[b].target]}
-          color={idx < 3 ? '#3B82F6' : '#1E3A8A'}
+          color={idx < 3 ? '#0A6F8C' : '#64748B'}
           lineWidth={idx < 3 ? 1.8 : 1}
           transparent
-          opacity={idx < 3 ? 0.72 : 0.35}
+          opacity={idx < 3 ? 0.65 : 0.34}
         />
       ))}
     </group>

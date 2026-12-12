@@ -67,7 +67,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
-      className="relative min-h-[92vh] flex items-center border-b border-white/10 overflow-hidden bg-midnight"
+      className="relative min-h-[92vh] flex items-center border-b border-slate-900/12 overflow-hidden bg-midnight"
       style={{
         marginTop: 'calc(-1 * var(--sx-nav-h, 76px))',
         paddingTop: 'calc(var(--sx-nav-h, 76px) + 2rem)',
@@ -76,13 +76,13 @@ export const HeroSection: React.FC = () => {
       {/* Static immediate-paint fallback architecture diagram */}
       <HeroBuildFallback />
 
-      {/* Subtle ambient halo lifting the 3D node architecture */}
+      {/* Subtle architectural gradient wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-0 h-[85%] w-[64%]"
         style={{
           background:
-            'radial-gradient(ellipse 52% 48% at 64% 40%, rgba(34, 211, 238, 0.14) 0%, rgba(37, 99, 235, 0.09) 42%, transparent 74%)',
+            'radial-gradient(ellipse 52% 48% at 64% 40%, rgba(10, 111, 140, 0.09) 0%, rgba(71, 85, 105, 0.05) 42%, transparent 74%)',
         }}
       />
 
@@ -98,7 +98,7 @@ export const HeroSection: React.FC = () => {
       {/* Left readability scrim so display headline contrasts crisply over 3D nodes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-midnight/95 via-midnight/65 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-midnight/95 via-midnight/75 to-transparent"
       />
 
       <span className="sr-only">
@@ -108,7 +108,7 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-telemetry">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-electric">
               00 // THE BUILD — DIGITAL INNOVATION STUDIO
             </span>
             {SITE_CONFIG.brand.statusLine && (
@@ -124,7 +124,7 @@ export const HeroSection: React.FC = () => {
                 style={{ animationDelay: `${index * 90}ms` }}
               >
                 {index === 1 ? (
-                  <span className="bg-gradient-to-r from-cyan-telemetry via-offwhite to-electric-bright bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#12212e] via-electric to-[#1e3a4c] bg-clip-text text-transparent">
                     {line}
                   </span>
                 ) : (
@@ -152,7 +152,7 @@ export const HeroSection: React.FC = () => {
               </ButtonLink>
               <Link
                 to="/contact?mode=wizard"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-telemetry hover:underline px-2 py-2"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline px-2 py-2"
               >
                 <Sparkles className="h-4 w-4" />
                 Guided Scope Wizard
@@ -160,7 +160,7 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 pt-6 text-xs font-mono text-slate-muted">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-900/12 pt-6 text-xs font-mono text-slate-muted">
             <div>
               <span className="block text-offwhite font-semibold">
                 {SITE_CONFIG.origin.registrationNote}

@@ -12,33 +12,33 @@ interface StatusPillProps {
 const TONE_MAP: Record<StatusTone, { dot: string; text: string; border: string; bg: string }> = {
   live: {
     dot: 'bg-status-live',
-    text: 'text-emerald-300',
-    border: 'border-emerald-500/30',
-    bg: 'bg-emerald-500/10',
+    text: 'text-emerald-800',
+    border: 'border-emerald-700/25',
+    bg: 'bg-emerald-50',
   },
   active: {
-    dot: 'bg-electric-bright',
-    text: 'text-blue-300',
-    border: 'border-electric-bright/30',
-    bg: 'bg-electric/10',
+    dot: 'bg-electric',
+    text: 'text-electric',
+    border: 'border-electric/25',
+    bg: 'bg-electric/8',
   },
   beta: {
     dot: 'bg-status-warn',
-    text: 'text-amber-200',
-    border: 'border-amber-500/30',
-    bg: 'bg-amber-500/10',
+    text: 'text-amber-800',
+    border: 'border-amber-700/25',
+    bg: 'bg-amber-50',
   },
   warn: {
     dot: 'bg-status-error',
-    text: 'text-red-200',
-    border: 'border-red-500/30',
-    bg: 'bg-red-500/10',
+    text: 'text-red-800',
+    border: 'border-red-700/25',
+    bg: 'bg-red-50',
   },
   neutral: {
     dot: 'bg-slate-muted',
     text: 'text-slate-copy',
-    border: 'border-white/15',
-    bg: 'bg-white/5',
+    border: 'border-slate-900/15',
+    bg: 'bg-slate-900/5',
   },
 };
 

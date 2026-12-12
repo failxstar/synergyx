@@ -76,7 +76,7 @@ export const PortalLoginPage: React.FC = () => {
                   />
                 )}
               </FormField>
-              {error && <p className="text-sm text-red-300">{error}</p>}
+              {error && <p className="text-sm text-red-700">{error}</p>}
               <Button type="submit" className="w-full" disabled={loading}>
                 <Lock className="h-4 w-4" />
                 {loading ? 'Signing in...' : 'Sign In to Portal'}

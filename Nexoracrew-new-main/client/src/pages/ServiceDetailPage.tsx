@@ -57,31 +57,31 @@ export const ServiceDetailPage: React.FC = () => {
           </Link>
         </div>
 
-        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-y border-white/10 py-5">
+        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-y border-slate-900/12 py-5">
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
               Module ID
             </dt>
             <dd className="mt-1 text-sm font-semibold text-offwhite">{service.code}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
               Ideal For
             </dt>
             <dd className="mt-1 text-sm text-slate-copy">{service.useCases[0]}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
               Studio Base
             </dt>
             <dd className="mt-1 text-sm text-slate-copy">Trichy, Tamil Nadu</dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
               Quick Action
             </dt>
             <dd className="mt-1 text-sm">
-              <Link to="/contact?mode=wizard" className="text-cyan-telemetry hover:underline">
+              <Link to="/contact?mode=wizard" className="text-electric hover:underline">
                 Scope in Guided Wizard →
               </Link>
             </dd>
@@ -107,7 +107,7 @@ export const ServiceDetailPage: React.FC = () => {
                     key={benefit}
                     className="flex items-start gap-3 text-sm md:text-base text-slate-copy"
                   >
-                    <CheckCircle2 className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-5 w-5 text-electric shrink-0 mt-0.5" />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -137,7 +137,7 @@ export const ServiceDetailPage: React.FC = () => {
                 {service.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-white/15 bg-midnight px-3 py-1.5 font-mono text-xs text-offwhite"
+                    className="rounded-lg border border-slate-900/12 bg-midnight px-3 py-1.5 font-mono text-xs text-offwhite"
                   >
                     {tech}
                   </span>

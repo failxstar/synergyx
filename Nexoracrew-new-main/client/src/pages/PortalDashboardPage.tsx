@@ -69,7 +69,7 @@ export const PortalDashboardPage: React.FC = () => {
                 No active client projects assigned
               </h2>
               <p className="text-sm text-slate-copy mb-4">{data?.note}</p>
-              <div className="rounded-xl border border-white/10 bg-midnight p-4 text-xs text-slate-copy">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-4 text-xs text-slate-copy">
                 <p className="font-mono uppercase text-electric-bright mb-2">
                   Phase 2 Backend Models Ready
                 </p>

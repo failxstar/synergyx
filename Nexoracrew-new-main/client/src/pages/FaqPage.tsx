@@ -71,8 +71,8 @@ export const FaqPage: React.FC = () => {
                 onClick={() => setCategory(cat)}
                 className={`rounded-xl border px-3.5 py-2 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
                   category === cat
-                    ? 'border-cyan-telemetry bg-electric/20 text-offwhite'
-                    : 'border-white/10 bg-navy-surface text-slate-copy hover:border-white/25 hover:text-offwhite'
+                    ? 'border-electric bg-electric text-white'
+                    : 'border-slate-900/15 bg-white text-slate-copy hover:border-electric/45 hover:text-offwhite'
                 }`}
               >
                 {cat}
@@ -81,14 +81,14 @@ export const FaqPage: React.FC = () => {
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cyan-telemetry" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-electric" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter questions..."
               aria-label="Filter frequently asked questions"
-              className="w-full rounded-xl border border-white/15 bg-navy-surface py-2.5 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-cyan-telemetry focus:outline-none"
+              className="w-full rounded-xl border border-slate-900/18 bg-white py-2.5 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric focus:outline-none"
             />
           </div>
         </div>
@@ -129,7 +129,7 @@ export const FaqPage: React.FC = () => {
                       />
                     </button>
                     {isOpen && (
-                      <div id={panelId} className="mt-4 border-t border-white/10 pt-4">
+                      <div id={panelId} className="mt-4 border-t border-slate-900/10 pt-4">
                         <p className="text-sm md:text-base text-slate-copy leading-relaxed">
                           {item.answer}
                         </p>

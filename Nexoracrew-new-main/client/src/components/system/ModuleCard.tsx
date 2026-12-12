@@ -44,10 +44,10 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
             'sx-chamfer-frame-inner sx-spotlight flex h-full flex-col overflow-hidden p-6'
           )}
         >
-          {/* Top luminous telemetry rail */}
+          {/* Top subtle architectural hairline rail */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-telemetry/55 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/30 to-transparent"
           />
           {(code || status) && (
             <div className="mb-4 flex items-center justify-between gap-2">
@@ -75,7 +75,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-bright/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/25 to-transparent"
       />
       {(code || status) && (
         <div className="mb-4 flex items-center justify-between gap-2">

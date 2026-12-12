@@ -42,7 +42,7 @@ export const PrivacyPage: React.FC = () => (
           </h2>
           <p className="text-sm text-slate-copy leading-relaxed">
             Contact: {SITE_CONFIG.contact.email} • {SITE_CONFIG.origin.campusLocation}.{' '}
-            <span className="text-amber-200">{SITE_CONFIG.origin.legalEntityPlaceholder}</span>
+            <span className="text-amber-800">{SITE_CONFIG.origin.legalEntityPlaceholder}</span>
           </p>
         </ModuleCard>
       </div>

@@ -303,7 +303,7 @@ export const CommunityPage: React.FC = () => {
               onVerify={(token) => setRegForm((prev) => ({ ...prev, turnstileToken: token }))}
             />
 
-            {regError && <p className="text-sm text-red-300">{regError}</p>}
+            {regError && <p className="text-sm text-red-700">{regError}</p>}
 
             <Button type="submit" className="w-full" disabled={submitting}>
               {submitting ? 'Submitting...' : 'Confirm Registration'}

@@ -32,10 +32,10 @@ export const ProcessPage: React.FC = () => {
                   key={stage.stage}
                   type="button"
                   onClick={() => setActiveStageIdx(idx)}
-                  className={`text-left rounded-xl border p-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-electric-bright ${
+                  className={`text-left rounded-xl border p-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-electric ${
                     active
-                      ? 'border-electric-bright bg-electric/15 text-offwhite'
-                      : 'border-white/10 bg-navy-surface text-slate-copy hover:border-white/25 hover:text-offwhite'
+                      ? 'border-electric bg-electric/10 text-offwhite'
+                      : 'border-slate-900/12 bg-white text-slate-copy hover:border-slate-900/30 hover:text-offwhite'
                   }`}
                 >
                   <p className="font-mono text-xs text-electric-bright mb-1">STAGE {stage.stage}</p>
@@ -63,7 +63,7 @@ export const ProcessPage: React.FC = () => {
               {SITE_CONFIG.processStages[activeStageIdx].deliverables.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-midnight p-3 text-sm text-offwhite"
+                  className="flex items-center gap-2 rounded-xl border border-slate-900/12 bg-midnight p-3 text-sm text-offwhite"
                 >
                   <CheckCircle2 className="h-4 w-4 text-electric-bright shrink-0" />
                   <span>{item}</span>
@@ -112,20 +112,20 @@ export const ProcessPage: React.FC = () => {
                 <BarChart data={[...SITE_CONFIG.internshipOverview.cohortSnapshot]}>
                   <XAxis
                     dataKey="track"
-                    stroke="#8290AA"
-                    tick={{ fill: '#A6B2C9', fontSize: 12 }}
+                    stroke="#525e6e"
+                    tick={{ fill: '#3d4653', fontSize: 12 }}
                   />
-                  <YAxis stroke="#8290AA" tick={{ fill: '#A6B2C9', fontSize: 12 }} width={32} />
+                  <YAxis stroke="#525e6e" tick={{ fill: '#3d4653', fontSize: 12 }} width={32} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#0A0F1C',
-                      border: '1px solid rgba(255,255,255,0.15)',
+                      backgroundColor: '#ffffff',
+                      border: '1px solid rgba(18,33,46,0.16)',
                       borderRadius: '10px',
-                      color: '#F4F6FB',
+                      color: '#12212e',
                     }}
                   />
-                  <Bar dataKey="applied" name="Applied" fill="#475569" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="selected" name="Selected" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="applied" name="Applied" fill="#94a3b8" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="selected" name="Selected" fill="#0a6f8c" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

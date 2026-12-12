@@ -53,7 +53,7 @@ export const TeamPage: React.FC = () => {
 
               return (
                 <div key={dept}>
-                  <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-electric-bright mb-5 border-l-2 border-electric-bright pl-3">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-electric mb-5 border-l-2 border-electric pl-3">
                     {dept} Team
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -66,12 +66,12 @@ export const TeamPage: React.FC = () => {
                               alt={`${member.name}, ${member.role}`}
                               width={56}
                               height={56}
-                              className="h-14 w-14 rounded-xl object-cover border border-white/15"
+                              className="h-14 w-14 rounded-xl object-cover border border-slate-900/15"
                             />
                           ) : (
                             <div
                               aria-hidden="true"
-                              className="h-14 w-14 rounded-xl border border-electric-bright/30 bg-midnight flex items-center justify-center font-display text-lg font-bold text-electric-bright"
+                              className="h-14 w-14 rounded-xl border border-electric/30 bg-midnight flex items-center justify-center font-display text-lg font-bold text-electric"
                             >
                               {getInitials(member.name)}
                             </div>
@@ -88,7 +88,7 @@ export const TeamPage: React.FC = () => {
               );
             })}
 
-            <div className="rounded-2xl border border-white/10 bg-navy-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-900/12 bg-navy-surface p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-bold text-offwhite">Want to build with our crew?</h2>
                 <p className="text-sm text-slate-copy">

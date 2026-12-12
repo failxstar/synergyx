@@ -228,27 +228,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
   };
 
   const getIcon = (item: PaletteAction) => {
-    if (item.id === 'act-ai') return <Bot className="h-4 w-4 text-cyan-telemetry shrink-0" />;
-    if (item.id === 'act-wizard')
-      return <Sparkles className="h-4 w-4 text-cyan-telemetry shrink-0" />;
+    if (item.id === 'act-ai') return <Bot className="h-4 w-4 text-electric shrink-0" />;
+    if (item.id === 'act-wizard') return <Sparkles className="h-4 w-4 text-electric shrink-0" />;
     if (item.id === 'act-copy-email')
       return copiedEmail ? (
         <Check className="h-4 w-4 text-status-live shrink-0" />
       ) : (
-        <Copy className="h-4 w-4 text-electric-bright shrink-0" />
+        <Copy className="h-4 w-4 text-electric shrink-0" />
       );
     if (item.id === 'nav-estimator')
-      return <Calculator className="h-4 w-4 text-electric-bright shrink-0" />;
-    if (item.id === 'nav-tools')
-      return <Wrench className="h-4 w-4 text-electric-bright shrink-0" />;
-    if (item.id === 'nav-faq')
-      return <HelpCircle className="h-4 w-4 text-electric-bright shrink-0" />;
-    return <Compass className="h-4 w-4 text-electric-bright shrink-0" />;
+      return <Calculator className="h-4 w-4 text-electric shrink-0" />;
+    if (item.id === 'nav-tools') return <Wrench className="h-4 w-4 text-electric shrink-0" />;
+    if (item.id === 'nav-faq') return <HelpCircle className="h-4 w-4 text-electric shrink-0" />;
+    return <Compass className="h-4 w-4 text-electric shrink-0" />;
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#12212e]/40 p-4 pt-[12vh] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Quick navigation command palette"
@@ -256,9 +253,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="sx-chamfer w-full max-w-xl border border-cyan-telemetry/35 bg-navy-surface shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-          <Search className="h-4 w-4 text-cyan-telemetry shrink-0" />
+      <div className="sx-chamfer w-full max-w-xl border border-slate-900/15 bg-white shadow-[0_24px_70px_rgba(18,33,46,0.22)] overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-slate-900/10 px-4 py-3.5">
+          <Search className="h-4 w-4 text-electric shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -273,7 +270,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-copy hover:bg-white/10 hover:text-offwhite cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-copy hover:bg-slate-900/8 hover:text-offwhite cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -295,8 +292,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                   onClick={item.run}
                   className={`w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-electric/20 border border-cyan-telemetry/40 text-offwhite'
-                      : 'border border-transparent text-slate-copy hover:bg-white/5'
+                      ? 'bg-electric/10 border border-electric/35 text-offwhite'
+                      : 'border border-transparent text-slate-copy hover:bg-slate-900/5'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -314,7 +311,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                     <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-slate-muted">
                       {item.group}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-cyan-telemetry" />
+                    <ArrowRight className="h-3.5 w-3.5 text-electric" />
                   </div>
                 </button>
               );
@@ -322,7 +319,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/10 bg-midnight/80 px-4 py-2 text-[11px] font-mono text-slate-muted">
+        <div className="flex items-center justify-between border-t border-slate-900/10 bg-midnight px-4 py-2 text-[11px] font-mono text-slate-muted">
           <span>↑↓ Navigate • ↵ Select</span>
           <span>ESC Close</span>
         </div>

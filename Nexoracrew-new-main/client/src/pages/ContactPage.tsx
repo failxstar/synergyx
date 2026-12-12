@@ -181,7 +181,7 @@ export const ContactPage: React.FC = () => {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy studio email"
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-midnight px-2 py-0.5 font-mono text-[11px] text-cyan-telemetry hover:border-cyan-telemetry/60 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-900/15 bg-midnight px-2 py-0.5 font-mono text-[11px] text-electric hover:border-electric/60 cursor-pointer"
                       >
                         {copiedEmail ? (
                           <>
@@ -223,7 +223,7 @@ export const ContactPage: React.FC = () => {
                     href={`https://wa.me/${cleanWhatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-700/25 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
                   >
                     <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
                   </a>
@@ -254,7 +254,7 @@ export const ContactPage: React.FC = () => {
                   {locationState.estimate.minTotal.toLocaleString()} –{' '}
                   {locationState.estimate.maxTotal.toLocaleString()}
                 </p>
-                <p className="text-[11px] text-amber-200 mt-1">
+                <p className="text-[11px] text-amber-800 mt-1 font-medium">
                   Indicative estimate, not a binding quotation.
                 </p>
               </ModuleCard>
@@ -268,7 +268,7 @@ export const ContactPage: React.FC = () => {
                 <div
                   role="tablist"
                   aria-label="Enquiry submission mode"
-                  className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-midnight/85 p-1.5"
+                  className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-slate-900/12 bg-midnight p-1.5"
                 >
                   <button
                     type="button"
@@ -277,7 +277,7 @@ export const ContactPage: React.FC = () => {
                     onClick={() => setIntakeMode('direct')}
                     className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'direct'
-                        ? 'bg-electric text-white'
+                        ? 'bg-[#12212e] text-white'
                         : 'text-slate-copy hover:text-offwhite'
                     }`}
                   >
@@ -290,7 +290,7 @@ export const ContactPage: React.FC = () => {
                     onClick={() => setIntakeMode('wizard')}
                     className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'wizard'
-                        ? 'bg-electric text-white'
+                        ? 'bg-[#12212e] text-white'
                         : 'text-slate-copy hover:text-offwhite'
                     }`}
                   >
@@ -301,14 +301,14 @@ export const ContactPage: React.FC = () => {
 
               {submittedRef ? (
                 <div role="status" className="py-10 text-center space-y-4">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-status-live">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-status-live">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <h2 className="type-h3 font-bold text-offwhite">Enquiry Received</h2>
                   <p className="text-sm text-slate-copy max-w-md mx-auto">
                     Your project brief has been saved. Keep your reference ID for follow-ups:
                   </p>
-                  <p className="inline-block rounded-lg border border-electric-bright/40 bg-midnight px-4 py-2 font-mono text-base font-bold text-electric-bright">
+                  <p className="inline-block rounded-lg border border-electric/35 bg-midnight px-4 py-2 font-mono text-base font-bold text-electric">
                     {submittedRef}
                   </p>
                   <div className="pt-4">
@@ -546,7 +546,7 @@ export const ContactPage: React.FC = () => {
                   {serverError && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-red-500/35 bg-red-500/10 p-3.5 text-sm text-red-200"
+                      className="rounded-xl border border-red-700/25 bg-red-50 p-3.5 text-sm text-red-700"
                     >
                       {serverError}
                     </div>

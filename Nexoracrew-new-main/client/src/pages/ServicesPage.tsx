@@ -38,7 +38,7 @@ export const ServicesPage: React.FC = () => {
                   {service.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-white/10 bg-midnight px-2 py-0.5 font-mono text-[11px] text-slate-muted"
+                      className="rounded border border-slate-900/12 bg-midnight px-2 py-0.5 font-mono text-[11px] text-slate-muted"
                     >
                       {tech}
                     </span>
@@ -46,10 +46,10 @@ export const ServicesPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="border-t border-white/10 pt-4 flex items-center justify-between">
+              <div className="border-t border-slate-900/10 pt-4 flex items-center justify-between">
                 <Link
                   to={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline"
                 >
                   Module Details
                   <ArrowRight className="h-4 w-4" />
@@ -59,7 +59,7 @@ export const ServicesPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-14 rounded-2xl border border-white/10 bg-navy-surface p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-14 rounded-2xl border border-slate-900/12 bg-navy-surface p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="type-h3 font-bold text-offwhite">
               Need an indicative scope range first?

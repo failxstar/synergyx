@@ -34,19 +34,19 @@ export const WorkPage: React.FC = () => {
             >
               <div>
                 <WorkMockupPreview slug={project.slug} category={project.category} />
-                <p className="font-mono text-xs text-electric-bright mb-1">
+                <p className="font-mono text-xs text-electric mb-1">
                   {project.category} • {project.year}
                 </p>
                 <h2 className="type-h3 font-bold text-offwhite mb-3">{project.title}</h2>
                 <p className="text-sm text-slate-copy leading-relaxed mb-4">{project.summary}</p>
-                <p className="text-xs text-slate-copy rounded-lg border border-white/10 bg-midnight/80 p-3 mb-4">
+                <p className="text-xs text-slate-copy rounded-lg border border-slate-900/10 bg-midnight p-3 mb-4">
                   <strong className="text-offwhite">Outcome:</strong> {project.outcome}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
+                      className="rounded border border-slate-900/12 bg-midnight px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
                     >
                       {tech}
                     </span>
@@ -54,10 +54,10 @@ export const WorkPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+              <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-4">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric hover:underline"
                 >
                   View Case Study
                   <ArrowRight className="h-4 w-4" />

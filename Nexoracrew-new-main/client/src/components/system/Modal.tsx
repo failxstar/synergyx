@@ -25,11 +25,11 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) 
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-xs p-4"
       onClick={onClose}
     >
       <div
-        className="glass-overlay relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 p-6 md:p-8 shadow-2xl"
+        className="glass-overlay relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-900/15 p-6 md:p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
@@ -38,7 +38,7 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, children }) 
             type="button"
             aria-label={`Close ${title}`}
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-copy hover:bg-white/10 hover:text-offwhite focus-visible:outline-2 focus-visible:outline-electric-bright"
+            className="rounded-lg p-1.5 text-slate-copy hover:bg-slate-900/10 hover:text-offwhite focus-visible:outline-2 focus-visible:outline-electric"
           >
             <X className="h-5 w-5" />
           </button>

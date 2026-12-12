@@ -96,7 +96,7 @@ export const AdminLoginPage: React.FC = () => {
               </FormField>
 
               {serverError && (
-                <p role="alert" className="text-sm text-red-300">
+                <p role="alert" className="text-sm text-red-700">
                   {serverError}
                 </p>
               )}

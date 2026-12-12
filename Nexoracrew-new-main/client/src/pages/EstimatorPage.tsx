@@ -99,7 +99,7 @@ export const EstimatorPage: React.FC = () => {
                         websiteType: e.target.value as EstimatorInput['websiteType'],
                       })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-midnight px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
                   >
                     <option value="landing">Landing / Campaign Site</option>
                     <option value="corporate">Multi-Page Studio / Business Site</option>
@@ -125,7 +125,7 @@ export const EstimatorPage: React.FC = () => {
                         designComplexity: e.target.value as EstimatorInput['designComplexity'],
                       })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-midnight px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
                   >
                     <option value="clean_modular">Clean Modular System (1.0x)</option>
                     <option value="custom_interactive">
@@ -191,7 +191,7 @@ export const EstimatorPage: React.FC = () => {
                         aiFunctionality: e.target.value as EstimatorInput['aiFunctionality'],
                       })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-midnight px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
                   >
                     <option value="none">None</option>
                     <option value="assistant">Grounded AI Chat Assistant</option>
@@ -215,7 +215,7 @@ export const EstimatorPage: React.FC = () => {
                         maintenance: e.target.value as EstimatorInput['maintenance'],
                       })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-midnight px-3.5 py-2.5 text-sm text-offwhite"
+                    className="w-full rounded-xl border border-slate-900/18 bg-white px-3.5 py-2.5 text-sm text-offwhite"
                   >
                     <option value="none">None (Handover Only)</option>
                     <option value="monthly_standard">Monthly Standard Care</option>
@@ -224,7 +224,7 @@ export const EstimatorPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/10 pt-5">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-slate-900/10 pt-5">
                 {[
                   { key: 'authentication' as const, label: 'Authentication & Roles' },
                   { key: 'adminDashboard' as const, label: 'Admin Dashboard' },
@@ -232,7 +232,7 @@ export const EstimatorPage: React.FC = () => {
                 ].map((toggle) => (
                   <label
                     key={toggle.key}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-midnight px-4 py-3 text-sm text-offwhite cursor-pointer"
+                    className="flex items-center gap-3 rounded-xl border border-slate-900/12 bg-midnight px-4 py-3 text-sm text-offwhite cursor-pointer"
                   >
                     <input
                       type="checkbox"
@@ -252,7 +252,7 @@ export const EstimatorPage: React.FC = () => {
             <ModuleCard code="ESTIMATE" status="INDICATIVE" statusTone="beta">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-mono text-slate-muted">DISPLAY CURRENCY</span>
-                <div className="inline-flex rounded-lg border border-white/15 bg-midnight p-0.5 text-xs">
+                <div className="inline-flex rounded-lg border border-slate-900/15 bg-midnight p-0.5 text-xs">
                   {(['INR', 'USD'] as const).map((curr) => (
                     <button
                       key={curr}
@@ -282,12 +282,12 @@ export const EstimatorPage: React.FC = () => {
                 </p>
               )}
 
-              <div className="my-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 flex items-start gap-2 text-xs text-amber-200">
+              <div className="my-4 rounded-xl border border-amber-700/25 bg-amber-50 p-3 flex items-start gap-2 text-xs text-amber-800">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{estimate.disclaimer} Final pricing follows a formal technical review.</span>
               </div>
 
-              <div className="space-y-2 border-t border-white/10 pt-4 text-xs">
+              <div className="space-y-2 border-t border-slate-900/10 pt-4 text-xs">
                 <p className="font-mono uppercase tracking-wider text-slate-muted mb-2">
                   Breakdown
                 </p>

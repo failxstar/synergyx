@@ -35,7 +35,7 @@ export const AboutPage: React.FC = () => {
             const Icon = stat.icon;
             return (
               <ModuleCard key={stat.label}>
-                <Icon className="h-5 w-5 text-electric-bright mb-3" />
+                <Icon className="h-5 w-5 text-electric mb-3" />
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-muted">
                   {stat.label}
                 </p>
@@ -67,7 +67,7 @@ export const AboutPage: React.FC = () => {
           <ModuleCard code="STUDIO // AT A GLANCE">
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
                   Core Offerings
                 </dt>
                 <dd className="mt-1 text-slate-copy">
@@ -76,13 +76,13 @@ export const AboutPage: React.FC = () => {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
                   Incubation
                 </dt>
                 <dd className="mt-1 text-slate-copy">{SITE_CONFIG.origin.campusLocation}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
                   Project Estimation
                 </dt>
                 <dd className="mt-1 text-slate-copy">
@@ -90,7 +90,7 @@ export const AboutPage: React.FC = () => {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-electric">
                   Direct Contact
                 </dt>
                 <dd className="mt-1 text-slate-copy break-all">

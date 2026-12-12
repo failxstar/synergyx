@@ -147,7 +147,7 @@ export const CareerDetailPage: React.FC = () => {
                 <CheckCircle2 className="h-10 w-10 text-status-live mx-auto" />
                 <h2 className="type-h3 font-bold text-offwhite">Application Submitted</h2>
                 <p className="text-sm text-slate-copy">Tracking reference:</p>
-                <p className="inline-block rounded-lg border border-electric-bright/40 bg-midnight px-4 py-2 font-mono font-bold text-electric-bright">
+                <p className="inline-block rounded-lg border border-electric/35 bg-midnight px-4 py-2 font-mono font-bold text-electric">
                   {referenceId}
                 </p>
               </div>
@@ -253,7 +253,7 @@ export const CareerDetailPage: React.FC = () => {
                 />
 
                 {serverError && (
-                  <p role="alert" className="text-sm text-red-300">
+                  <p role="alert" className="text-sm text-red-700">
                     {serverError}
                   </p>
                 )}

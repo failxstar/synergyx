@@ -24,7 +24,7 @@ export const DevSystemPage: React.FC = () => {
         index="SYS-00"
         eyebrow="Design System // Internal Preview"
         title="SYNERGYX 2.0 Tokens & Primitives"
-        subtitle="Near-black midnight canvas, dark navy module surfaces, luminous electric blue edges, fluid clamp() typography, and accessible form controls."
+        subtitle="Warm stone canvas (#F2F1F0), crisp white module surfaces (#FFFFFF), calm ocean-teal accents (#0A6F8C), fluid clamp() typography, and accessible form controls."
       >
         <div className="space-y-12">
           {/* Palette */}
@@ -32,24 +32,28 @@ export const DevSystemPage: React.FC = () => {
             <h3 className="type-h3 font-semibold mb-4">Color Tokens</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
               {[
-                { name: 'Midnight', hex: '#05070D', cls: 'bg-midnight border border-white/15' },
                 {
-                  name: 'Navy Surface',
-                  hex: '#0A0F1C',
-                  cls: 'bg-navy-surface border border-white/15',
+                  name: 'Warm Stone Canvas',
+                  hex: '#F2F1F0',
+                  cls: 'bg-midnight border border-slate-900/15',
                 },
                 {
-                  name: 'Navy Elevated',
-                  hex: '#101729',
-                  cls: 'bg-navy-elevated border border-white/15',
+                  name: 'Surface White',
+                  hex: '#FFFFFF',
+                  cls: 'bg-navy-surface border border-slate-900/15',
                 },
-                { name: 'Electric Blue', hex: '#2563EB', cls: 'bg-electric' },
-                { name: 'Violet Accent', hex: '#7C3AED', cls: 'bg-violet-accent' },
-                { name: 'Off-White', hex: '#F4F6FB', cls: 'bg-offwhite text-midnight' },
+                {
+                  name: 'Surface Elevated',
+                  hex: '#E8EAEE',
+                  cls: 'bg-navy-elevated border border-slate-900/15',
+                },
+                { name: 'Ocean Teal', hex: '#0A6F8C', cls: 'bg-electric' },
+                { name: 'Slate Accent', hex: '#475569', cls: 'bg-violet-accent' },
+                { name: 'Midnight Ink', hex: '#12212E', cls: 'bg-offwhite text-white' },
               ].map((token) => (
                 <div
                   key={token.name}
-                  className="rounded-xl border border-white/10 p-3 bg-navy-surface"
+                  className="rounded-xl border border-slate-900/12 p-3 bg-navy-surface"
                 >
                   <div className={`h-14 rounded-lg mb-3 ${token.cls}`} />
                   <p className="text-sm font-semibold">{token.name}</p>

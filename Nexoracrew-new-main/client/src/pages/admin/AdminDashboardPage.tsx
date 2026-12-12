@@ -328,8 +328,8 @@ export const AdminDashboardPage: React.FC = () => {
                     onClick={() => setTab(item.id)}
                     className={`sx-chamfer-sm border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       tab === item.id
-                        ? 'border-cyan-telemetry bg-electric text-white'
-                        : 'border-white/10 bg-navy-surface text-slate-copy hover:text-offwhite'
+                        ? 'border-electric bg-electric text-white'
+                        : 'border-slate-900/12 bg-navy-surface text-slate-copy hover:text-offwhite'
                     }`}
                   >
                     {item.label}
@@ -367,12 +367,12 @@ export const AdminDashboardPage: React.FC = () => {
                 {
                   label: 'Event Registrations',
                   value: counts.totalEventRegistrations,
-                  accent: 'border-t-amber-400',
+                  accent: 'border-t-amber-600',
                 },
               ].map((m) => (
                 <div
                   key={m.label}
-                  className={`sx-chamfer border border-white/10 border-t-2 ${m.accent} bg-navy-surface p-5`}
+                  className={`sx-chamfer border border-slate-900/12 border-t-2 ${m.accent} bg-navy-surface p-5`}
                 >
                   <p className="font-mono text-[11px] uppercase tracking-wider text-slate-muted">
                     {m.label}
@@ -387,14 +387,14 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="relative flex-1 max-w-md">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cyan-telemetry" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-electric" />
                     <input
                       type="search"
                       value={enquiryQuery}
                       onChange={(e) => setEnquiryQuery(e.target.value)}
                       placeholder="Search by ref ID, name, email, service..."
                       aria-label="Search enquiries"
-                      className="w-full rounded-xl border border-white/15 bg-navy-surface py-2 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-cyan-telemetry focus:outline-none"
+                      className="w-full rounded-xl border border-slate-900/18 bg-white py-2 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric focus:outline-none"
                     />
                   </div>
 
@@ -403,7 +403,7 @@ export const AdminDashboardPage: React.FC = () => {
                       aria-label="Filter enquiries by status"
                       value={enquiryFilter}
                       onChange={(e) => setEnquiryFilter(e.target.value)}
-                      className="rounded-xl border border-white/15 bg-navy-surface px-3 py-2 text-xs text-offwhite"
+                      className="rounded-xl border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                     >
                       <option value="">All statuses</option>
                       {ENQUIRY_STATUSES.map((s) => (
@@ -417,7 +417,7 @@ export const AdminDashboardPage: React.FC = () => {
                       aria-label="Sort enquiries"
                       value={enquirySort}
                       onChange={(e) => setEnquirySort(e.target.value as SortOrder)}
-                      className="rounded-xl border border-white/15 bg-navy-surface px-3 py-2 text-xs text-offwhite"
+                      className="rounded-xl border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                     >
                       <option value="newest">Newest first</option>
                       <option value="oldest">Oldest first</option>
@@ -460,7 +460,7 @@ export const AdminDashboardPage: React.FC = () => {
                         )
                       }
                     >
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-cyan-telemetry" /> Export CSV
+                      <FileSpreadsheet className="h-3.5 w-3.5 text-electric" /> Export CSV
                     </Button>
                   </div>
                 </div>
@@ -483,12 +483,12 @@ export const AdminDashboardPage: React.FC = () => {
                         }}
                         className={`sx-chamfer w-full text-left border p-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                           selectedEnquiry?._id === enq._id
-                            ? 'border-cyan-telemetry bg-electric/15'
-                            : 'border-white/10 bg-navy-surface hover:border-cyan-telemetry/40'
+                            ? 'border-electric bg-electric/8'
+                            : 'border-slate-900/12 bg-navy-surface hover:border-electric/45'
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="font-mono text-xs text-cyan-telemetry">{enq.referenceId}</p>
+                          <p className="font-mono text-xs text-electric">{enq.referenceId}</p>
                           <p className="font-semibold text-offwhite truncate">
                             {enq.fullName} — {enq.service}
                           </p>
@@ -512,14 +512,14 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="relative flex-1 max-w-md">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cyan-telemetry" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-electric" />
                     <input
                       type="search"
                       value={appQuery}
                       onChange={(e) => setAppQuery(e.target.value)}
                       placeholder="Search applications by name, email, role..."
                       aria-label="Search applications"
-                      className="w-full rounded-xl border border-white/15 bg-navy-surface py-2 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-cyan-telemetry focus:outline-none"
+                      className="w-full rounded-xl border border-slate-900/18 bg-white py-2 pl-9 pr-3 text-sm text-offwhite placeholder:text-slate-muted focus:border-electric focus:outline-none"
                     />
                   </div>
 
@@ -528,7 +528,7 @@ export const AdminDashboardPage: React.FC = () => {
                       aria-label="Filter applications by status"
                       value={appFilter}
                       onChange={(e) => setAppFilter(e.target.value)}
-                      className="rounded-xl border border-white/15 bg-navy-surface px-3 py-2 text-xs text-offwhite"
+                      className="rounded-xl border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                     >
                       <option value="">All statuses</option>
                       {APPLICATION_STATUSES.map((s) => (
@@ -542,7 +542,7 @@ export const AdminDashboardPage: React.FC = () => {
                       aria-label="Sort applications"
                       value={appSort}
                       onChange={(e) => setAppSort(e.target.value as SortOrder)}
-                      className="rounded-xl border border-white/15 bg-navy-surface px-3 py-2 text-xs text-offwhite"
+                      className="rounded-xl border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                     >
                       <option value="newest">Newest first</option>
                       <option value="oldest">Oldest first</option>
@@ -577,7 +577,7 @@ export const AdminDashboardPage: React.FC = () => {
                         )
                       }
                     >
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-cyan-telemetry" /> Export CSV
+                      <FileSpreadsheet className="h-3.5 w-3.5 text-electric" /> Export CSV
                     </Button>
                   </div>
                 </div>
@@ -600,12 +600,12 @@ export const AdminDashboardPage: React.FC = () => {
                         }}
                         className={`sx-chamfer w-full text-left border p-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                           selectedApp?._id === app._id
-                            ? 'border-cyan-telemetry bg-electric/15'
-                            : 'border-white/10 bg-navy-surface hover:border-cyan-telemetry/40'
+                            ? 'border-electric bg-electric/8'
+                            : 'border-slate-900/12 bg-navy-surface hover:border-electric/45'
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="font-mono text-xs text-cyan-telemetry">{app.referenceId}</p>
+                          <p className="font-mono text-xs text-electric">{app.referenceId}</p>
                           <p className="font-semibold text-offwhite truncate">
                             {app.fullName} — {app.roleTitle}
                           </p>
@@ -641,7 +641,7 @@ export const AdminDashboardPage: React.FC = () => {
                             inrPerUsd: Number(e.target.value) || 85,
                           })
                         }
-                        className="w-full rounded-lg border border-white/15 bg-midnight px-3 py-2 text-offwhite"
+                        className="w-full rounded-lg border border-slate-900/18 bg-white px-3 py-2 text-offwhite focus:border-electric focus:outline-none"
                       />
                     </div>
                     <div>
@@ -661,11 +661,11 @@ export const AdminDashboardPage: React.FC = () => {
                             },
                           })
                         }
-                        className="w-full rounded-lg border border-white/15 bg-midnight px-3 py-2 text-offwhite"
+                        className="w-full rounded-lg border border-slate-900/18 bg-white px-3 py-2 text-offwhite focus:border-electric focus:outline-none"
                       />
                     </div>
                   </div>
-                  {pricingSaved && <p className="text-xs text-emerald-300">{pricingSaved}</p>}
+                  {pricingSaved && <p className="text-xs text-emerald-800">{pricingSaved}</p>}
                   <Button onClick={handleSavePricing}>
                     <Save className="h-4 w-4" /> Save Pricing Rules
                   </Button>
@@ -716,19 +716,19 @@ export const AdminDashboardPage: React.FC = () => {
         {selectedEnquiry && (
           <>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Email</dt>
                 <dd className="mt-1 text-offwhite break-all">{selectedEnquiry.email}</dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Phone</dt>
                 <dd className="mt-1 text-offwhite">{selectedEnquiry.phone || '—'}</dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Service</dt>
                 <dd className="mt-1 text-offwhite">{selectedEnquiry.service}</dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Budget &amp; Timeline</dt>
                 <dd className="mt-1 text-offwhite">
                   {selectedEnquiry.budgetBand} • {selectedEnquiry.timeline}
@@ -736,7 +736,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </dl>
 
-            <div className="rounded-xl border border-white/10 bg-midnight p-3.5">
+            <div className="rounded-xl border border-slate-900/12 bg-midnight p-3.5">
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-muted mb-2">
                 Project Description ({selectedEnquiry.source})
               </p>
@@ -762,9 +762,9 @@ export const AdminDashboardPage: React.FC = () => {
                 href={`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(
                   `Re: ${selectedEnquiry.referenceId} — ${selectedEnquiry.service}`
                 )}`}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-midnight px-3 py-2 text-xs text-offwhite hover:border-cyan-telemetry/50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/15 bg-white px-3 py-2 text-xs text-offwhite hover:border-electric/50"
               >
-                <Mail className="h-3.5 w-3.5 text-cyan-telemetry" /> Email Reply
+                <Mail className="h-3.5 w-3.5 text-electric" /> Email Reply
               </a>
               {whatsappReplyHref(
                 selectedEnquiry.phone,
@@ -779,14 +779,14 @@ export const AdminDashboardPage: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200 hover:bg-emerald-500/20"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
                 >
                   <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                 </a>
               )}
             </div>
 
-            <div className="space-y-4 border-t border-white/10 pt-4">
+            <div className="space-y-4 border-t border-slate-900/10 pt-4">
               <div>
                 <label
                   htmlFor="admin-enq-status"
@@ -804,7 +804,7 @@ export const AdminDashboardPage: React.FC = () => {
                       enquiryNotes
                     )
                   }
-                  className="w-full rounded-lg border border-white/15 bg-midnight px-3 py-2 text-xs text-offwhite"
+                  className="w-full rounded-lg border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                 >
                   {ENQUIRY_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -825,7 +825,7 @@ export const AdminDashboardPage: React.FC = () => {
                   rows={3}
                   value={enquiryNotes}
                   onChange={(e) => setEnquiryNotes(e.target.value)}
-                  className="w-full rounded-lg border border-white/15 bg-midnight p-2.5 text-xs text-offwhite"
+                  className="w-full rounded-lg border border-slate-900/18 bg-white p-2.5 text-xs text-offwhite"
                 />
               </div>
               <Button
@@ -853,11 +853,11 @@ export const AdminDashboardPage: React.FC = () => {
         {selectedApp && (
           <>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Role</dt>
                 <dd className="mt-1 text-offwhite">{selectedApp.roleTitle}</dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-midnight p-3">
+              <div className="rounded-xl border border-slate-900/12 bg-midnight p-3">
                 <dt className="font-mono uppercase text-slate-muted">Contact</dt>
                 <dd className="mt-1 text-offwhite break-all">
                   {selectedApp.email} • {selectedApp.phone}
@@ -865,7 +865,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </dl>
 
-            <div className="rounded-xl border border-white/10 bg-midnight p-3.5">
+            <div className="rounded-xl border border-slate-900/12 bg-midnight p-3.5">
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-muted mb-2">
                 Cover Note
               </p>
@@ -878,9 +878,9 @@ export const AdminDashboardPage: React.FC = () => {
               {selectedApp.resumeFileKey && (
                 <a
                   href={apiUrl(`/api/admin/applications/${selectedApp._id}/resume`)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-telemetry/40 bg-electric/15 px-3 py-2 text-xs font-semibold text-offwhite hover:bg-electric/25"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-electric/35 bg-electric/10 px-3 py-2 text-xs font-semibold text-offwhite hover:bg-electric/18"
                 >
-                  <Download className="h-3.5 w-3.5 text-cyan-telemetry" />
+                  <Download className="h-3.5 w-3.5 text-electric" />
                   Download Resume ({selectedApp.resumeOriginalName || 'file'})
                 </a>
               )}
@@ -890,7 +890,7 @@ export const AdminDashboardPage: React.FC = () => {
               </Button>
             </div>
 
-            <div className="space-y-4 border-t border-white/10 pt-4">
+            <div className="space-y-4 border-t border-slate-900/10 pt-4">
               <div>
                 <label
                   htmlFor="admin-app-status"
@@ -908,7 +908,7 @@ export const AdminDashboardPage: React.FC = () => {
                       appNotes
                     )
                   }
-                  className="w-full rounded-lg border border-white/15 bg-midnight px-3 py-2 text-xs text-offwhite"
+                  className="w-full rounded-lg border border-slate-900/18 bg-white px-3 py-2 text-xs text-offwhite"
                 >
                   {APPLICATION_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -922,7 +922,7 @@ export const AdminDashboardPage: React.FC = () => {
                 value={appNotes}
                 onChange={(e) => setAppNotes(e.target.value)}
                 placeholder="Reviewer notes..."
-                className="w-full rounded-lg border border-white/15 bg-midnight p-2.5 text-xs text-offwhite"
+                className="w-full rounded-lg border border-slate-900/18 bg-white p-2.5 text-xs text-offwhite"
               />
               <Button
                 size="sm"

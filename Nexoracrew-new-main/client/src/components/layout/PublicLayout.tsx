@@ -67,7 +67,7 @@ export const PublicLayout: React.FC = () => {
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-gradient-to-r from-electric via-cyan-telemetry to-violet-accent"
+          className="h-full w-full origin-left bg-gradient-to-r from-[#12212e] via-electric to-[#12212e]"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

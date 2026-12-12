@@ -83,14 +83,14 @@ export const WorkDetailPage: React.FC = () => {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-white/15 bg-midnight px-3 py-1 font-mono text-xs text-offwhite"
+                    className="rounded-lg border border-slate-900/15 bg-midnight px-3 py-1 font-mono text-xs text-offwhite"
                   >
                     {item}
                   </span>
                 ))}
               </div>
               {(project.liveUrl || project.githubUrl) && (
-                <div className="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-4">
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-900/10 pt-4">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}

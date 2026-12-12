@@ -54,7 +54,7 @@ export const CareersPage: React.FC = () => {
                 </div>
                 <p className="text-sm text-slate-copy leading-relaxed mb-6">{role.summary}</p>
               </div>
-              <div className="border-t border-white/10 pt-4">
+              <div className="border-t border-slate-900/10 pt-4">
                 <Link
                   to={`/careers/${role.slug}`}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright hover:underline"

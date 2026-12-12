@@ -38,7 +38,7 @@ export const TermsPage: React.FC = () => (
           <h2 className="type-h3 font-bold text-offwhite mb-2">Legal Review Status</h2>
           <p className="text-sm text-slate-copy leading-relaxed">
             Inquiries: {SITE_CONFIG.contact.email}.{' '}
-            <span className="text-amber-200">{SITE_CONFIG.origin.legalEntityPlaceholder}</span>
+            <span className="text-amber-800">{SITE_CONFIG.origin.legalEntityPlaceholder}</span>
           </p>
         </ModuleCard>
       </div>
