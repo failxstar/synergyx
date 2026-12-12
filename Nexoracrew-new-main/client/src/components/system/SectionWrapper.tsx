@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '@/utils/cn';
+import { prefersReducedMotion } from '@/utils/motionPreferences';
 
 interface SectionWrapperProps {
   id?: string;
@@ -13,14 +14,49 @@ interface SectionWrapperProps {
   showTopConnector?: boolean;
 }
 
-export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => (
-  <div aria-hidden="true" className={cn('flex justify-center py-2', className)}>
-    <div className="relative flex flex-col items-center">
-      <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)]" />
-      <span className="h-10 w-px bg-gradient-to-b from-[var(--color-accent)] to-transparent opacity-60" />
+export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(() => prefersReducedMotion());
+
+  useEffect(() => {
+    if (active) return;
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [active]);
+
+  return (
+    <div ref={ref} aria-hidden="true" className={cn('flex justify-center py-2', className)}>
+      <div className="relative flex flex-col items-center">
+        <span
+          className={cn(
+            'h-2.5 w-2.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-surface)] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            active ? 'scale-100 opacity-100' : 'scale-50 opacity-40'
+          )}
+        />
+        <span
+          className={cn(
+            'h-10 w-px origin-top bg-gradient-to-b from-[var(--color-accent)] to-transparent transition-transform duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            active ? 'scale-y-100 opacity-70' : 'scale-y-0 opacity-0'
+          )}
+        />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   id,
@@ -33,30 +69,82 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   children,
   showTopConnector = false,
 }) => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const skipHeaderEntrance = asH1 || prefersReducedMotion();
+  const [headerVisible, setHeaderVisible] = useState(skipHeaderEntrance);
+
+  useEffect(() => {
+    if (headerVisible) return;
+    const node = headerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setHeaderVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHeaderVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [headerVisible]);
+
   return (
-    <section id={id} className={cn('relative py-16 md:py-24', className)}>
+    <section id={id} className={cn('relative overflow-x-clip py-16 md:py-24', className)}>
       {showTopConnector && <BuildConnector className="mb-6" />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {(eyebrow || title || subtitle) && (
-          <div className="mb-12 md:mb-14 max-w-[65ch]">
+          <div ref={headerRef} className="mb-12 md:mb-14 max-w-[68ch]">
             {(index || eyebrow) && (
-              <div className="mb-3 inline-flex items-center gap-2.5 text-sm font-medium text-[var(--color-accent-text)]">
-                {index && (
-                  <span className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--color-fg-muted)]">
-                    {index}
-                  </span>
+              <div
+                className={cn(
+                  'mb-3 flex items-center gap-3 text-sm font-medium text-[var(--color-accent-text)] transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  headerVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
                 )}
-                {eyebrow && <span>{eyebrow}</span>}
+              >
+                <div className="inline-flex items-center gap-2.5 shrink-0">
+                  {index && (
+                    <span className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--color-fg-muted)]">
+                      {index}
+                    </span>
+                  )}
+                  {eyebrow && <span>{eyebrow}</span>}
+                </div>
+                {!asH1 && (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'hidden sm:block h-px w-16 origin-left bg-[var(--color-accent)] transition-transform duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                      headerVisible ? 'scale-x-100 opacity-45' : 'scale-x-0 opacity-0'
+                    )}
+                  />
+                )}
               </div>
             )}
             {title &&
               (asH1 ? (
                 <h1 className="type-h1 font-bold text-[var(--color-fg)]">{title}</h1>
               ) : (
-                <h2 className="type-h2 font-bold text-[var(--color-fg)]">{title}</h2>
+                <h2
+                  className={cn(
+                    'type-h2 font-bold text-[var(--color-fg)] transition-[opacity,transform] duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                    headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                  )}
+                >
+                  {title}
+                </h2>
               ))}
             {subtitle && (
-              <p className="mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+              <p
+                className={cn(
+                  'mt-4 text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch] transition-[opacity,transform] duration-500 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                )}
+              >
                 {subtitle}
               </p>
             )}

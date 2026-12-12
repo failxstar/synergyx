@@ -44,12 +44,20 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
   reducedMotion,
 }) => {
   const groupRef = useRef<THREE.Group>(null);
+  const coreCageRef = useRef<THREE.Mesh>(null);
+  const outerShellRef = useRef<THREE.LineSegments>(null);
   const progressRef = useRef(reducedMotion ? 1 : 0);
   const nodeRefs = useRef<Array<THREE.Mesh | null>>([]);
 
-  // Share low-poly icosahedron geometries (< 200 total triangles across all 8 nodes)
+  // Strictly < 200 triangles across all 8 nodes + central architectural polyhedron core
   const coreGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.062, 0), []);
   const relayGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.044, 0), []);
+  const centerPrismGeometry = useMemo(() => new THREE.IcosahedronGeometry(0.42, 0), []);
+  const outerOctaSource = useMemo(() => new THREE.OctahedronGeometry(1.18, 0), []);
+  const outerEdgesGeometry = useMemo(
+    () => new THREE.EdgesGeometry(outerOctaSource),
+    [outerOctaSource]
+  );
 
   const materials = useMemo(() => {
     const palette = isDark
@@ -61,6 +69,17 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
       warm: new THREE.MeshBasicMaterial({ color: palette.warm }),
       ink: new THREE.MeshBasicMaterial({ color: palette.ink }),
       muted: new THREE.MeshBasicMaterial({ color: palette.muted }),
+      prismWire: new THREE.MeshBasicMaterial({
+        color: palette.primary,
+        wireframe: true,
+        transparent: true,
+        opacity: isDark ? 0.34 : 0.28,
+      }),
+      outerLine: new THREE.LineBasicMaterial({
+        color: palette.muted,
+        transparent: true,
+        opacity: isDark ? 0.3 : 0.24,
+      }),
     };
   }, [isDark]);
 
@@ -68,8 +87,11 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
     return () => {
       coreGeometry.dispose();
       relayGeometry.dispose();
+      centerPrismGeometry.dispose();
+      outerOctaSource.dispose();
+      outerEdgesGeometry.dispose();
     };
-  }, [coreGeometry, relayGeometry]);
+  }, [coreGeometry, relayGeometry, centerPrismGeometry, outerOctaSource, outerEdgesGeometry]);
 
   useEffect(() => {
     return () => {
@@ -77,6 +99,8 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
       materials.warm.dispose();
       materials.ink.dispose();
       materials.muted.dispose();
+      materials.prismWire.dispose();
+      materials.outerLine.dispose();
     };
   }, [materials]);
 
@@ -88,15 +112,31 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
       progressRef.current = Math.min(1, progressRef.current + delta * 0.9);
     }
     const eased = reducedMotion ? 1 : 1 - Math.pow(1 - progressRef.current, 3);
+    const elapsed = state.clock.elapsedTime;
 
     nodeRefs.current.forEach((mesh, idx) => {
       if (!mesh) return;
       mesh.position.lerpVectors(initialVectors[idx], targetVectors[idx], eased);
+      if (!reducedMotion && eased > 0.92) {
+        mesh.position.y += Math.sin(elapsed * 1.15 + idx * 0.8) * 0.018;
+      }
     });
 
+    if (coreCageRef.current && !reducedMotion) {
+      coreCageRef.current.rotation.y += delta * 0.24;
+      coreCageRef.current.rotation.x += delta * 0.14;
+      const pulse = 0.96 + Math.sin(elapsed * 1.2) * 0.04;
+      coreCageRef.current.scale.setScalar(pulse * eased);
+    }
+
+    if (outerShellRef.current && !reducedMotion) {
+      outerShellRef.current.rotation.y -= delta * 0.11;
+      outerShellRef.current.rotation.z += delta * 0.06;
+    }
+
     if (groupRef.current && !reducedMotion) {
-      const targetRotY = state.pointer.x * 0.14;
-      const targetRotX = -state.pointer.y * 0.08;
+      const targetRotY = state.pointer.x * 0.16;
+      const targetRotX = -state.pointer.y * 0.1;
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         targetRotY,
@@ -115,6 +155,18 @@ const BuildField: React.FC<{ isDark: boolean; reducedMotion: boolean }> = ({
 
   return (
     <group ref={groupRef} position={[1.55, 0.08, 0]}>
+      <mesh
+        ref={coreCageRef}
+        position={[0, 0.2, 0]}
+        geometry={centerPrismGeometry}
+        material={materials.prismWire}
+      />
+      <lineSegments
+        ref={outerShellRef}
+        position={[0, 0.12, -0.18]}
+        geometry={outerEdgesGeometry}
+        material={materials.outerLine}
+      />
       {BUILD_NODES.map((node, idx) => (
         <mesh
           key={idx}

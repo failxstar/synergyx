@@ -1,10 +1,13 @@
 import React from 'react';
+import { cn } from '@/utils/cn';
 
 interface WorkMockupPreviewProps {
   slug: string;
   title: string;
   category: string;
   screenshotUrl?: string;
+  heightClass?: string;
+  className?: string;
 }
 
 export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
@@ -12,17 +15,25 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
   title,
   category,
   screenshotUrl,
+  heightClass = 'h-44',
+  className,
 }) => {
   if (screenshotUrl && screenshotUrl.trim().length > 0) {
     return (
-      <div className="relative mb-5 h-44 w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]">
+      <div
+        className={cn(
+          'relative mb-5 w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]',
+          heightClass,
+          className
+        )}
+      >
         <img
           src={screenshotUrl}
           alt={`${title} application screenshot`}
           width={640}
           height={360}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
         <span className="absolute left-3 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#12212e] shadow-xs">
           {category}
@@ -34,10 +45,14 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
   return (
     <div
       aria-hidden="true"
-      className="relative mb-5 h-44 w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#0f1724]"
+      className={cn(
+        'relative mb-5 w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#0f1724]',
+        heightClass,
+        className
+      )}
     >
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         style={{
           background:
             slug === 'ai-discovery-brief-engine'
@@ -49,7 +64,7 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
       />
 
       {slug === 'ai-discovery-brief-engine' ? (
-        <div className="absolute inset-x-4 bottom-0 top-9 rounded-t-xl bg-white p-3 shadow-xl">
+        <div className="absolute inset-x-4 bottom-0 top-9 rounded-t-xl bg-white p-3 shadow-xl transition-transform duration-300 group-hover:-translate-y-0.5">
           <div className="flex items-center justify-between border-b border-slate-900/10 pb-2">
             <span className="font-mono text-[9px] font-semibold uppercase tracking-wider text-[#12212e]">
               AI DISCOVERY PIPELINE
@@ -78,7 +93,7 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
           </div>
         </div>
       ) : slug === 'enquiry-admin-operations' ? (
-        <div className="absolute inset-4 top-9 flex gap-2">
+        <div className="absolute inset-4 top-9 flex gap-2 transition-transform duration-300 group-hover:-translate-y-0.5">
           <div className="w-10 rounded-lg bg-white/95 p-1.5 shadow">
             <div className="mx-auto h-3.5 w-3.5 rounded-full bg-[#0a6f8c]" />
             <div className="mt-2.5 space-y-1.5">
@@ -116,7 +131,7 @@ export const WorkMockupPreview: React.FC<WorkMockupPreviewProps> = ({
           </div>
         </div>
       ) : slug === 'browser-local-qr-studio' ? (
-        <div className="absolute inset-x-4 bottom-0 top-9 flex items-center justify-between gap-4 rounded-t-xl bg-white p-3.5 shadow-xl">
+        <div className="absolute inset-x-4 bottom-0 top-9 flex items-center justify-between gap-4 rounded-t-xl bg-white p-3.5 shadow-xl transition-transform duration-300 group-hover:-translate-y-0.5">
           <div className="space-y-2 flex-1">
             <div className="font-mono text-[9px] font-bold text-[#12212e]">LOCAL QR ENCODER</div>
             <div className="h-2.5 w-full rounded bg-[#f2f1f0]" />

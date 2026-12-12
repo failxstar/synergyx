@@ -288,4 +288,36 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
+
+  test('Homepage scroll cue, pinned project stage, 5-stage pipeline, FAQ accordion, and reduced-motion mode work cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+
+    // Hero scroll cue links cleanly to #studio
+    await expect(page.locator('a[href="#studio"]')).toBeVisible();
+
+    // Pinned Featured Work stage switches preview cleanly
+    await page.getByRole('button', { name: 'Switch stage preview to SYS-02' }).click();
+    await expect(page.getByText('SYS-02 — ACTIVE PREVIEW')).toBeVisible();
+
+    // 5-stage process tabs transition cleanly
+    await page.getByRole('tab', { name: /Stage 02/i }).click();
+    await expect(page.getByText('Stage 02 of 5')).toBeVisible();
+
+    // FAQ accordion expands second item cleanly
+    const faqTrigger = page.getByRole('button', {
+      name: /How does project scoping and proposal review work\?/i,
+    });
+    await expect(faqTrigger).toHaveAttribute('aria-expanded', 'false');
+    await faqTrigger.click();
+    await expect(faqTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText(/Guided 4-Step Scope Wizard on \/contact/i)).toBeVisible();
+
+    // Verify reduced-motion mode keeps content accessible and interactive
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('h1')).toBeVisible();
+  });
 });

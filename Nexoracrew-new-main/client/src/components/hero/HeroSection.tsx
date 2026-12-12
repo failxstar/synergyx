@@ -1,5 +1,5 @@
-import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import React, { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
@@ -35,6 +35,34 @@ function canUseWebGL(): boolean {
 
 export const HeroSection: React.FC = () => {
   const [enableCanvas, setEnableCanvas] = useState(false);
+  const bgParallaxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let rafId = 0;
+    const viewportHeight = window.innerHeight || 800;
+
+    const updateParallax = () => {
+      rafId = 0;
+      const el = bgParallaxRef.current;
+      if (!el) return;
+      const scrollY = window.scrollY;
+      if (scrollY > viewportHeight * 1.25) return;
+      const ratio = Math.min(1, Math.max(0, scrollY / viewportHeight));
+      el.style.transform = `translate3d(0, ${Math.round(ratio * 52)}px, 0)`;
+      el.style.opacity = String(1 - ratio * 0.6);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateParallax);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion() || prefersDataSaver()) return;
@@ -73,27 +101,28 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
-      className="relative min-h-[90vh] flex items-center border-b border-[var(--color-border)] overflow-hidden bg-[var(--color-bg)]"
+      className="relative min-h-[92vh] flex flex-col justify-center border-b border-[var(--color-border)] overflow-hidden bg-[var(--color-bg)]"
       style={{
         marginTop: 'calc(-1 * var(--sx-nav-h, 76px))',
         paddingTop: 'calc(var(--sx-nav-h, 76px) + 2rem)',
       }}
     >
-      <HeroBuildFallback />
+      <div ref={bgParallaxRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <HeroBuildFallback />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-[85%] w-[64%]"
-        style={{ background: 'var(--color-hero-wash)' }}
-      />
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-[85%] w-[64%]"
+          style={{ background: 'var(--color-hero-wash)' }}
+        />
 
-      {enableCanvas && (
-        <WebGLErrorBoundary>
-          <Suspense fallback={null}>
-            <LazyHeroBuildCanvas />
-          </Suspense>
-        </WebGLErrorBoundary>
-      )}
+        {enableCanvas && (
+          <WebGLErrorBoundary>
+            <Suspense fallback={null}>
+              <LazyHeroBuildCanvas />
+            </Suspense>
+          </WebGLErrorBoundary>
+        )}
+      </div>
 
       <div
         aria-hidden="true"
@@ -108,7 +137,7 @@ export const HeroSection: React.FC = () => {
         Interactive architectural node diagram assembling into the INSYRAA mark.
       </span>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <div className="hero-reveal stagger-1 mb-6 flex flex-wrap items-center gap-3">
             <span className="text-sm font-medium text-[var(--color-fg-muted)]">
@@ -120,9 +149,15 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <h1 className="type-hero font-extrabold">
-            <span className="block hero-reveal stagger-2 text-[var(--color-fg)]">WE ENGINEER</span>
-            <span className="block hero-reveal stagger-3 sx-stair-indent mt-1 text-[var(--color-accent-text)]">
-              WHAT&apos;S NEXT.
+            <span className="block overflow-hidden">
+              <span className="block hero-line-mask stagger-2 text-[var(--color-fg)]">
+                WE ENGINEER
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="block hero-line-mask stagger-3 sx-stair-indent mt-1 text-[var(--color-accent-text)]">
+                WHAT&apos;S NEXT.
+              </span>
             </span>
           </h1>
 
@@ -149,7 +184,7 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--color-divider)] pt-6 text-xs">
+          <dl className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--color-divider)] pt-6 text-xs hero-reveal stagger-5">
             <div>
               <dt className="font-semibold text-[var(--color-fg)]">
                 {SITE_CONFIG.origin.companyType}
@@ -172,6 +207,22 @@ export const HeroSection: React.FC = () => {
             </div>
           </dl>
         </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 lg:px-8 flex justify-start sm:justify-center">
+        <a
+          href="#studio"
+          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-4 py-1.5 text-xs font-medium text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+        >
+          <span
+            aria-hidden="true"
+            className="scroll-cue-indicator inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]"
+          >
+            <ChevronDown className="h-3.5 w-3.5" />
+          </span>
+          <span>Scroll to inspect system architecture</span>
+        </a>
       </div>
     </section>
   );

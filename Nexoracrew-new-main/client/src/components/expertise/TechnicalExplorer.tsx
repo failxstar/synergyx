@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { useSearchParams } from 'react-router';
 import {
   ArrowRight,
@@ -38,6 +39,8 @@ const LAYER_ICONS: Record<ExpertiseLayerId, React.ComponentType<{ className?: st
   'product-engineering': Compass,
 };
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 function getCapabilityTone(level: TechnicalLayer['capabilityLevel']): 'live' | 'active' | 'beta' {
   if (level === 'Production Core') return 'live';
   if (level === 'Applied Architecture') return 'active';
@@ -48,6 +51,7 @@ export const TechnicalExplorer: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [selectedLayerId, setSelectedLayerId] = useState<ExpertiseLayerId>('frontend');
   const [topicQuery, setTopicQuery] = useState('');
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const paramLayer = searchParams.get('layer') as ExpertiseLayerId | null;
@@ -120,6 +124,8 @@ export const TechnicalExplorer: React.FC = () => {
     return matched.length > 0 ? matched : activeLayer.subtopics;
   }, [activeLayer, normalizedQuery]);
 
+  const activeFlowIndex = ARCHITECTURE_FLOW.findIndex((node) => node.id === activeLayer.id);
+
   return (
     <div className="space-y-6">
       {/* Architecture Flow Visualization */}
@@ -137,23 +143,45 @@ export const TechnicalExplorer: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 items-stretch">
           {ARCHITECTURE_FLOW.map((node, idx) => {
             const isSelected = activeLayer.id === node.id;
+            const isCompiled = activeFlowIndex >= 0 && idx <= activeFlowIndex;
             return (
-              <div key={node.id} className="flex items-center gap-1.5">
+              <m.div
+                key={node.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.045, ease: EASE_OUT_EXPO }}
+                className="flex items-center gap-1.5"
+              >
                 <button
                   type="button"
                   onClick={() => {
                     setTopicQuery('');
                     setSelectedLayerId(node.id);
                   }}
-                  className={`flex-1 min-h-[58px] rounded-xl border p-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
+                  className={`relative flex-1 min-h-[58px] rounded-xl border p-3 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
                     isSelected
-                      ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
-                      : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)] -translate-y-0.5'
+                      : isCompiled
+                        ? 'border-[var(--color-badge-active-bd)] bg-[var(--color-bg)] text-[var(--color-fg)] hover:border-[var(--color-accent)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                   }`}
                 >
-                  <p className="font-mono text-[10px] font-semibold text-[var(--color-accent-text)]">
-                    {node.stage}
-                  </p>
+                  <div className="flex items-center justify-between gap-1">
+                    <p className="font-mono text-[10px] font-semibold text-[var(--color-accent-text)]">
+                      {node.stage}
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                        isSelected
+                          ? 'bg-[var(--color-accent-warm)]'
+                          : isCompiled
+                            ? 'bg-[var(--color-accent)]'
+                            : 'bg-[var(--color-border-strong)]'
+                      }`}
+                    />
+                  </div>
                   <p className="text-xs font-bold text-[var(--color-fg)] mt-0.5 leading-snug">
                     {node.label}
                   </p>
@@ -164,10 +192,14 @@ export const TechnicalExplorer: React.FC = () => {
                 {idx < ARCHITECTURE_FLOW.length - 1 && (
                   <ArrowRight
                     aria-hidden="true"
-                    className="hidden lg:block h-3.5 w-3.5 shrink-0 text-[var(--color-border-strong)]"
+                    className={`hidden lg:block h-3.5 w-3.5 shrink-0 transition-colors ${
+                      activeFlowIndex > idx
+                        ? 'text-[var(--color-accent-text)]'
+                        : 'text-[var(--color-border-strong)]'
+                    }`}
                   />
                 )}
-              </div>
+              </m.div>
             );
           })}
         </div>
@@ -225,16 +257,24 @@ export const TechnicalExplorer: React.FC = () => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedLayerId(layer.id)}
-                className={`flex min-h-[48px] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
+                className={`relative flex min-h-[48px] items-center gap-2.5 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
                   isSelected
-                    ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)]'
+                    ? 'border-[var(--color-accent)] text-[var(--color-fg)]'
                     : matchesQuery
                       ? 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
                       : 'border-[var(--color-border)] bg-[var(--color-bg)]/50 text-[var(--color-fg-subtle)] opacity-45 hover:opacity-80'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0 text-[var(--color-accent-text)]" />
-                <div className="min-w-0">
+                {isSelected && (
+                  <m.span
+                    layoutId={shouldReduceMotion ? undefined : 'techLayerActivePill'}
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[var(--color-badge-active-bg)]"
+                  />
+                )}
+                <Icon className="relative z-10 h-4 w-4 shrink-0 text-[var(--color-accent-text)]" />
+                <div className="relative z-10 min-w-0">
                   <span className="block font-mono text-[10px] font-semibold text-[var(--color-fg-subtle)]">
                     {layer.letter}
                   </span>
@@ -260,78 +300,95 @@ export const TechnicalExplorer: React.FC = () => {
             </button>
           </div>
         ) : (
-          <ModuleCard
-            code={`${activeLayer.code} — Layer ${activeLayer.letter}`}
-            status={activeLayer.capabilityLevel}
-            statusTone={getCapabilityTone(activeLayer.capabilityLevel)}
-            variant="secondary"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-5 space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-badge-active-bd)] bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]">
-                    <ActiveIcon className="h-5 w-5" />
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={activeLayer.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            >
+              <ModuleCard
+                code={`${activeLayer.code} — Layer ${activeLayer.letter}`}
+                status={activeLayer.capabilityLevel}
+                statusTone={getCapabilityTone(activeLayer.capabilityLevel)}
+                variant="secondary"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div className="lg:col-span-5 space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-badge-active-bd)] bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]">
+                        <ActiveIcon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="type-h3 font-bold text-[var(--color-fg)]">
+                          {activeLayer.title}
+                        </h3>
+                        <div className="mt-1">
+                          <StatusPill
+                            label={`${activeLayer.subtopics.length} Capabilities`}
+                            tone="neutral"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed">
+                      {activeLayer.overview}
+                    </p>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2.5">
+                        Practical Application Examples
+                      </p>
+                      <ul className="space-y-2 text-xs md:text-sm text-[var(--color-fg-muted)]">
+                        {activeLayer.practicalApplications.map((example) => (
+                          <li key={example} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
+                            />
+                            <span>{example}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="type-h3 font-bold text-[var(--color-fg)]">
-                      {activeLayer.title}
-                    </h3>
-                    <div className="mt-1">
-                      <StatusPill
-                        label={`${activeLayer.subtopics.length} Capabilities`}
-                        tone="neutral"
-                      />
+
+                  <div className="lg:col-span-7">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-fg-subtle)] mb-3">
+                      Topics &amp; Engineering Coverage
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                      {activeLayer.subtopics.map((topic, subIdx) => {
+                        const isHighlighted =
+                          normalizedQuery.length > 0 && matchingSubtopics.includes(topic);
+                        return (
+                          <m.div
+                            key={topic}
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: 0.24,
+                              delay: Math.min(subIdx * 0.018, 0.22),
+                              ease: EASE_OUT_EXPO,
+                            }}
+                            className={`rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
+                              isHighlighted
+                                ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)] font-semibold'
+                                : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg)] hover:border-[var(--color-border-strong)]'
+                            }`}
+                          >
+                            {topic}
+                          </m.div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
-
-                <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed">
-                  {activeLayer.overview}
-                </p>
-
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mb-2.5">
-                    Practical Application Examples
-                  </p>
-                  <ul className="space-y-2 text-xs md:text-sm text-[var(--color-fg-muted)]">
-                    {activeLayer.practicalApplications.map((example) => (
-                      <li key={example} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
-                        />
-                        <span>{example}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-fg-subtle)] mb-3">
-                  Topics &amp; Engineering Coverage
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                  {activeLayer.subtopics.map((topic) => {
-                    const isHighlighted =
-                      normalizedQuery.length > 0 && matchingSubtopics.includes(topic);
-                    return (
-                      <div
-                        key={topic}
-                        className={`rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
-                          isHighlighted
-                            ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)] text-[var(--color-fg)] font-semibold'
-                            : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg)]'
-                        }`}
-                      >
-                        {topic}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </ModuleCard>
+              </ModuleCard>
+            </m.div>
+          </AnimatePresence>
         )}
       </div>
     </div>
