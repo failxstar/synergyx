@@ -5,9 +5,11 @@ import { SITE_CONFIG } from '@/config/site';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
+import { Reveal } from '@/components/system/Reveal';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { StatusPill } from '@/components/system/StatusPill';
+import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
 
 export const HomePage: React.FC = () => {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
@@ -133,77 +135,79 @@ export const HomePage: React.FC = () => {
         showTopConnector
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {SITE_CONFIG.projects.map((project) => (
-            <ModuleCard
-              key={project.slug}
-              code={project.code}
-              status={project.status}
-              statusTone="live"
-              interactive
-              className="flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-mono text-electric-bright mb-1">
-                  {project.category} • {project.year}
-                </p>
-                <h3 className="type-h3 font-bold text-offwhite mb-3">{project.title}</h3>
-                <div className="space-y-3 text-sm text-slate-copy">
-                  <p>
-                    <strong className="text-offwhite font-medium">Problem: </strong>
-                    {project.problem}
+          {SITE_CONFIG.projects.map((project, idx) => (
+            <Reveal key={project.slug} delayMs={idx * 70}>
+              <ModuleCard
+                code={project.code}
+                status={project.status}
+                statusTone="live"
+                interactive
+                className="h-full flex flex-col justify-between"
+              >
+                <div>
+                  <WorkMockupPreview slug={project.slug} category={project.category} />
+                  <p className="text-xs font-mono text-electric-bright mb-1">
+                    {project.category} • {project.year}
                   </p>
-                  <p>
-                    <strong className="text-offwhite font-medium">Solution: </strong>
-                    {project.solution}
-                  </p>
-                  <p className="rounded-lg border border-white/10 bg-midnight/70 p-3 text-xs text-slate-copy">
-                    <strong className="text-offwhite">Outcome:</strong> {project.outcome}
-                  </p>
+                  <h3 className="type-h3 font-bold text-offwhite mb-3">{project.title}</h3>
+                  <div className="space-y-3 text-sm text-slate-copy">
+                    <p>
+                      <strong className="text-offwhite font-medium">Problem: </strong>
+                      {project.problem}
+                    </p>
+                    <p>
+                      <strong className="text-offwhite font-medium">Solution: </strong>
+                      {project.solution}
+                    </p>
+                    <p className="rounded-lg border border-white/10 bg-midnight/70 p-3 text-xs text-slate-copy">
+                      <strong className="text-offwhite">Outcome:</strong> {project.outcome}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-copy"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright hover:underline"
-                >
-                  Read Case Study
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <div className="flex items-center gap-3 text-xs text-slate-muted">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-offwhite"
-                    >
-                      Live <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-offwhite"
-                    >
-                      GitHub <Code2 className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-telemetry hover:underline"
+                  >
+                    Read Case Study
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <div className="flex items-center gap-3 text-xs text-slate-muted">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-offwhite"
+                      >
+                        Live <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-offwhite"
+                      >
+                        GitHub <Code2 className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </ModuleCard>
+              </ModuleCard>
+            </Reveal>
           ))}
         </div>
 
@@ -428,33 +432,62 @@ export const HomePage: React.FC = () => {
         </div>
       </SectionWrapper>
 
-      {/* 10. FINAL CTA */}
+      {/* 10. STRAIGHT ANSWERS (FAQ PREVIEW) */}
+      <SectionWrapper
+        id="answers"
+        index="09"
+        eyebrow="Straight Answers"
+        title="Direct answers before you start."
+        subtitle="Verified facts on scope, estimation, technology, browser tool privacy, and studio origin."
+        showTopConnector
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SITE_CONFIG.faqs.slice(0, 4).map((faq, idx) => (
+            <Reveal key={faq.slug} delayMs={idx * 60}>
+              <ModuleCard code={`FAQ-0${idx + 1}`} interactive className="h-full">
+                <h3 className="type-h3 font-bold text-offwhite mb-2.5">{faq.question}</h3>
+                <p className="text-sm text-slate-copy leading-relaxed">{faq.answer}</p>
+              </ModuleCard>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-8 flex justify-end">
+          <ButtonLink to="/faq" variant="secondary" size="md">
+            See All FAQs
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+      </SectionWrapper>
+
+      {/* 11. FINAL CTA */}
       <SectionWrapper showTopConnector className="pb-24">
-        <div className="relative overflow-hidden rounded-3xl border border-electric-bright/30 bg-navy-surface p-8 md:p-14 text-center">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-build-grid opacity-40"
-          />
-          <div className="relative z-10 mx-auto max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-electric-bright mb-3">
-              09 // READY TO COMPILE
-            </p>
-            <h2 className="type-h1 font-bold text-offwhite mb-4">
-              HAVE AN IDEA? LET&apos;S ENGINEER IT.
-            </h2>
-            <p className="text-base text-slate-copy mb-8">
-              Share your scope through our structured enquiry form or calculate an indicative build
-              range first.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <ButtonLink to="/contact" variant="primary" size="lg">
-                Start a Project
-                <ArrowRight className="h-4 w-4" />
-              </ButtonLink>
-              <ButtonLink to="/estimator" variant="secondary" size="lg">
-                <Calculator className="h-4 w-4" />
-                Project Cost Estimator
-              </ButtonLink>
+        <div className="sx-chamfer-frame">
+          <div className="sx-chamfer-frame-inner relative overflow-hidden p-8 md:p-14 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-build-grid opacity-40"
+            />
+            <div className="relative z-10 mx-auto max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-telemetry mb-3">
+                10 // READY TO COMPILE
+              </p>
+              <h2 className="type-h1 font-bold text-offwhite mb-4">
+                HAVE AN IDEA? LET&apos;S ENGINEER IT.
+              </h2>
+              <p className="text-base text-slate-copy mb-8">
+                Share your scope through our Guided Wizard, submit a direct brief, or calculate an
+                indicative build range first.
+              </p>
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
+                <ButtonLink to="/contact?mode=wizard" variant="primary" size="lg">
+                  Guided Scope Wizard
+                  <ArrowRight className="h-4 w-4" />
+                </ButtonLink>
+                <ButtonLink to="/estimator" variant="secondary" size="lg">
+                  <Calculator className="h-4 w-4" />
+                  Project Cost Estimator
+                </ButtonLink>
+              </div>
             </div>
           </div>
         </div>

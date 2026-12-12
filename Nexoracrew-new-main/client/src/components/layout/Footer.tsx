@@ -111,7 +111,18 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/portal/login" className="hover:text-offwhite transition-colors">
+                <Link
+                  to="/faq"
+                  className="inline-block py-0.5 hover:text-offwhite transition-colors"
+                >
+                  FAQ &amp; Answers
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/portal/login"
+                  className="inline-block py-0.5 hover:text-offwhite transition-colors"
+                >
                   Client Portal
                 </Link>
               </li>
@@ -175,6 +186,14 @@ export const Footer: React.FC = () => {
             <Link to="/terms" className="hover:text-offwhite transition-colors">
               Terms of Service
             </Link>
+            <a
+              href="/llms.txt"
+              title="AI-readable studio summary"
+              aria-label="AI-readable studio summary (llms.txt)"
+              className="hover:text-offwhite transition-colors"
+            >
+              llms.txt
+            </a>
             <Link to="/admin/login" className="hover:text-offwhite transition-colors">
               Admin
             </Link>

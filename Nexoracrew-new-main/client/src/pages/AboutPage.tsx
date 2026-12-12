@@ -13,6 +13,7 @@ export const AboutPage: React.FC = () => {
         title="About SynergyX"
         description="About SynergyX—an MSME-registered, student-driven digital innovation studio incubated at JJ College of Engineering & Technology, Trichy."
         path="/about"
+        breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
       <SectionWrapper
         index="STUDIO // ABOUT"
@@ -59,6 +60,44 @@ export const AboutPage: React.FC = () => {
               To grow a trusted, student-founded studio recognized for practical AI integration,
               clean full-stack architecture, and cohesive product design.
             </p>
+          </ModuleCard>
+        </div>
+
+        <div className="mb-14">
+          <ModuleCard code="STUDIO // AT A GLANCE">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                  Core Offerings
+                </dt>
+                <dd className="mt-1 text-slate-copy">
+                  {SITE_CONFIG.services.length} engineering, AI, design, SEO, cloud &amp; print
+                  modules
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                  Incubation
+                </dt>
+                <dd className="mt-1 text-slate-copy">{SITE_CONFIG.origin.campusLocation}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                  Project Estimation
+                </dt>
+                <dd className="mt-1 text-slate-copy">
+                  Interactive range on /estimator; formal quote after brief review
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+                  Direct Contact
+                </dt>
+                <dd className="mt-1 text-slate-copy break-all">
+                  {SITE_CONFIG.contact.email} • {SITE_CONFIG.contact.phone}
+                </dd>
+              </div>
+            </dl>
           </ModuleCard>
         </div>
 

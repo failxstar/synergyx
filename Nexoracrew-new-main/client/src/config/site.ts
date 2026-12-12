@@ -50,6 +50,13 @@ export interface CareerRole {
   requirements: string[];
 }
 
+export interface FaqItem {
+  slug: string;
+  category: 'Studio' | 'Services & Pricing' | 'Process & Tech' | 'Tools & Careers';
+  question: string;
+  answer: string;
+}
+
 export const SITE_CONFIG = {
   brand: {
     displayName: 'SYNERGYX',
@@ -592,4 +599,62 @@ export const SITE_CONFIG = {
       { track: 'Writers', applied: 5, selected: 3 },
     ],
   },
+  faqs: [
+    {
+      slug: 'what-does-synergyx-do',
+      category: 'Studio',
+      question: 'What does SynergyX engineer and design?',
+      answer:
+        'SynergyX builds full-stack web & mobile applications, server-backed AI automation workflows, product UI/UX design systems, branding, technical SEO, cloud deployments, security baselines, and event print media.',
+    },
+    {
+      slug: 'how-much-does-a-project-cost',
+      category: 'Services & Pricing',
+      question: 'How does project estimation and pricing work?',
+      answer:
+        'Use the interactive Project Cost Estimator (/estimator) for an immediate, non-binding budget range broken down by pages, authentication, integrations, AI features, and maintenance. Formal proposals and fixed quotations are confirmed after reviewing your scope on /contact.',
+    },
+    {
+      slug: 'how-does-the-build-process-work',
+      category: 'Process & Tech',
+      question: 'What happens during the 5-stage build pipeline?',
+      answer:
+        'Every engagement follows Discover → Strategise → Design → Engineer → Launch & Evolve. Each stage produces tangible deliverables—architecture blueprints, Figma specs, tested full-stack builds, and production documentation—before advancing.',
+    },
+    {
+      slug: 'where-is-synergyx-based',
+      category: 'Studio',
+      question: 'Where is SynergyX incubated and who do you work with?',
+      answer:
+        'SynergyX is an MSME-registered digital innovation studio founded on 25 Sep 2025 and incubated at JJ College of Engineering and Technology in Trichy, Tamil Nadu. We partner with educational institutions, emerging startups, and growing businesses.',
+    },
+    {
+      slug: 'how-does-the-ai-consultant-work',
+      category: 'Process & Tech',
+      question: 'How does the SynergyX AI Consultant work?',
+      answer:
+        'The SynergyX AI Consultant answers studio questions using a curated knowledge base via a rate-limited backend API (never exposing keys in the browser). It can also walk through 6 scoping questions and draft a structured brief that you confirm before saving.',
+    },
+    {
+      slug: 'are-developer-tools-private',
+      category: 'Tools & Careers',
+      question: 'Do utilities on /tools upload passwords or JSON to a server?',
+      answer:
+        'No. The QR Code Generator, Password Strength Checker, JSON Formatter, and SEO HTML Audit under /tools run 100% locally inside your browser memory without transmitting pasted text or passwords to any backend.',
+    },
+    {
+      slug: 'how-do-internships-work',
+      category: 'Tools & Careers',
+      question: 'How do student internships at SynergyX work?',
+      answer:
+        'SynergyX offers 3 to 6 month hybrid internship tracks in Development, UI/UX & Visual Design, and Content & Technical SEO, verified by an MSME-registered startup with performance-based stipends on commercial builds. Apply directly on /careers.',
+    },
+    {
+      slug: 'how-to-contact-synergyx',
+      category: 'Services & Pricing',
+      question: 'How can we contact the SynergyX team directly?',
+      answer:
+        'Submit a brief or launch the Guided Scope Wizard on /contact, email sivag20060525@gmail.com, or call 7092104410. Every enquiry is persisted to MongoDB before email notifications dispatch.',
+    },
+  ] satisfies FaqItem[],
 } as const;

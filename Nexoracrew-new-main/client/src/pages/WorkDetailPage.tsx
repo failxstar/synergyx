@@ -6,6 +6,7 @@ import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
 import { NotFoundPage } from './NotFoundPage';
 
 export const WorkDetailPage: React.FC = () => {
@@ -16,9 +17,31 @@ export const WorkDetailPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
+  const workJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.summary,
+    genre: project.category,
+    creator: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.brand.bodyName,
+      url: SITE_CONFIG.brand.siteUrl,
+    },
+  };
+
   return (
     <>
-      <SEOHead title={project.title} description={project.summary} path={`/work/${project.slug}`} />
+      <SEOHead
+        title={project.title}
+        description={project.summary}
+        path={`/work/${project.slug}`}
+        breadcrumbs={[
+          { name: 'Work', path: '/work' },
+          { name: project.title, path: `/work/${project.slug}` },
+        ]}
+        jsonLd={workJsonLd}
+      />
       <SectionWrapper
         index={project.code}
         eyebrow={`${project.category} • ${project.year}`}
@@ -37,6 +60,9 @@ export const WorkDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
+            <ModuleCard code="SYSTEM PREVIEW">
+              <WorkMockupPreview slug={project.slug} category={project.category} />
+            </ModuleCard>
             <ModuleCard code="01 // PROBLEM" status={project.status} statusTone="live">
               <p className="text-base text-slate-copy leading-relaxed">{project.problem}</p>
             </ModuleCard>

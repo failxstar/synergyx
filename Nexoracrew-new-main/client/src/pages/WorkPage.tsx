@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '@/config/site';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
 
 export const WorkPage: React.FC = () => {
   return (
@@ -13,6 +14,7 @@ export const WorkPage: React.FC = () => {
         title="Work & Case Studies"
         description="Deployed systems and visual identity builds delivered by SynergyX."
         path="/work"
+        breadcrumbs={[{ name: 'Work', path: '/work' }]}
       />
       <SectionWrapper
         index="WORK // LOG"
@@ -31,6 +33,7 @@ export const WorkPage: React.FC = () => {
               className="flex flex-col justify-between"
             >
               <div>
+                <WorkMockupPreview slug={project.slug} category={project.category} />
                 <p className="font-mono text-xs text-electric-bright mb-1">
                   {project.category} • {project.year}
                 </p>

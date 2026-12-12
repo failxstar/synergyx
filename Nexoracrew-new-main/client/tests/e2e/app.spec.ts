@@ -27,6 +27,7 @@ test.describe('SynergyX 2.0 E2E suite', () => {
       '/careers',
       '/tools',
       '/estimator',
+      '/faq',
       '/contact',
       '/privacy',
       '/terms',
@@ -175,9 +176,45 @@ test.describe('SynergyX 2.0 E2E suite', () => {
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByText('Admin Dashboard')).toBeVisible();
 
-    await page.getByText(/Rohan Mehta/).first().click();
+    await page.getByRole('button', { name: /Rohan Mehta/i }).first().click();
     await page.getByLabel('Status', { exact: true }).selectOption('quoted');
     await expect(page.getByLabel('Status', { exact: true })).toHaveValue('quoted');
     await expect(page.locator('span', { hasText: /^quoted$/i }).first()).toBeVisible();
+    await page.getByRole('button', { name: /Dismiss details drawer/i }).click();
+    await page.getByLabel(/Search enquiries/i).fill('Rohan');
+    await expect(page.getByText(/Rohan Mehta/).first()).toBeVisible();
+  });
+
+  test('Command palette, FAQ filter, and Guided Scope Wizard work end-to-end', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    // Command palette navigation
+    await page.getByRole('button', { name: /Open quick navigation command palette/i }).click();
+    await page.getByLabel(/Search quick navigation commands/i).fill('Frequently Asked Questions');
+    await page.getByRole('button', { name: /Frequently Asked Questions/i }).click();
+    await expect(page).toHaveURL(/\/faq$/);
+    await expect(page.getByText(/Questions we hear before every build/i)).toBeVisible();
+
+    // Guided 4-Step Scope Wizard
+    await page.goto('/contact?mode=wizard');
+    await page.getByRole('button', { name: /Web & Mobile Development/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByRole('button', { name: /Web Application/i }).click();
+    await page.getByRole('button', { name: /Basic login only/i }).click();
+    await page.getByRole('button', { name: /Partially ready/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByRole('button', { name: /₹25,000 – ₹75,000/i }).click();
+    await page.getByRole('button', { name: /1 – 2 months/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByLabel(/Full Name/i).fill('Karthik R');
+    await page.getByLabel(/Email Address/i).fill('karthik@example.com');
+    await page.getByRole('button', { name: /Submit Guided Brief/i }).click();
+
+    await expect(page.getByText('Enquiry Received')).toBeVisible();
+    await expect(page.getByText(/SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
   });
 });

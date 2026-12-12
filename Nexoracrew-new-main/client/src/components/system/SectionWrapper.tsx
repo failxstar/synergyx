@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
+import { Reveal } from './Reveal';
 
 interface SectionWrapperProps {
   id?: string;
@@ -15,8 +16,8 @@ interface SectionWrapperProps {
 export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => (
   <div aria-hidden="true" className={cn('flex justify-center py-2', className)}>
     <div className="relative flex flex-col items-center">
-      <span className="h-2 w-2 rounded-full border border-electric-bright bg-midnight" />
-      <span className="h-12 w-px bg-gradient-to-b from-electric-bright/70 via-violet-accent/50 to-transparent" />
+      <span className="h-2.5 w-2.5 rounded-full border border-cyan-telemetry/80 bg-midnight shadow-[0_0_10px_rgba(34,211,238,0.45)]" />
+      <span className="h-12 w-px bg-gradient-to-b from-cyan-telemetry/70 via-electric-bright/40 to-transparent" />
     </div>
   </div>
 );
@@ -36,9 +37,9 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
       {showTopConnector && <BuildConnector className="mb-8" />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {(eyebrow || title || subtitle) && (
-          <div className="mb-12 md:mb-16 max-w-3xl">
+          <Reveal className="mb-12 md:mb-16 max-w-3xl">
             {(index || eyebrow) && (
-              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-electric-bright">
+              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan-telemetry">
                 {index && <span className="text-slate-muted">{index}</span>}
                 {index && eyebrow && <span aria-hidden="true">//</span>}
                 {eyebrow && <span>{eyebrow}</span>}
@@ -50,7 +51,7 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
                 {subtitle}
               </p>
             )}
-          </div>
+          </Reveal>
         )}
         {children}
       </div>

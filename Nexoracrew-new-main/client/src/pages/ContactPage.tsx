@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  FileText,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sparkles,
+} from 'lucide-react';
 import {
   BUDGET_BANDS,
   CONTACT_METHODS,
@@ -11,6 +21,7 @@ import {
 } from '@synergyx/shared';
 import type { z } from 'zod';
 import { SITE_CONFIG } from '@/config/site';
+import { GuidedScopeWizard } from '@/components/contact/GuidedScopeWizard';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
@@ -27,6 +38,9 @@ export const ContactPage: React.FC = () => {
   const locationState = location.state as { estimate?: EstimateSnapshot } | null;
 
   const initialService = searchParams.get('service') || '';
+  const initialMode = searchParams.get('mode') === 'wizard' ? 'wizard' : 'direct';
+  const [intakeMode, setIntakeMode] = useState<'direct' | 'wizard'>(initialMode);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -54,6 +68,22 @@ export const ContactPage: React.FC = () => {
       setFormData((prev) => ({ ...prev, service: initialService }));
     }
   }, [initialService]);
+
+  useEffect(() => {
+    if (searchParams.get('mode') === 'wizard') {
+      setIntakeMode('wizard');
+    }
+  }, [searchParams]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.contact.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
 
@@ -123,6 +153,7 @@ export const ContactPage: React.FC = () => {
         title="Contact & Project Enquiry"
         description="Start a project enquiry with SynergyX or request a formal quotation."
         path="/contact"
+        breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />
       <SectionWrapper
         index="INTAKE // 01"
@@ -137,14 +168,32 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-electric-bright shrink-0 mt-0.5" />
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-semibold text-offwhite">Email</p>
-                    <a
-                      href={`mailto:${SITE_CONFIG.contact.email}`}
-                      className="text-slate-copy hover:text-offwhite break-all"
-                    >
-                      {SITE_CONFIG.contact.email}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`mailto:${SITE_CONFIG.contact.email}`}
+                        className="text-slate-copy hover:text-offwhite break-all"
+                      >
+                        {SITE_CONFIG.contact.email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label="Copy studio email"
+                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-midnight px-2 py-0.5 font-mono text-[11px] text-cyan-telemetry hover:border-cyan-telemetry/60 cursor-pointer"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check className="h-3 w-3 text-status-live" /> Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" /> Copy
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -215,6 +264,41 @@ export const ContactPage: React.FC = () => {
           {/* Right form */}
           <div className="lg:col-span-2">
             <ModuleCard code="PROJECT BRIEF" status="ENCRYPTED">
+              {!submittedRef && (
+                <div
+                  role="tablist"
+                  aria-label="Enquiry submission mode"
+                  className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-midnight/85 p-1.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={intakeMode === 'direct'}
+                    onClick={() => setIntakeMode('direct')}
+                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      intakeMode === 'direct'
+                        ? 'bg-electric text-white'
+                        : 'text-slate-copy hover:text-offwhite'
+                    }`}
+                  >
+                    <FileText className="h-3.5 w-3.5" /> Direct Brief
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={intakeMode === 'wizard'}
+                    onClick={() => setIntakeMode('wizard')}
+                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      intakeMode === 'wizard'
+                        ? 'bg-electric text-white'
+                        : 'text-slate-copy hover:text-offwhite'
+                    }`}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" /> Guided 4-Step Wizard
+                  </button>
+                </div>
+              )}
+
               {submittedRef ? (
                 <div role="status" className="py-10 text-center space-y-4">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-status-live">
@@ -246,6 +330,12 @@ export const ContactPage: React.FC = () => {
                     </Button>
                   </div>
                 </div>
+              ) : intakeMode === 'wizard' ? (
+                <GuidedScopeWizard
+                  initialService={initialService}
+                  estimate={locationState?.estimate}
+                  onSubmitted={(refId) => setSubmittedRef(refId)}
+                />
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {/* Honeypot field hidden from screen readers and keyboard focus */}

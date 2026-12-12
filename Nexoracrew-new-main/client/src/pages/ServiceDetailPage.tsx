@@ -34,6 +34,10 @@ export const ServiceDetailPage: React.FC = () => {
         title={service.title}
         description={service.description}
         path={`/services/${service.slug}`}
+        breadcrumbs={[
+          { name: 'Services', path: '/services' },
+          { name: service.title, path: `/services/${service.slug}` },
+        ]}
         jsonLd={serviceJsonLd}
       />
 
@@ -52,6 +56,37 @@ export const ServiceDetailPage: React.FC = () => {
             All Services
           </Link>
         </div>
+
+        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-y border-white/10 py-5">
+          <div>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+              Module ID
+            </dt>
+            <dd className="mt-1 text-sm font-semibold text-offwhite">{service.code}</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+              Ideal For
+            </dt>
+            <dd className="mt-1 text-sm text-slate-copy">{service.useCases[0]}</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+              Studio Base
+            </dt>
+            <dd className="mt-1 text-sm text-slate-copy">Trichy, Tamil Nadu</dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-cyan-telemetry">
+              Quick Action
+            </dt>
+            <dd className="mt-1 text-sm">
+              <Link to="/contact?mode=wizard" className="text-cyan-telemetry hover:underline">
+                Scope in Guided Wizard →
+              </Link>
+            </dd>
+          </div>
+        </dl>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
