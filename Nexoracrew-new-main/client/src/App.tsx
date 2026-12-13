@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import { PublicLayout } from '@/components/layout/PublicLayout';
@@ -48,7 +48,12 @@ const DevSystemPage = lazy(() =>
 
 const ScrollToLocation: React.FC = () => {
   const { pathname, hash } = useLocation();
+  const prevPathRef = useRef(pathname);
+
   useEffect(() => {
+    const pathChanged = prevPathRef.current !== pathname;
+    prevPathRef.current = pathname;
+
     if (hash) {
       const targetId = hash.slice(1);
       const timer = window.setTimeout(() => {
@@ -56,7 +61,9 @@ const ScrollToLocation: React.FC = () => {
       }, 60);
       return () => window.clearTimeout(timer);
     }
-    window.scrollTo(0, 0);
+    if (pathChanged) {
+      window.scrollTo(0, 0);
+    }
     return undefined;
   }, [pathname, hash]);
   return null;

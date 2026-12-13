@@ -17,8 +17,15 @@ export const PublicLayout: React.FC = () => {
   const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setMountChat(true), 400);
-    return () => window.clearTimeout(timer);
+    const activateChat = () => setMountChat(true);
+    window.addEventListener('pointerdown', activateChat, { passive: true, once: true });
+    window.addEventListener('scroll', activateChat, { passive: true, once: true });
+    const timer = window.setTimeout(activateChat, 2000);
+    return () => {
+      window.removeEventListener('pointerdown', activateChat);
+      window.removeEventListener('scroll', activateChat);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // Global Cmd+K / Ctrl+K shortcut & custom trigger from Navbar
@@ -52,7 +59,9 @@ export const PublicLayout: React.FC = () => {
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
     };
-    updateProgress();
+    if (window.scrollY > 1) {
+      updateProgress();
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);

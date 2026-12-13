@@ -1,15 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, LazyMotion, MotionConfig, m, useReducedMotion } from 'motion/react';
-import {
-  ArrowRight,
-  ChevronRight,
-  Code2,
-  ExternalLink,
-  Layers,
-  Plus,
-  Terminal,
-} from 'lucide-react';
+import { ArrowRight, ChevronRight, Code2, ExternalLink, Plus, Terminal } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -392,87 +384,28 @@ export const HomeBelowFold: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadMotionFeatures}>
         <div ref={containerRef}>
-          {/* 2. COMPANY INTRODUCTION — STICKY EDITORIAL LOCKUP */}
-          <SectionWrapper
-            id="studio"
-            eyebrow="Company Overview"
-            title="Software, design, and AI engineered as one coherent system."
-            subtitle={SITE_CONFIG.brand.positioning}
-            showTopConnector
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-5 lg:sticky lg:top-28">
-                <Reveal variant="scale">
-                  <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-accent-text)]">
-                        <Layers className="h-4 w-4" />
-                        <span>Architectural Manifesto</span>
-                      </span>
-                      <StatusPill label={`Founded ${SITE_CONFIG.origin.founded}`} tone="neutral" />
-                    </div>
-                    <p className="type-h3 font-bold text-[var(--color-fg)] mb-3">
-                      Built for long-term clarity, speed, and full-stack resilience.
-                    </p>
-                    <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mb-6">
-                      Every frontend interface, validation schema, database model, and AI
-                      integration ships as one maintainable TypeScript system rather than
-                      disconnected fragments.
-                    </p>
-                    <div className="flex flex-wrap gap-3">
-                      <ButtonLink to="/about" variant="secondary" size="sm">
-                        About INSYRAA
-                      </ButtonLink>
-                      <ButtonLink to="/process" variant="ghost" size="sm">
-                        Inspect Build Process
-                      </ButtonLink>
-                    </div>
+          {/* 3. ENGINEERING MATRIX — 1-HUB + 10-DOMAIN ECOSYSTEM CENTERPIECE */}
+          <div data-scroll-stage>
+            <SectionWrapper
+              id="capabilities"
+              eyebrow="Engineering Matrix"
+              title="Full-stack technical expertise explorer."
+              subtitle="Inspect ten connected engineering domains radiating from the central INSYRAA architecture core across UI, backends, data stores, APIs, security, cloud, AI, testing, system design, and product delivery."
+              showTopConnector
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-[420px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-fg-subtle)]">
+                    Loading technical architecture explorer...
                   </div>
-                </Reveal>
-              </div>
+                }
+              >
+                <LazyTechnicalExplorer />
+              </Suspense>
+            </SectionWrapper>
+          </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
-                {[
-                  { code: '01', heading: 'What We Build', body: SITE_CONFIG.studioIntro.whatWeDo },
-                  { code: '02', heading: 'Who We Help', body: SITE_CONFIG.studioIntro.whoWeHelp },
-                  {
-                    code: '03',
-                    heading: 'Problems We Solve',
-                    body: SITE_CONFIG.studioIntro.problemsWeSolve,
-                  },
-                  {
-                    code: '04',
-                    heading: 'Engineering Discipline',
-                    body: SITE_CONFIG.studioIntro.whyDifferent,
-                  },
-                ].map((block, idx) => (
-                  <Reveal key={block.heading} variant="slide-left" delayMs={idx * 75}>
-                    <div className="relative pt-5">
-                      <m.span
-                        aria-hidden="true"
-                        initial={shouldReduceMotion ? false : { scaleX: 0 }}
-                        whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.25 }}
-                        transition={{ duration: 0.58, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
-                        className="absolute inset-x-0 top-0 h-px origin-left bg-[var(--color-divider)]"
-                      />
-                      <span className="font-mono text-xs font-semibold text-[var(--color-accent-text)]">
-                        {block.code}
-                      </span>
-                      <h3 className="type-h3 font-bold text-[var(--color-fg)] mt-1.5 mb-2">
-                        {block.heading}
-                      </h3>
-                      <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
-                        {block.body}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </SectionWrapper>
-
-          {/* 3. CORE SERVICES — SCROLL-SCRUBBED STAGE + CASCADE */}
+          {/* 4. CORE SERVICES — SCROLL-SCRUBBED STAGE + CASCADE */}
           <div data-scroll-stage>
             <SectionWrapper
               id="services"
@@ -742,34 +675,13 @@ export const HomeBelowFold: React.FC = () => {
             </div>
           </SectionWrapper>
 
-          {/* 5. FULL-STACK TECHNICAL EXPERTISE EXPLORER */}
-          <div data-scroll-stage>
-            <SectionWrapper
-              id="capabilities"
-              eyebrow="Engineering Matrix"
-              title="Full-stack technical expertise explorer."
-              subtitle="Inspect ten connected engineering layers spanning frontend UI, REST & GraphQL backends, relational/document data stores, API security, cloud workflows, AI automation, and quality assurance."
-              className="section-band-surface"
-              showTopConnector
-            >
-              <Suspense
-                fallback={
-                  <div className="min-h-[420px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 text-sm text-[var(--color-fg-subtle)]">
-                    Loading technical architecture explorer...
-                  </div>
-                }
-              >
-                <LazyTechnicalExplorer />
-              </Suspense>
-            </SectionWrapper>
-          </div>
-
           {/* 6. ENGINEERING PROCESS — SCROLL-PINNED 5-STAGE PIPELINE */}
           <SectionWrapper
             id="process"
             eyebrow="The Build Pipeline"
             title="Five sequential stages from discovery to release."
             subtitle="Scroll or click through each stage of our build workflow. Every step delivers a verified artifact before the next begins."
+            className="section-band-surface"
             showTopConnector
           >
             <ProcessScrollPipeline

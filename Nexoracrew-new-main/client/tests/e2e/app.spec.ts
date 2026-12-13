@@ -84,6 +84,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
 
+    await expect(page.getByText('INSYRAA CORE', { exact: true })).toBeVisible();
     const explorerSearch = page.getByLabel(/Filter technical expertise topics/i);
     await explorerSearch.fill('FastAPI');
     await expect(page.getByText('Backend Engineering', { exact: true })).toBeVisible();
@@ -92,6 +93,11 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.getByLabel(/Clear technical topic filter/i).click();
     await page.getByRole('tab', { name: /AI Engineering/i }).click();
     await expect(page.getByText('Retrieval-Augmented Generation')).toBeVisible();
+    await expect(page.getByText('Engineering Problems Solved')).toBeVisible();
+    await expect(page.getByText('Verified INSYRAA Systems Using This Domain')).toBeVisible();
+    await expect(
+      page.locator('#capabilities a[href="/work/ai-discovery-brief-engine"]')
+    ).toBeVisible();
   });
 
   test('Global Search supports Ctrl+K, searches technical topics and projects, and navigates cleanly', async ({
@@ -295,7 +301,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
 
-    // Hero scroll cue links cleanly to #studio
+    // Persistent story stage & single #studio overview section exist with valid scroll cue
+    await expect(page.locator('#hero-story-stage')).toBeVisible();
+    await expect(page.locator('#studio')).toHaveCount(1);
     await expect(page.locator('a[href="#studio"]')).toBeVisible();
 
     // Real scroll activates section transitions & scroll parallax transforms

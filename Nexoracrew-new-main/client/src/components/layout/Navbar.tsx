@@ -58,13 +58,18 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const el = wrapperRef.current;
-    if (!el) return;
-    const syncNavHeight = () => {
-      document.documentElement.style.setProperty('--sx-nav-h', `${el.offsetHeight}px`);
-    };
-    syncNavHeight();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(syncNavHeight);
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let lastHeight = '76px';
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      const measured = entry?.borderBoxSize?.[0]?.blockSize ?? entry?.contentRect.height ?? 0;
+      if (!measured) return;
+      const nextHeight = `${Math.round(measured)}px`;
+      if (nextHeight !== lastHeight) {
+        lastHeight = nextHeight;
+        document.documentElement.style.setProperty('--sx-nav-h', nextHeight);
+      }
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);

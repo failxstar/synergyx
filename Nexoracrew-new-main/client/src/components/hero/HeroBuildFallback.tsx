@@ -6,7 +6,7 @@ export const HeroBuildFallback: React.FC = () => {
       <div className="bg-build-grid absolute inset-0 opacity-60" />
 
       <div
-        className="absolute inset-x-0 top-0 h-[520px]"
+        className="absolute inset-x-0 top-0 h-[540px]"
         style={{ background: 'var(--color-hero-wash)' }}
       />
 
@@ -16,8 +16,26 @@ export const HeroBuildFallback: React.FC = () => {
         className="absolute inset-0 h-full w-full opacity-55"
         preserveAspectRatio="xMidYMid slice"
       >
+        {/* Outer domain orbital trajectories */}
+        <circle
+          cx="928"
+          cy="262"
+          r="150"
+          stroke="var(--color-accent)"
+          strokeOpacity="0.12"
+          strokeDasharray="3 7"
+        />
+        <circle
+          cx="928"
+          cy="262"
+          r="210"
+          stroke="var(--color-accent)"
+          strokeOpacity="0.08"
+          strokeDasharray="6 10"
+        />
+
         <g stroke="var(--color-accent)" strokeOpacity="0.26" strokeWidth="1.2">
-          <path className="hero-path-draw" d="M120 180 L380 260 L660 200 L920 310 L1080 180" />
+          <path className="hero-path-draw" d="M120 180 L380 260 L660 200 L928 262 L1080 180" />
           <path
             className="hero-path-draw"
             style={{ animationDelay: '180ms' }}
@@ -26,7 +44,7 @@ export const HeroBuildFallback: React.FC = () => {
           <path
             className="hero-path-draw"
             style={{ animationDelay: '280ms' }}
-            d="M380 260 L440 380 L740 340 L920 310"
+            d="M380 260 L440 380 L740 340 L928 262"
           />
           <path
             className="hero-path-draw"
@@ -66,6 +84,8 @@ export const HeroBuildFallback: React.FC = () => {
           [740, 340],
           [840, 460],
           [1080, 180],
+          [928, 112],
+          [1078, 262],
         ].map(([cx, cy], idx) => (
           <g key={idx}>
             <circle
