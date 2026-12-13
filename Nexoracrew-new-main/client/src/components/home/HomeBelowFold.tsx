@@ -409,6 +409,12 @@ export const HomeBelowFold: React.FC = () => {
               >
                 <LazyTechnicalExplorer />
               </Suspense>
+              <div className="mt-8 flex justify-end">
+                <ButtonLink to="/expertise" variant="secondary" size="md">
+                  Open Dedicated Expertise View
+                  <ArrowRight className="h-4 w-4" />
+                </ButtonLink>
+              </div>
             </SectionWrapper>
           </div>
 

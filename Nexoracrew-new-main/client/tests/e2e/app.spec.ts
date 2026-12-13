@@ -22,6 +22,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
       '/work/ai-discovery-brief-engine',
       '/work/enquiry-admin-operations',
       '/work/browser-local-qr-studio',
+      '/expertise',
       '/process',
       '/about',
       '/tools',
@@ -117,8 +118,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText('Database Engineering (Production Core)')).toBeVisible();
     await page.getByRole('button', { name: /PostgreSQL/i }).first().click();
 
-    await expect(page).toHaveURL(/layer=database/);
+    await expect(page).toHaveURL(/\/expertise\?layer=database/);
     await expect(page.getByText('Database Engineering', { exact: true })).toBeVisible();
+    await expect(page.getByText('INSYRAA CORE', { exact: true })).toBeVisible();
 
     // Re-open via search icon button and navigate to a replaced INSYRAA project case study
     await page.getByRole('button', { name: /Open quick navigation command palette/i }).click();
@@ -341,12 +343,32 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.reload();
     await expect(page.locator('h1')).toBeVisible();
 
-    // Verify Services three-pillar pipeline tabs & About page sections cleanly
+    // Verify Services three-pillar pipeline tabs & translucent module popup overlay
     await page.goto('/services');
     await expect(page.getByRole('tab', { name: /PILLAR 01/i })).toBeVisible();
     await page.getByRole('tab', { name: /PILLAR 02/i }).click();
     await expect(page.getByText('Expected Deliverables')).toBeVisible();
-    await expect(page.getByRole('link', { name: /MOD-02: AI Automation/i })).toBeVisible();
+    const modBtn = page.getByRole('button', { name: /MOD-02: AI Automation/i });
+    await expect(modBtn).toBeVisible();
+    await modBtn.click();
+
+    await expect(page).toHaveURL(/\/services$/);
+    const modal = page.getByRole('dialog');
+    await expect(modal).toBeVisible();
+    await expect(modal.getByText('Key Benefits')).toBeVisible();
+    await expect(modal.getByText('Typical Use Cases')).toBeVisible();
+
+    // Clicking outside on backdrop closes popup cleanly without navigating away
+    await page.getByTestId('modal-backdrop').click({ position: { x: 10, y: 10 } });
+    await expect(modal).toHaveCount(0);
+    await expect(page).toHaveURL(/\/services$/);
+
+    // Clicking a module card in the 8-grid opens popup and double-clicking outside closes it
+    await page.getByRole('heading', { name: 'Web & Mobile Development' }).click();
+    await expect(modal).toBeVisible();
+    await expect(page).toHaveURL(/\/services$/);
+    await page.getByTestId('modal-backdrop').dblclick({ position: { x: 10, y: 10 } });
+    await expect(modal).toHaveCount(0);
 
     await page.goto('/about');
     await expect(page.getByRole('heading', { name: /Why INSYRAA Exists/i })).toBeVisible();

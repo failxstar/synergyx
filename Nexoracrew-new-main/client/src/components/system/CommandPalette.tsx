@@ -97,13 +97,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         label: 'Full-Stack Technical Explorer',
         subtitle: 'Interactive 10-layer engineering stack & architecture diagram',
         keywords: 'technical expertise explorer stack architecture frontend backend database',
-        run: () => {
-          onClose();
-          navigate('/#capabilities');
-          window.setTimeout(() => {
-            document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
-          }, 80);
-        },
+        run: go('/expertise'),
       },
       {
         id: 'nav-process',
@@ -173,15 +167,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       keywords: `${layer.title} ${layer.subtopics.join(' ')} ${layer.practicalApplications.join(' ')}`,
       run: () => {
         onClose();
-        navigate(`/?layer=${encodeURIComponent(layer.id)}#capabilities`);
+        navigate(`/expertise?layer=${encodeURIComponent(layer.id)}`);
         window.dispatchEvent(
           new CustomEvent('insyraa:select-tech-layer', {
             detail: { layerId: layer.id, topic: '' },
           })
         );
-        window.setTimeout(() => {
-          document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
-        }, 80);
       },
     }));
 
@@ -195,16 +186,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         run: () => {
           onClose();
           navigate(
-            `/?layer=${encodeURIComponent(layer.id)}&topic=${encodeURIComponent(topic)}#capabilities`
+            `/expertise?layer=${encodeURIComponent(layer.id)}&topic=${encodeURIComponent(topic)}`
           );
           window.dispatchEvent(
             new CustomEvent('insyraa:select-tech-layer', {
               detail: { layerId: layer.id, topic },
             })
           );
-          window.setTimeout(() => {
-            document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' });
-          }, 80);
         },
       }))
     );

@@ -85,10 +85,7 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
               <li>
-                <Link
-                  to="/#capabilities"
-                  className="hover:text-[var(--color-fg)] transition-colors"
-                >
+                <Link to="/expertise" className="hover:text-[var(--color-fg)] transition-colors">
                   Technical Expertise
                 </Link>
               </li>
