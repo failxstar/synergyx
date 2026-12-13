@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
-import { SITE_CONFIG } from '@/config/site';
+import { getWhatsappHref, SITE_CONFIG } from '@/config/site';
 import { BrandMark } from './Navbar';
 
 export const Footer: React.FC = () => {
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
     { label: 'X', href: socials.x },
   ].filter((item) => item.href.trim().length > 0);
 
-  const cleanWhatsapp = whatsappNumber.replace(/[^\d]/g, '');
+  const whatsappHref = getWhatsappHref(whatsappNumber);
 
   return (
     <footer className="border-t border-[var(--color-divider)] bg-[var(--color-surface)] pt-16 pb-10">
@@ -138,10 +138,10 @@ export const Footer: React.FC = () => {
                   {SITE_CONFIG.contact.phone}
                 </a>
               </li>
-              {cleanWhatsapp && (
+              {whatsappHref && (
                 <li>
                   <a
-                    href={`https://wa.me/${cleanWhatsapp}`}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 hover:text-[var(--color-fg)] transition-colors"

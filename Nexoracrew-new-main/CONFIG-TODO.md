@@ -7,10 +7,11 @@ All unverified company facts, external portfolio assets, links, and credentials 
 - [ ] **`SITE_CONFIG.brand.statusLine`** (`client/src/config/site.ts`): Currently blank (hidden). Set only once capacity is confirmed.
 - [ ] **Logo Artwork & Clear-Space Rules**: Currently using `client/public/favicon.svg` and inline `BrandMark`. Supply dedicated INSYRAA vector/PNG wordmarks when ready.
 
-## 2. Contact Channels & Social Links (`client/src/config/site.ts`)
+## 2. Contact Channels, Founder Profile & Social Links (`client/src/config/site.ts`)
 - [ ] **Verify Email & Phone**: Currently `sivag20060525@gmail.com` and `7092104410`.
 - [ ] **`VITE_WHATSAPP_NUMBER`**: Set country-code digits (e.g., `917092104410`) to display WhatsApp quick links.
 - [ ] **`SITE_CONFIG.contact.socials`**: Populate `github`, `linkedin`, `instagram`, and `x` URLs (hidden automatically while empty).
+- [ ] **`SITE_CONFIG.founder`**: Supply confirmed founder `name`, `role`, WebP/AVIF `portraitUrl`, `shortBio`, `background`, `vision`, and verified links (section stays hidden while `name` is empty).
 
 ## 3. External Portfolio & Case Study Checklist (`SITE_CONFIG.projects`)
 *Note: College projects (`JJ Canteen Portal`, `Faculty Payslip System`, `TechFest 2025 Visual Identity`) were removed. Active showcase cards currently document verified engineering systems running in this platform.*

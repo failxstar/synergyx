@@ -47,13 +47,23 @@ function canUseWebGL(): boolean {
   }
 }
 
+const STORY_STAGES = [
+  { code: '01', label: 'The Idea', detail: 'Central engineering core initializes' },
+  { code: '02', label: 'Design', detail: 'Wireframes, schemas & connections map out' },
+  { code: '03', label: 'Engineering', detail: 'Modules & subsystems assemble' },
+  { code: '04', label: 'Deployment', detail: 'Complete system locks into production' },
+  { code: '05', label: 'Transition', detail: 'Core expands into 10-domain matrix' },
+] as const;
+
 export const HeroSection: React.FC = () => {
   const [enableCanvas, setEnableCanvas] = useState(false);
   const [stageInView, setStageInView] = useState(true);
+  const [activeStoryStage, setActiveStoryStage] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const fgParallaxRef = useRef<HTMLDivElement>(null);
   const mobileConstellationRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
+  const lastStoryBucketRef = useRef(0);
 
   // Scoped pause: stop WebGL frameloop once user scrolls below the opening story chapters
   useEffect(() => {
@@ -110,6 +120,12 @@ export const HeroSection: React.FC = () => {
 
       const stageProgress = Math.min(1, Math.max(0, (sy - cachedStageTop) / cachedStageSpan));
       scrollProgressRef.current = stageProgress;
+
+      const storyBucket = Math.min(4, Math.floor(stageProgress * 5));
+      if (storyBucket !== lastStoryBucketRef.current) {
+        lastStoryBucketRef.current = storyBucket;
+        setActiveStoryStage(storyBucket);
+      }
 
       if (reduced) return;
 
@@ -262,6 +278,9 @@ export const HeroSection: React.FC = () => {
               <p className="type-body-lg mt-6 text-[var(--color-fg-muted)] hero-reveal stagger-4">
                 {SITE_CONFIG.brand.positioning}
               </p>
+              <p className="mt-2.5 text-sm font-medium text-[var(--color-accent-text)] hero-reveal stagger-4">
+                {SITE_CONFIG.brand.supportingMessage}
+              </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 hero-reveal stagger-5">
                 <ButtonLink to="/contact" variant="primary" size="lg">
@@ -360,10 +379,35 @@ export const HeroSection: React.FC = () => {
                   <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-4">
                     Software, design, and AI engineered as one coherent system.
                   </h2>
-                  <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed mb-6">
+                  <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed mb-5">
                     Every frontend interface, validation schema, database model, and AI integration
                     ships as one maintainable TypeScript system rather than disconnected fragments.
                   </p>
+
+                  {/* 5-Stage Scroll Narrative Indicator */}
+                  <div className="mb-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
+                        Stage {STORY_STAGES[activeStoryStage].code} //{' '}
+                        {STORY_STAGES[activeStoryStage].label}
+                      </span>
+                      <span className="text-[11px] text-[var(--color-fg-subtle)]">
+                        {STORY_STAGES[activeStoryStage].detail}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-5 gap-1.5" aria-hidden="true">
+                      {STORY_STAGES.map((st, idx) => (
+                        <div
+                          key={st.code}
+                          className={`h-1.5 rounded-full transition-colors duration-300 ${
+                            idx <= activeStoryStage
+                              ? 'bg-[var(--color-accent)]'
+                              : 'bg-[var(--color-border-strong)]'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
                   <div className="flex flex-wrap gap-3">
                     <ButtonLink to="/#capabilities" variant="primary" size="sm">
                       Inspect 10-Domain Network

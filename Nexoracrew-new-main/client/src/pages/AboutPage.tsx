@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
+import { Calendar, CheckCircle2, Compass, Cpu, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -7,6 +7,14 @@ import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 
 export const AboutPage: React.FC = () => {
+  const { founder } = SITE_CONFIG;
+  const hasFounderProfile = founder.name.trim().length > 0;
+  const founderLinks = [
+    { label: 'LinkedIn', href: founder.links.linkedin },
+    { label: 'GitHub', href: founder.links.github },
+    { label: 'X', href: founder.links.x },
+  ].filter((link) => link.href.trim().length > 0);
+
   return (
     <>
       <SEOHead
@@ -49,21 +57,116 @@ export const AboutPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
           <ModuleCard variant="none">
-            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Mission</h2>
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Why INSYRAA Exists</h2>
             <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
-              To empower businesses and product teams with accessible, scalable, and thoughtfully
-              engineered software systems combining reliable backend architecture with clear UI
-              craft.
+              Too many digital projects fail from disconnected design handoffs, brittle schemas, and
+              short-lived hacks. INSYRAA was founded to unite problem discovery, systems design,
+              full-stack engineering, and production deployment under one disciplined workflow.
             </p>
           </ModuleCard>
           <ModuleCard variant="none">
-            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Vision</h2>
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">
+              Engineering Philosophy
+            </h2>
             <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
-              To build trusted, enduring technology platforms recognized for practical AI
-              integration, strict engineering discipline, and high-clarity design systems.
+              {SITE_CONFIG.brand.supportingMessage} Every build favors shared TypeScript contracts,
+              verifiable tests, WCAG-AA accessibility, and server-isolated AI over fragile
+              complexity.
+            </p>
+          </ModuleCard>
+          <ModuleCard variant="none">
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">Our Mission</h2>
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
+              To empower founders, startups, and growing organizations with accessible, scalable,
+              and thoughtfully engineered software systems combining reliable backend architecture
+              with clear UI craft.
+            </p>
+          </ModuleCard>
+          <ModuleCard variant="none">
+            <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3">
+              Vision &amp; Future Direction
+            </h2>
+            <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[62ch]">
+              To expand practical AI product tooling, reusable full-stack platform accelerators, and
+              long-term engineering partnerships across web, mobile, cloud, and automation systems.
             </p>
           </ModuleCard>
         </div>
+
+        {/* Core Areas of Focus */}
+        <div className="mb-14">
+          <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">Core Areas of Focus</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {SITE_CONFIG.pillars.map((pillar) => (
+              <ModuleCard key={pillar.id} code={`Pillar ${pillar.code}`} status={pillar.title}>
+                <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2">{pillar.headline}</h3>
+                <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                  {pillar.whatHappens}
+                </p>
+              </ModuleCard>
+            ))}
+          </div>
+        </div>
+
+        {/* Conditional Founder Profile (only rendered once verified fields are supplied in SITE_CONFIG.founder) */}
+        {hasFounderProfile && (
+          <div className="mb-14">
+            <ModuleCard code="Leadership" status="Founder Profile" variant="secondary">
+              <div className="flex flex-col sm:flex-row items-start gap-6">
+                {founder.portraitUrl.trim().length > 0 && (
+                  <img
+                    src={founder.portraitUrl}
+                    alt={`${founder.name} portrait`}
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                    className="h-28 w-28 rounded-2xl object-cover border border-[var(--color-border-strong)] shrink-0"
+                  />
+                )}
+                <div className="space-y-2.5 min-w-0">
+                  <div>
+                    <h2 className="type-h3 font-bold text-[var(--color-fg)]">{founder.name}</h2>
+                    {founder.role.trim().length > 0 && (
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] mt-0.5">
+                        {founder.role}
+                      </p>
+                    )}
+                  </div>
+                  {founder.shortBio.trim().length > 0 && (
+                    <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                      {founder.shortBio}
+                    </p>
+                  )}
+                  {founder.background.trim().length > 0 && (
+                    <p className="text-xs text-[var(--color-fg-subtle)] leading-relaxed max-w-[65ch]">
+                      {founder.background}
+                    </p>
+                  )}
+                  {founder.vision.trim().length > 0 && (
+                    <p className="text-xs text-[var(--color-fg-muted)] italic max-w-[65ch]">
+                      &ldquo;{founder.vision}&rdquo;
+                    </p>
+                  )}
+                  {founderLinks.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {founderLinks.map((item) => (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1 text-xs font-medium text-[var(--color-accent-text)] hover:border-[var(--color-accent)]"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </ModuleCard>
+          </div>
+        )}
 
         <div className="mb-14">
           <ModuleCard code="Company Overview">
@@ -107,6 +210,10 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-4">
+          <ButtonLink to="/#capabilities" variant="secondary">
+            <Compass className="h-4 w-4" />
+            Explore 10-Domain Expertise
+          </ButtonLink>
           <ButtonLink to="/work" variant="secondary">
             Explore Our Work
           </ButtonLink>

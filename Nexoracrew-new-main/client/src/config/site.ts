@@ -43,6 +43,42 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface EngineeringPillar {
+  code: '01' | '02' | '03';
+  id: 'design' | 'engineer' | 'deploy';
+  title: 'DESIGN' | 'ENGINEER' | 'DEPLOY';
+  headline: string;
+  objective: string;
+  whatHappens: string;
+  capabilities: string[];
+  technologies: string[];
+  deliverables: string[];
+  serviceSlugs: string[];
+}
+
+export interface FounderProfile {
+  name: string;
+  role: string;
+  portraitUrl: string;
+  shortBio: string;
+  background: string;
+  vision: string;
+  links: {
+    linkedin: string;
+    github: string;
+    x: string;
+  };
+}
+
+export const WHATSAPP_DEFAULT_MESSAGE = "Hi INSYRAA team, I'd like to discuss a project with you.";
+
+/** Builds a safe WhatsApp deep-link with prefilled enquiry copy, or null when unconfigured. */
+export function getWhatsappHref(rawNumber: string): string | null {
+  const digits = rawNumber.replace(/[^\d]/g, '');
+  if (!digits) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
+}
+
 const DEFAULT_SITE_URL = import.meta.env.VITE_SITE_URL || 'https://insyraa.example.com';
 
 export const SITE_CONFIG = {
@@ -51,6 +87,7 @@ export const SITE_CONFIG = {
     bodyName: 'INSYRAA',
     primaryHeadline: "WE ENGINEER WHAT'S NEXT.",
     alternateHeadline: 'WHERE IDEAS MEET INNOVATION.',
+    supportingMessage: 'Where ideas meet engineering. Where technology becomes useful.',
     positioning:
       'An independent technology company building intelligent software, AI-powered products and scalable digital systems.',
     // [PLACEHOLDER] Set statusLine only once team confirms availability (e.g., "Accepting new projects")
@@ -81,14 +118,103 @@ export const SITE_CONFIG = {
   },
   studioIntro: {
     whatWeDo:
-      'INSYRAA designs, engineers, and ships full-stack web applications, AI-powered product workflows, cohesive interface systems, and resilient cloud deployments.',
+      'INSYRAA understands business and technical bottlenecks first, then designs system architectures, engineers full-stack software and AI products, integrates third-party workflows, and ships through production deployment.',
     whoWeHelp:
-      'Product-led startups, growing businesses, and organizations seeking reliable modern software engineering without bloated agency overhead.',
+      'Startup founders, early-stage startups, growing businesses, established organizations, entrepreneurs launching new products, and teams modernizing legacy software systems.',
     problemsWeSolve:
       'Replacing manual bottlenecks, fragmented tools, brittle APIs, and dated digital experiences with clean, maintainable, scalable architectures.',
     whyDifferent:
       'Every product combines strict full-stack TypeScript discipline, shared schema validation, practical AI integration, and measurable accessibility and performance standards.',
   },
+  // [PLACEHOLDER] Populate verified founder identity, portrait, and links when approved; hidden while empty
+  founder: {
+    name: '',
+    role: '',
+    portraitUrl: '',
+    shortBio: '',
+    background: '',
+    vision: '',
+    links: {
+      linkedin: '',
+      github: '',
+      x: '',
+    },
+  } satisfies FounderProfile,
+  pillars: [
+    {
+      code: '01',
+      id: 'design',
+      title: 'DESIGN',
+      headline: 'Understand the problem and architect the system before writing production code.',
+      objective: 'De-risk product scope, user journeys, and technical feasibility up front.',
+      whatHappens:
+        'We dissect business goals, map user workflows, validate database and API boundaries, and build accessible interface systems.',
+      capabilities: [
+        'Product discovery & business requirement analysis',
+        'Software architecture & system design',
+        'Database schema & API contract planning',
+        'UI/UX design, user journeys & visual identity',
+      ],
+      technologies: ['Figma', 'TypeScript Schemas', 'Zod 4', 'Tailwind Design Tokens'],
+      deliverables: [
+        'Scoped requirement & feasibility brief',
+        'Data model & API contract blueprint',
+        'Interactive UI architecture & design system',
+      ],
+      serviceSlugs: ['product-ui-ux-design', 'branding-identity', 'corporate-printing'],
+    },
+    {
+      code: '02',
+      id: 'engineer',
+      title: 'ENGINEER',
+      headline: 'Turn validated architecture into tested, secure full-stack software.',
+      objective: 'Build maintainable interfaces, APIs, data stores, and grounded AI workflows.',
+      whatHappens:
+        'Engineers assemble frontend modules, Express APIs, database indexes, AI automation pipelines, and automated verification suites.',
+      capabilities: [
+        'Web & cross-platform mobile application engineering',
+        'Backend services, REST/GraphQL APIs & database modeling',
+        'Server-proxied AI integrations & workflow automation',
+        'System integrations & automated quality assurance',
+      ],
+      technologies: [
+        'React 19',
+        'Node.js & Express 5',
+        'MongoDB & PostgreSQL',
+        'Google Gemini',
+        'Playwright & Vitest',
+      ],
+      deliverables: [
+        'Full-stack TypeScript web & API codebase',
+        'Validated database models & auth/RBAC controls',
+        'Automated unit, API & E2E test suites',
+      ],
+      serviceSlugs: ['web-mobile-development', 'ai-automation', 'network-infrastructure'],
+    },
+    {
+      code: '03',
+      id: 'deploy',
+      title: 'DEPLOY',
+      headline: 'Harden, optimize, and ship the complete system into production.',
+      objective:
+        'Ensure reliable cloud delivery, security posture, search discoverability, and maintainability.',
+      whatHappens:
+        'We configure hosting, CI/CD verification, domain/SSL routing, security headers, Lighthouse performance tuning, and operational monitoring.',
+      capabilities: [
+        'Cloud deployment & hosting configuration',
+        'CI/CD verification & production environment setup',
+        'Domain, SSL, security hardening & rate limiting',
+        'Performance optimization, technical SEO & maintenance',
+      ],
+      technologies: ['Vercel', 'Cloudflare', 'Helmet CSP', 'Lighthouse', 'MongoDB Atlas'],
+      deliverables: [
+        'Hardened production deployment & SSL routing',
+        'Verified Core Web Vitals & technical SEO assets',
+        'Operational handover & monitoring readiness',
+      ],
+      serviceSlugs: ['cloud-hosting', 'seo-growth', 'network-infrastructure'],
+    },
+  ] satisfies EngineeringPillar[],
   services: [
     {
       slug: 'web-mobile-development',

@@ -247,6 +247,9 @@ export const HomeBelowFold: React.FC = () => {
   const lastProcessBucketRef = useRef<number>(-1);
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+  const [activePillarId, setActivePillarId] = useState<'all' | 'design' | 'engineer' | 'deploy'>(
+    'all'
+  );
   const [openFaqSlug, setOpenFaqSlug] = useState<string>(SITE_CONFIG.faqs[0]?.slug ?? '');
   const shouldReduceMotion = useReducedMotion();
 
@@ -379,6 +382,10 @@ export const HomeBelowFold: React.FC = () => {
   }, [shouldReduceMotion, isStageLocked]);
 
   const activeProject = SITE_CONFIG.projects[activeProjectIdx] ?? SITE_CONFIG.projects[0];
+  const activePillar =
+    activePillarId === 'all'
+      ? null
+      : (SITE_CONFIG.pillars.find((p) => p.id === activePillarId) ?? null);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -409,43 +416,106 @@ export const HomeBelowFold: React.FC = () => {
           <div data-scroll-stage>
             <SectionWrapper
               id="services"
-              eyebrow="Core Services"
-              title="Eight focused capabilities from interface to infrastructure."
-              subtitle="Each module operates cleanly on its own or integrates into a complete production build."
+              eyebrow="Three Engineering Pillars"
+              title="Design, engineer, and deploy as one lifecycle."
+              subtitle="Our work flows across three core engineering pillars—supported by eight modular service capabilities."
               className="section-band-surface"
               showTopConnector
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {SITE_CONFIG.services.map((service, idx) => (
-                  <Reveal key={service.slug} variant="scale" delayMs={idx * 50}>
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-                    >
-                      <ModuleCard
-                        variant="secondary"
-                        code={service.code}
-                        status={service.status}
-                        statusTone={service.status === 'LIVE' ? 'live' : 'active'}
-                        interactive
-                        className="h-full flex flex-col justify-between"
+              {/* Three Main Engineering Pillars */}
+              <div className="mb-8 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {SITE_CONFIG.pillars.map((pillar) => {
+                    const isSelected = activePillarId === pillar.id;
+                    return (
+                      <button
+                        key={pillar.id}
+                        type="button"
+                        onClick={() =>
+                          setActivePillarId((prev) => (prev === pillar.id ? 'all' : pillar.id))
+                        }
+                        aria-pressed={isSelected}
+                        className={`text-left rounded-2xl border p-5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] ${
+                          isSelected
+                            ? 'border-[var(--color-accent)] bg-[var(--color-badge-active-bg)]'
+                            : 'border-[var(--color-border)] bg-[var(--color-bg)] hover:border-[var(--color-border-strong)]'
+                        }`}
                       >
-                        <div>
-                          <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
-                            {service.title}
-                          </h3>
-                          <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-                            {service.tagline}
-                          </p>
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="font-mono text-xs font-semibold text-[var(--color-accent-text)]">
+                            PILLAR {pillar.code}
+                          </span>
+                          <StatusPill label={pillar.title} tone={isSelected ? 'live' : 'neutral'} />
                         </div>
-                        <div className="mt-6 flex items-center justify-between border-t border-[var(--color-divider)] pt-3 text-xs font-semibold text-[var(--color-accent-text)]">
-                          <span>Inspect module</span>
-                          <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                        </div>
-                      </ModuleCard>
-                    </Link>
-                  </Reveal>
-                ))}
+                        <p className="text-sm font-bold text-[var(--color-fg)] leading-snug">
+                          {pillar.headline}
+                        </p>
+                        <p className="mt-1.5 text-xs text-[var(--color-fg-muted)]">
+                          {pillar.objective}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activePillar && (
+                  <div className="rounded-xl border border-[var(--color-accent)]/40 bg-[var(--color-bg)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
+                        Pillar {activePillar.code} — {activePillar.title}
+                      </p>
+                      <p className="text-sm text-[var(--color-fg-muted)] mt-1">
+                        {activePillar.whatHappens}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActivePillarId('all')}
+                      className="min-h-[40px] shrink-0 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-fg)] hover:border-[var(--color-accent)] cursor-pointer"
+                    >
+                      Show All 8 Modules
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {SITE_CONFIG.services.map((service, idx) => {
+                  const highlighted =
+                    !activePillar || activePillar.serviceSlugs.includes(service.slug);
+                  return (
+                    <Reveal key={service.slug} variant="scale" delayMs={idx * 50}>
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className={`block h-full rounded-xl transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
+                          highlighted ? 'opacity-100' : 'opacity-45 hover:opacity-90'
+                        }`}
+                      >
+                        <ModuleCard
+                          variant="secondary"
+                          code={service.code}
+                          status={service.status}
+                          statusTone={service.status === 'LIVE' ? 'live' : 'active'}
+                          interactive
+                          className="h-full flex flex-col justify-between"
+                        >
+                          <div>
+                            <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
+                              {service.title}
+                            </h3>
+                            <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
+                              {service.tagline}
+                            </p>
+                          </div>
+                          <div className="mt-6 flex items-center justify-between border-t border-[var(--color-divider)] pt-3 text-xs font-semibold text-[var(--color-accent-text)]">
+                            <span>Inspect module</span>
+                            <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                          </div>
+                        </ModuleCard>
+                      </Link>
+                    </Reveal>
+                  );
+                })}
               </div>
               <div className="mt-8 flex justify-end">
                 <ButtonLink to="/services" variant="secondary" size="md">

@@ -340,5 +340,17 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await expect(page.locator('h1')).toBeVisible();
+
+    // Verify Services three-pillar pipeline tabs & About page sections cleanly
+    await page.goto('/services');
+    await expect(page.getByRole('tab', { name: /PILLAR 01/i })).toBeVisible();
+    await page.getByRole('tab', { name: /PILLAR 02/i }).click();
+    await expect(page.getByText('Expected Deliverables')).toBeVisible();
+    await expect(page.getByRole('link', { name: /MOD-02: AI Automation/i })).toBeVisible();
+
+    await page.goto('/about');
+    await expect(page.getByRole('heading', { name: /Why INSYRAA Exists/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Core Areas of Focus/i })).toBeVisible();
+    await expect(page.getByText('Founder Profile')).toHaveCount(0);
   });
 });

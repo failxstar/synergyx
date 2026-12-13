@@ -17,7 +17,7 @@ import {
   formatZodFieldErrors,
   TIMELINES,
 } from '@synergyx/shared';
-import { SITE_CONFIG } from '@/config/site';
+import { getWhatsappHref, SITE_CONFIG } from '@/config/site';
 import { GuidedScopeWizard } from '@/components/contact/GuidedScopeWizard';
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';
@@ -76,7 +76,7 @@ export const ContactPage: React.FC = () => {
     }
   };
 
-  const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
+  const whatsappHref = getWhatsappHref(SITE_CONFIG.contact.whatsappNumber);
 
   const focusFirstError = (errors: Record<string, string>) => {
     const firstKey = Object.keys(errors)[0];
@@ -200,9 +200,9 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                {cleanWhatsapp && (
+                {whatsappHref && (
                   <a
-                    href={`https://wa.me/${cleanWhatsapp}`}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-badge-live-bd)] bg-[var(--color-badge-live-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--color-badge-live-fg)] hover:opacity-90"

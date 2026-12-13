@@ -10,9 +10,10 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
+  { label: 'Expertise', to: '/#capabilities' },
   { label: 'Process', to: '/process' },
-  { label: 'Tools', to: '/tools' },
   { label: 'About', to: '/about' },
+  { label: 'Tools', to: '/tools' },
   { label: 'FAQ', to: '/faq' },
 ];
 
@@ -47,7 +48,12 @@ export const Navbar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const isNavItemActive = (to: string, routerActive: boolean) => {
+    if (to === '/#capabilities') return pathname === '/' && hash === '#capabilities';
+    if (to === '/') return pathname === '/' && hash !== '#capabilities';
+    return routerActive;
+  };
   const wrapperRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
@@ -165,7 +171,7 @@ export const Navbar: React.FC = () => {
               className={({ isActive }) =>
                 cn(
                   'rounded-lg px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
-                  isActive
+                  isNavItemActive(item.to, isActive)
                     ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
                     : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-surface-elevated)]'
                 )
@@ -266,7 +272,7 @@ export const Navbar: React.FC = () => {
                 className={({ isActive }) =>
                   cn(
                     'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
-                    isActive
+                    isNavItemActive(item.to, isActive)
                       ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
                       : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
                   )
