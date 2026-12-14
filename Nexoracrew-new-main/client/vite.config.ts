@@ -78,7 +78,7 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
       '',
       '## Key Facts',
       '- Company: INSYRAA',
-      '- Founded: 25 Sep 2025',
+      '- Founded: October 2026',
       '- Contact Email: insyraatech@gmail.com',
       '- Contact Phone: +91 96267 35840',
       '- Process: Discover -> Strategise -> Design -> Engineer -> Launch & Evolve',

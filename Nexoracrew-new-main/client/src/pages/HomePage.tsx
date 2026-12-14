@@ -62,7 +62,7 @@ export const HomePage: React.FC = () => {
     url: SITE_CONFIG.brand.siteUrl,
     email: SITE_CONFIG.contact.email,
     telephone: SITE_CONFIG.contact.phone,
-    foundingDate: '2025-09-25',
+    foundingDate: SITE_CONFIG.origin.foundedIso,
   };
 
   return (

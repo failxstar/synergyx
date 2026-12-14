@@ -96,7 +96,8 @@ export const SITE_CONFIG = {
     siteUrl: DEFAULT_SITE_URL,
   },
   origin: {
-    founded: '25 Sep 2025',
+    founded: 'October 2026',
+    foundedIso: '2026-10',
     companyType: 'Independent Technology Company',
     // [PLACEHOLDER] Supply registered legal entity name & registration ID if/when applicable
     legalEntityPlaceholder: '[PLACEHOLDER: Confirm registered legal entity details]',

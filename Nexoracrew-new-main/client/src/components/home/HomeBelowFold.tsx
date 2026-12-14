@@ -470,9 +470,9 @@ export const HomeBelowFold: React.FC = () => {
                           status={service.status}
                           statusTone={service.status === 'LIVE' ? 'live' : 'active'}
                           interactive
-                          className="h-full flex flex-col justify-between"
+                          className="h-full"
                         >
-                          <div>
+                          <div className="mb-6">
                             <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
                               {service.title}
                             </h3>
@@ -480,7 +480,7 @@ export const HomeBelowFold: React.FC = () => {
                               {service.tagline}
                             </p>
                           </div>
-                          <div className="mt-6 flex items-center justify-between border-t border-[var(--color-divider)] pt-3 text-xs font-semibold text-[var(--color-accent-text)]">
+                          <div className="mt-auto flex items-center justify-between border-t border-[var(--color-divider)] pt-3 text-xs font-semibold text-[var(--color-accent-text)]">
                             <span>Inspect module</span>
                             <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                           </div>

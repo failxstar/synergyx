@@ -18,6 +18,7 @@ const EXPECTED_SKILLS = [
   'technical-expertise',
   'accessibility-audit',
   'seo-optimization',
+  'ai-token-optimization',
   'regression-testing',
 ];
 

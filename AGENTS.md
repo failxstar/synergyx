@@ -41,6 +41,7 @@ Application monorepo root: `d:/Nexoracrew-new-main/Nexoracrew-new-main/` (npm wo
 | `technical-expertise` | Updating service modules, capability summaries, engineering principles, build stages, tech stack lists, or AI knowledge grounding. |
 | `accessibility-audit` | Auditing or modifying WCAG 2.2 AA semantics, keyboard navigation, focus traps/outlines, form errors, contrast, or reduced-motion rules. |
 | `seo-optimization` | Managing route `<head>` metadata, canonical URLs, Open Graph tags, JSON-LD schemas, `sitemap.xml`, `robots.txt`, or `llms.txt`. |
+| `ai-token-optimization` | Writing or tuning AI assistant prompts (`CURATED_STUDIO_KNOWLEDGE`, `server/src/routes/ai.ts`): concise factual answers (max 3 sentences or 4 bullets, 1 question/turn, compact JSON brief, 1-sentence `/contact` fallback). |
 | `regression-testing` | Running the ordered verification pipeline (typecheck, lint, unit/API tests, builds, Playwright E2E, responsive/console checks, Lighthouse). |
 
 ---
