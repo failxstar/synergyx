@@ -103,7 +103,7 @@ export const SITE_CONFIG = {
     responseExpectationPlaceholder: '[PLACEHOLDER: Confirm expected enquiry response window]',
   },
   contact: {
-    email: 'sivag20060525@gmail.com',
+    email: 'insyraatech@gmail.com',
     phone: '7092104410',
     phoneHref: 'tel:+917092104410',
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
@@ -603,7 +603,7 @@ export const SITE_CONFIG = {
       category: 'Services & Scoping',
       question: 'How can teams reach INSYRAA directly?',
       answer:
-        'Submit a brief or Guided Scope Wizard entry on /contact, email sivag20060525@gmail.com, or call 7092104410. Submissions are saved safely to MongoDB before email notifications dispatch.',
+        'Submit a brief or Guided Scope Wizard entry on /contact, email insyraatech@gmail.com, or call 7092104410. Submissions are saved safely to MongoDB before email notifications dispatch.',
     },
   ] satisfies FaqItem[],
 } as const;

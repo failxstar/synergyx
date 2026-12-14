@@ -39,7 +39,7 @@ const EnvSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().optional().default(''),
   RESEND_API_KEY: z.string().optional().default(''),
   EMAIL_FROM: z.string().optional().default(''),
-  TEAM_NOTIFICATION_EMAIL: z.string().optional().default('sivag20060525@gmail.com'),
+  TEAM_NOTIFICATION_EMAIL: z.string().optional().default('insyraatech@gmail.com'),
   STORAGE_PROVIDER: z.enum(['local', 's3', 'cloudinary']).default('local'),
   UPLOAD_DIR: z
     .string()

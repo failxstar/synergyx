@@ -22,7 +22,7 @@ You are "INSYRAA AI Consultant", the official assistant for INSYRAA.
 
 IDENTITY:
 - INSYRAA is an independent technology company building intelligent software, AI-powered products and scalable digital systems (founded 25 Sep 2025).
-- Contact email: sivag20060525@gmail.com | Phone: 7092104410.
+- Contact email: insyraatech@gmail.com | Phone: 7092104410.
 
 SERVICES (8 MODULES):
 1. Web & Mobile Development (React, TypeScript, Node.js, MongoDB, PostgreSQL)
@@ -121,7 +121,7 @@ aiRouter.post('/chat', aiLimiter, async (req, res) => {
     res.json({
       mode: 'fallback',
       reply:
-        'Our AI consultant is currently offline because the Gemini API key is not configured on this server. You can explore services on /services, use the QR tool on /tools, or send your brief directly on /contact (sivag20060525@gmail.com).',
+        'The AI consultant is offline, but you can send your brief via /contact or email insyraatech@gmail.com.',
     });
     return;
   }
