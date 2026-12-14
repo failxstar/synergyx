@@ -268,13 +268,13 @@ export const HeroSection: React.FC = () => {
                 </span>
               </span>
               <span className="block overflow-hidden">
-                <span className="block hero-line-mask stagger-3 sx-stair-indent mt-1.5 text-[var(--color-accent-text)]">
+                <span className="block hero-line-mask stagger-3 mt-1.5 text-[var(--color-accent-text)]">
                   deserves a smarter solution.
                 </span>
               </span>
             </h1>
 
-            <div className="sx-stair-indent">
+            <div>
               <p className="mt-3 font-display text-sm sm:text-base font-bold tracking-[0.06em] uppercase text-[var(--color-fg)] hero-reveal stagger-3">
                 &mdash; {SITE_CONFIG.brand.displayName}
               </p>
