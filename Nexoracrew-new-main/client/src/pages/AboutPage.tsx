@@ -93,6 +93,24 @@ export const AboutPage: React.FC = () => {
           </ModuleCard>
         </div>
 
+        <section id="team" aria-labelledby="team-heading" className="mb-14 scroll-mt-28">
+          <div className="mb-6">
+            <h2 id="team-heading" className="type-h2 font-bold text-[var(--color-fg)]">
+              Team
+            </h2>
+            <p className="mt-3 max-w-[65ch] text-sm md:text-base text-[var(--color-fg-muted)]">
+              The people behind INSYRAA.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SITE_CONFIG.team.map((member) => (
+              <ModuleCard key={member.name} variant="secondary">
+                <h3 className="type-h3 font-bold text-[var(--color-fg)]">{member.name}</h3>
+              </ModuleCard>
+            ))}
+          </div>
+        </section>
+
         {/* Core Areas of Focus */}
         <div className="mb-14">
           <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">Core Areas of Focus</h2>

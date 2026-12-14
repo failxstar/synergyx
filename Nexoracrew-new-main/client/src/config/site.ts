@@ -70,6 +70,10 @@ export interface FounderProfile {
   };
 }
 
+export interface TeamMemberProfile {
+  name: string;
+}
+
 export const WHATSAPP_DEFAULT_MESSAGE = "Hi INSYRAA team, I'd like to discuss a project with you.";
 
 /** Builds a safe WhatsApp deep-link with prefilled enquiry copy, or null when unconfigured. */
@@ -142,6 +146,17 @@ export const SITE_CONFIG = {
       x: '',
     },
   } satisfies FounderProfile,
+  team: [
+    { name: 'Nishanth P N' },
+    { name: 'Sivaganesh L' },
+    { name: 'Sanjay S M' },
+    { name: 'Ravikumar S' },
+    { name: 'Simson Gilbert D' },
+    { name: 'Vinoth S' },
+    { name: 'Sharugesh T' },
+    { name: 'Shahina Anjum' },
+    { name: 'Bhanu' },
+  ] satisfies TeamMemberProfile[],
   pillars: [
     {
       code: '01',
