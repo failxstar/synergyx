@@ -7,7 +7,6 @@ import {
   Check,
   Compass,
   Copy,
-  Cpu,
   HelpCircle,
   Layers,
   Search,
@@ -16,10 +15,8 @@ import {
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
-import { TECHNICAL_EXPERTISE_LAYERS } from '@/config/technicalExpertise';
 
-type SearchGroup =
-  'Actions' | 'Navigation' | 'Services' | 'Case Studies' | 'Technical Topics' | 'FAQ';
+type SearchGroup = 'Actions' | 'Navigation' | 'Services' | 'Case Studies' | 'FAQ';
 
 interface PaletteAction {
   id: string;
@@ -35,14 +32,7 @@ interface CommandPaletteProps {
   onClose: () => void;
 }
 
-const GROUP_ORDER: SearchGroup[] = [
-  'Actions',
-  'Navigation',
-  'Services',
-  'Case Studies',
-  'Technical Topics',
-  'FAQ',
-];
+const GROUP_ORDER: SearchGroup[] = ['Actions', 'Navigation', 'Services', 'Case Studies', 'FAQ'];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
   const navigate = useNavigate();
@@ -90,14 +80,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         subtitle: 'INSYRAA case studies and engineering architecture breakdowns',
         keywords: 'work portfolio case studies projects systems',
         run: go('/work'),
-      },
-      {
-        id: 'nav-expertise',
-        group: 'Navigation',
-        label: 'Full-Stack Technical Explorer',
-        subtitle: 'Interactive 10-layer engineering stack & architecture diagram',
-        keywords: 'technical expertise explorer stack architecture frontend backend database',
-        run: go('/expertise'),
       },
       {
         id: 'nav-process',
@@ -159,44 +141,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       run: go(`/work/${p.slug}`),
     }));
 
-    const layerActions: PaletteAction[] = TECHNICAL_EXPERTISE_LAYERS.map((layer) => ({
-      id: `tech-layer-${layer.id}`,
-      group: 'Technical Topics',
-      label: `${layer.letter}. ${layer.title}`,
-      subtitle: layer.overview,
-      keywords: `${layer.title} ${layer.subtopics.join(' ')} ${layer.practicalApplications.join(' ')}`,
-      run: () => {
-        onClose();
-        navigate(`/expertise?layer=${encodeURIComponent(layer.id)}`);
-        window.dispatchEvent(
-          new CustomEvent('insyraa:select-tech-layer', {
-            detail: { layerId: layer.id, topic: '' },
-          })
-        );
-      },
-    }));
-
-    const subtopicActions: PaletteAction[] = TECHNICAL_EXPERTISE_LAYERS.flatMap((layer) =>
-      layer.subtopics.map((topic) => ({
-        id: `tech-topic-${layer.id}-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-        group: 'Technical Topics',
-        label: topic,
-        subtitle: `${layer.title} (${layer.capabilityLevel})`,
-        keywords: `${topic} ${layer.title} ${layer.shortTitle}`,
-        run: () => {
-          onClose();
-          navigate(
-            `/expertise?layer=${encodeURIComponent(layer.id)}&topic=${encodeURIComponent(topic)}`
-          );
-          window.dispatchEvent(
-            new CustomEvent('insyraa:select-tech-layer', {
-              detail: { layerId: layer.id, topic },
-            })
-          );
-        },
-      }))
-    );
-
     const faqActions: PaletteAction[] = SITE_CONFIG.faqs.map((faq) => ({
       id: `faq-${faq.slug}`,
       group: 'FAQ',
@@ -240,22 +184,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       },
     ];
 
-    return [
-      ...quickActions,
-      ...navActions,
-      ...serviceActions,
-      ...workActions,
-      ...layerActions,
-      ...subtopicActions,
-      ...faqActions,
-    ];
+    return [...quickActions, ...navActions, ...serviceActions, ...workActions, ...faqActions];
   }, [navigate, onClose]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      // Without a query, show curated high-signal entries first (skip 130+ granular subtopics until typing)
-      return actions.filter((item) => !item.id.startsWith('tech-topic-'));
+      return actions;
     }
 
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -359,7 +294,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     if (item.id === 'nav-tools') return <Wrench className={cls} />;
     if (item.group === 'Case Studies') return <Briefcase className={cls} />;
     if (item.group === 'Services') return <Layers className={cls} />;
-    if (item.group === 'Technical Topics') return <Cpu className={cls} />;
     if (item.group === 'FAQ' || item.id === 'nav-faq') return <HelpCircle className={cls} />;
     return <Compass className={cls} />;
   };
@@ -370,7 +304,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       style={{ backgroundColor: 'var(--color-backdrop)' }}
       role="dialog"
       aria-modal="true"
-      aria-label="Global site and technical search"
+      aria-label="Global site search"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -387,7 +321,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search pages, services, projects, or technical topics (e.g. FastAPI, RAG)..."
+            placeholder="Search pages, services, projects, or FAQs..."
             aria-label="Search quick navigation commands and technical topics"
             className="flex-1 min-h-[36px] bg-transparent text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
           />

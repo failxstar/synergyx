@@ -22,7 +22,6 @@ test.describe('INSYRAA E2E Regression Suite', () => {
       '/work/ai-discovery-brief-engine',
       '/work/enquiry-admin-operations',
       '/work/browser-local-qr-studio',
-      '/expertise',
       '/process',
       '/about',
       '/tools',
@@ -54,6 +53,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
       '/careers',
       '/careers/developer-intern',
       '/community',
+      '/expertise',
     ]) {
       await page.goto(retiredRoute);
       await expect(page.getByText('This page does not exist.')).toBeVisible();
@@ -74,35 +74,14 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.locator('header a[href="/team"]')).toHaveCount(0);
     await expect(page.locator('header a[href="/careers"]')).toHaveCount(0);
     await expect(page.locator('header a[href="/community"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/expertise"]')).toHaveCount(0);
     await expect(page.locator('footer a[href="/estimator"]')).toHaveCount(0);
+    await expect(page.locator('footer a[href="/expertise"]')).toHaveCount(0);
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Full-Stack Technical Explorer filters topics and switches architectural layers', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/');
-    await expect(page.locator('#capabilities')).toHaveCount(0);
-
-    await page.goto('/expertise');
-
-    await expect(page.getByText('INSYRAA CORE', { exact: true })).toBeVisible();
-    const explorerSearch = page.getByLabel(/Filter technical expertise topics/i);
-    await explorerSearch.fill('FastAPI');
-    await expect(page.getByText('Backend Engineering', { exact: true })).toBeVisible();
-    await expect(page.getByText('FastAPI', { exact: true })).toBeVisible();
-
-    await page.getByLabel(/Clear technical topic filter/i).click();
-    await page.getByRole('tab', { name: /AI Engineering/i }).click();
-    await expect(page.getByText('Retrieval-Augmented Generation')).toBeVisible();
-    await expect(page.getByText('Engineering Problems Solved')).toBeVisible();
-    await expect(page.getByText('Verified INSYRAA Systems Using This Domain')).toBeVisible();
-    await expect(page.locator('main a[href="/work/ai-discovery-brief-engine"]')).toBeVisible();
-  });
-
-  test('Global Search supports Ctrl+K, searches technical topics and projects, and navigates cleanly', async ({
+  test('Global Search supports Ctrl+K, searches services and projects, and navigates cleanly', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -115,13 +94,12 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(searchInput).toBeVisible();
     await expect(searchInput).toBeFocused();
 
-    await searchInput.fill('PostgreSQL');
-    await expect(page.getByText('Database Engineering (Production Core)')).toBeVisible();
-    await page.getByRole('button', { name: /PostgreSQL/i }).first().click();
+    await searchInput.fill('AI Automation');
+    await expect(page.getByText('MOD-02 — Grounded conversational assistants')).toBeVisible();
+    await page.getByRole('button', { name: /AI Automation & Assistants/i }).click();
 
-    await expect(page).toHaveURL(/\/expertise\?layer=database/);
-    await expect(page.getByText('Database Engineering', { exact: true })).toBeVisible();
-    await expect(page.getByText('INSYRAA CORE', { exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/services\/ai-automation$/);
+    await expect(page.locator('h1')).toContainText('AI Automation & Assistants');
 
     // Re-open via search icon button and navigate to a replaced INSYRAA project case study
     await page.getByRole('button', { name: /Open quick navigation command palette/i }).click();

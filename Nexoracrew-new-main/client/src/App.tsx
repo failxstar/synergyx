@@ -14,9 +14,6 @@ const WorkPage = lazy(() => import('@/pages/WorkPage').then((m) => ({ default: m
 const WorkDetailPage = lazy(() =>
   import('@/pages/WorkDetailPage').then((m) => ({ default: m.WorkDetailPage }))
 );
-const ExpertisePage = lazy(() =>
-  import('@/pages/ExpertisePage').then((m) => ({ default: m.ExpertisePage }))
-);
 const ProcessPage = lazy(() =>
   import('@/pages/ProcessPage').then((m) => ({ default: m.ProcessPage }))
 );
@@ -93,7 +90,6 @@ export const App: React.FC = () => {
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/work/:slug" element={<WorkDetailPage />} />
-              <Route path="/expertise" element={<ExpertisePage />} />
               <Route path="/process" element={<ProcessPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/tools" element={<ToolsPage />} />

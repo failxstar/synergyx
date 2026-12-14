@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, CheckCircle2, Compass, Cpu, ShieldCheck } from 'lucide-react';
+import { Calendar, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -210,9 +210,8 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <ButtonLink to="/expertise" variant="secondary">
-            <Compass className="h-4 w-4" />
-            Explore 10-Domain Expertise
+          <ButtonLink to="/services" variant="secondary">
+            Explore Services
           </ButtonLink>
           <ButtonLink to="/work" variant="secondary">
             Explore Our Work

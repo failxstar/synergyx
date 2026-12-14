@@ -234,8 +234,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       <span className="sr-only">
-        Interactive architectural node core expanding across the INSYRAA opening story scenes into
-        ten connected engineering domains.
+        Interactive architectural node core expanding across the INSYRAA opening story scenes.
       </span>
 
       {/* CHAPTER 1: STICKY HERO COMPOSITION */}
@@ -319,13 +318,13 @@ export const HeroSection: React.FC = () => {
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-[var(--color-fg)]">10 Architecture Domains</dt>
+                <dt className="font-semibold text-[var(--color-fg)]">Three Engineering Pillars</dt>
                 <dd className="text-[var(--color-fg-subtle)] mt-0.5">
                   <Link
-                    to="/expertise"
+                    to="/services"
                     className="hover:text-[var(--color-accent-text)] hover:underline"
                   >
-                    Full-Stack Matrix (/expertise)
+                    Design, Engineer &amp; Deploy
                   </Link>
                 </dd>
               </div>
@@ -419,8 +418,8 @@ export const HeroSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    <ButtonLink to="/expertise" variant="primary" size="sm">
-                      Inspect 10-Domain Network
+                    <ButtonLink to="/services" variant="primary" size="sm">
+                      Explore Services
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </ButtonLink>
                     <ButtonLink to="/about" variant="secondary" size="sm">

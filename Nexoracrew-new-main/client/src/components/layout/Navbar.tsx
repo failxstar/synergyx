@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
-  { label: 'Expertise', to: '/expertise' },
   { label: 'Process', to: '/process' },
   { label: 'About', to: '/about' },
   { label: 'Tools', to: '/tools' },

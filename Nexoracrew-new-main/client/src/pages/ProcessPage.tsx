@@ -93,16 +93,17 @@ export const ProcessPage: React.FC = () => {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <h2 className="type-h3 font-bold text-[var(--color-fg)]">
-                Explore our full-stack technical capabilities
+                Explore our modular service capabilities
               </h2>
               <p className="text-sm text-[var(--color-fg-muted)] mt-1 max-w-[60ch]">
-                Inspect all 10 engineering layers—from React &amp; TypeScript interfaces to Node.js
-                APIs, database modeling, cloud pipelines, and AI orchestration.
+                Review all eight capabilities across our Design, Engineering, and Deployment
+                pillars—from React &amp; TypeScript interfaces to APIs, cloud pipelines, and AI
+                orchestration.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink to="/expertise" variant="secondary">
-                <Layers className="h-4 w-4" /> Technical Explorer
+              <ButtonLink to="/services" variant="secondary">
+                <Layers className="h-4 w-4" /> Explore Services
               </ButtonLink>
               <ButtonLink to="/contact" variant="primary">
                 Start a Project

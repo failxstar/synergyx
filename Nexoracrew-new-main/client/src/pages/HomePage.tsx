@@ -13,9 +13,6 @@ function shouldMountBelowFoldImmediately(): boolean {
   if (typeof window === 'undefined') return true;
   if (window.scrollY > 4) return true;
   if (window.location.hash.length > 1) return true;
-  if (window.location.search.includes('layer=') || window.location.search.includes('topic=')) {
-    return true;
-  }
   return false;
 }
 
