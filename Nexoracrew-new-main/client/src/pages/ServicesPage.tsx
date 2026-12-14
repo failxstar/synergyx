@@ -54,7 +54,7 @@ export const ServicesPage: React.FC = () => {
                 statusTone={service.status === 'LIVE' ? 'live' : 'active'}
                 variant="secondary"
                 interactive
-                className="h-full flex flex-col justify-between"
+                className="h-full"
               >
                 <div>
                   <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
@@ -75,7 +75,7 @@ export const ServicesPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="border-t border-[var(--color-divider)] pt-4 flex items-center justify-between">
+                <div className="mt-auto border-t border-[var(--color-divider)] pt-4 flex items-center justify-between">
                   <button
                     type="button"
                     aria-haspopup="dialog"
