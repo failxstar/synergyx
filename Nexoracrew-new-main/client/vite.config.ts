@@ -80,7 +80,7 @@ const seoAssetsPlugin = (siteUrl: string): Plugin => ({
       '- Company: INSYRAA',
       '- Founded: 25 Sep 2025',
       '- Contact Email: insyraatech@gmail.com',
-      '- Contact Phone: 7092104410',
+      '- Contact Phone: +91 96267 35840',
       '- Process: Discover -> Strategise -> Design -> Engineer -> Launch & Evolve',
       '- Browser-Local Utility: QR Code Generator (PNG and SVG export) at /tools',
       '- Project Scoping: Direct Brief & Guided 4-Step Wizard at /contact',

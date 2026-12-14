@@ -8,8 +8,8 @@ All unverified company facts, external portfolio assets, links, and credentials 
 - [ ] **Logo Artwork & Clear-Space Rules**: Currently using `client/public/favicon.svg` and inline `BrandMark`. Supply dedicated INSYRAA vector/PNG wordmarks when ready.
 
 ## 2. Contact Channels, Founder Profile & Social Links (`client/src/config/site.ts`)
-- [ ] **Verify Email & Phone**: Currently `insyraatech@gmail.com` and `7092104410`.
-- [ ] **`VITE_WHATSAPP_NUMBER`**: Set country-code digits (e.g., `917092104410`) to display WhatsApp quick links.
+- [ ] **Verify Email & Phone**: Currently `insyraatech@gmail.com` and `+91 96267 35840`.
+- [ ] **`VITE_WHATSAPP_NUMBER`**: Set country-code digits (e.g., `919626735840`) to display WhatsApp quick links.
 - [ ] **`SITE_CONFIG.contact.socials`**: Populate `github`, `linkedin`, `instagram`, and `x` URLs (hidden automatically while empty).
 - [ ] **`SITE_CONFIG.founder`**: Supply confirmed founder `name`, `role`, WebP/AVIF `portraitUrl`, `shortBio`, `background`, `vision`, and verified links (section stays hidden while `name` is empty).
 

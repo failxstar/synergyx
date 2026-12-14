@@ -72,7 +72,7 @@ Set `RESEND_API_KEY`, `EMAIL_FROM` (verified domain), and `TEAM_NOTIFICATION_EMA
 By default `STORAGE_PROVIDER=local` writes magic-byte-verified files with UUID names into `UPLOAD_DIR`. Set `STORAGE_PROVIDER=cloudinary` along with `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for managed cloud storage.
 
 ### WhatsApp Link
-Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `917092104410`). Leave empty to hide WhatsApp links automatically.
+Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919626735840`). Leave empty to hide WhatsApp links automatically.
 
 ## Deployment (Two Separate Vercel Projects: Client + Server)
 

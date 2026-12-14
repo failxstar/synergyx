@@ -80,6 +80,7 @@ export function getWhatsappHref(rawNumber: string): string | null {
 }
 
 const DEFAULT_SITE_URL = import.meta.env.VITE_SITE_URL || 'https://insyraa.example.com';
+const CONTACT_PHONE = '+91 96267 35840';
 
 export const SITE_CONFIG = {
   brand: {
@@ -104,8 +105,8 @@ export const SITE_CONFIG = {
   },
   contact: {
     email: 'insyraatech@gmail.com',
-    phone: '7092104410',
-    phoneHref: 'tel:+917092104410',
+    phone: CONTACT_PHONE,
+    phoneHref: `tel:${CONTACT_PHONE.replaceAll(' ', '')}`,
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
     turnstileSiteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY || '',
     // [PLACEHOLDER] Populate real social URLs when ready; hidden automatically when empty
@@ -602,8 +603,7 @@ export const SITE_CONFIG = {
       slug: 'how-to-contact-insyraa',
       category: 'Services & Scoping',
       question: 'How can teams reach INSYRAA directly?',
-      answer:
-        'Submit a brief or Guided Scope Wizard entry on /contact, email insyraatech@gmail.com, or call 7092104410. Submissions are saved safely to MongoDB before email notifications dispatch.',
+      answer: `Submit a brief or Guided Scope Wizard entry on /contact, email insyraatech@gmail.com, or call ${CONTACT_PHONE}. Submissions are saved safely to MongoDB before email notifications dispatch.`,
     },
   ] satisfies FaqItem[],
 } as const;
