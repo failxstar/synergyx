@@ -33,12 +33,70 @@ export const ServicesPage: React.FC = () => {
       />
       <SectionWrapper
         eyebrow="Engineering Lifecycle"
-        title="Three pillars. Eight modular capabilities."
+        title="Eight modular capabilities. Three engineering pillars."
         asH1
-        subtitle="INSYRAA delivers complete digital systems across Design, Engineering, and Deployment—or through focused individual service modules."
+        subtitle="Inspect any service module directly, or explore how INSYRAA delivers complete systems across Design, Engineering, and Deployment."
       >
+        <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">
+          All Eight Engineering &amp; Design Modules
+        </h2>
+
+        <div className="mb-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {SITE_CONFIG.services.map((service) => (
+            <div
+              key={service.slug}
+              onClick={() => setSelectedModuleSlug(service.slug)}
+              className="group h-full cursor-pointer"
+            >
+              <ModuleCard
+                code={service.code}
+                status={service.status}
+                statusTone={service.status === 'LIVE' ? 'live' : 'active'}
+                variant="secondary"
+                interactive
+                className="h-full flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mb-4">
+                    {service.tagline}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {service.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-0.5 text-xs text-[var(--color-fg-subtle)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border-t border-[var(--color-divider)] pt-4 flex items-center justify-between">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedModuleSlug(service.slug);
+                    }}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] rounded"
+                  >
+                    Module Details
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </ModuleCard>
+            </div>
+          ))}
+        </div>
+
         {/* Interactive Three-Pillar Pipeline */}
         <div className="mb-14 space-y-5">
+          <h2 className="type-h2 font-bold text-[var(--color-fg)]">Three Engineering Pillars</h2>
           <div
             role="tablist"
             aria-label="INSYRAA three engineering pillars"
@@ -171,63 +229,6 @@ export const ServicesPage: React.FC = () => {
               </div>
             </ModuleCard>
           </div>
-        </div>
-
-        <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">
-          All Eight Engineering &amp; Design Modules
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SITE_CONFIG.services.map((service) => (
-            <div
-              key={service.slug}
-              onClick={() => setSelectedModuleSlug(service.slug)}
-              className="group h-full cursor-pointer"
-            >
-              <ModuleCard
-                code={service.code}
-                status={service.status}
-                statusTone={service.status === 'LIVE' ? 'live' : 'active'}
-                variant="secondary"
-                interactive
-                className="h-full flex flex-col justify-between"
-              >
-                <div>
-                  <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2 group-hover:text-[var(--color-accent-text)] transition-colors">
-                    {service.title}
-                  </h2>
-                  <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mb-4">
-                    {service.tagline}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {service.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-0.5 text-xs text-[var(--color-fg-subtle)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="border-t border-[var(--color-divider)] pt-4 flex items-center justify-between">
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedModuleSlug(service.slug);
-                    }}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] rounded"
-                  >
-                    Module Details
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </ModuleCard>
-            </div>
-          ))}
         </div>
 
         <ModuleCard variant="primary" interactive className="mt-14">
