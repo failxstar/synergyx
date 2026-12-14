@@ -210,7 +210,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <ButtonLink to="/#capabilities" variant="secondary">
+          <ButtonLink to="/expertise" variant="secondary">
             <Compass className="h-4 w-4" />
             Explore 10-Domain Expertise
           </ButtonLink>

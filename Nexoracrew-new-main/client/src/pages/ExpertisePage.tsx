@@ -18,9 +18,9 @@ export const ExpertisePage: React.FC = () => {
       />
       <SectionWrapper
         eyebrow="Engineering Matrix"
-        title="Ten connected engineering domains across the full stack."
+        title="Full-stack technical expertise explorer."
         asH1
-        subtitle="Select any node from the central INSYRAA core—or filter by framework—to inspect capabilities, engineering problems solved, practical applications, and live platform systems."
+        subtitle="Inspect ten connected engineering domains radiating from the central INSYRAA architecture core across UI, backends, data stores, APIs, security, cloud, AI, testing, system design, and product delivery."
       >
         <TechnicalExplorer />
 

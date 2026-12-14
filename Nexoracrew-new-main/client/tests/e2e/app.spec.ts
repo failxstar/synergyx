@@ -84,6 +84,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
+    await expect(page.locator('#capabilities')).toHaveCount(0);
+
+    await page.goto('/expertise');
 
     await expect(page.getByText('INSYRAA CORE', { exact: true })).toBeVisible();
     const explorerSearch = page.getByLabel(/Filter technical expertise topics/i);
@@ -96,9 +99,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText('Retrieval-Augmented Generation')).toBeVisible();
     await expect(page.getByText('Engineering Problems Solved')).toBeVisible();
     await expect(page.getByText('Verified INSYRAA Systems Using This Domain')).toBeVisible();
-    await expect(
-      page.locator('#capabilities a[href="/work/ai-discovery-brief-engine"]')
-    ).toBeVisible();
+    await expect(page.locator('main a[href="/work/ai-discovery-brief-engine"]')).toBeVisible();
   });
 
   test('Global Search supports Ctrl+K, searches technical topics and projects, and navigates cleanly', async ({

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, LazyMotion, MotionConfig, m, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronRight, Code2, ExternalLink, Plus, Terminal } from 'lucide-react';
@@ -12,12 +12,6 @@ import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
 import { getProjectStatusTone } from '@/utils/projectStatus';
 
 const loadMotionFeatures = () => import('@/utils/motionFeatures').then((res) => res.default);
-
-const LazyTechnicalExplorer = lazy(() =>
-  import('@/components/expertise/TechnicalExplorer').then((mod) => ({
-    default: mod.TechnicalExplorer,
-  }))
-);
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -391,34 +385,7 @@ export const HomeBelowFold: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadMotionFeatures}>
         <div ref={containerRef}>
-          {/* 3. ENGINEERING MATRIX — 1-HUB + 10-DOMAIN ECOSYSTEM CENTERPIECE */}
-          <div data-scroll-stage>
-            <SectionWrapper
-              id="capabilities"
-              eyebrow="Engineering Matrix"
-              title="Full-stack technical expertise explorer."
-              subtitle="Inspect ten connected engineering domains radiating from the central INSYRAA architecture core across UI, backends, data stores, APIs, security, cloud, AI, testing, system design, and product delivery."
-              showTopConnector
-            >
-              <Suspense
-                fallback={
-                  <div className="min-h-[420px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-fg-subtle)]">
-                    Loading technical architecture explorer...
-                  </div>
-                }
-              >
-                <LazyTechnicalExplorer />
-              </Suspense>
-              <div className="mt-8 flex justify-end">
-                <ButtonLink to="/expertise" variant="secondary" size="md">
-                  Open Dedicated Expertise View
-                  <ArrowRight className="h-4 w-4" />
-                </ButtonLink>
-              </div>
-            </SectionWrapper>
-          </div>
-
-          {/* 4. CORE SERVICES — SCROLL-SCRUBBED STAGE + CASCADE */}
+          {/* 3. CORE SERVICES — SCROLL-SCRUBBED STAGE + CASCADE */}
           <div data-scroll-stage>
             <SectionWrapper
               id="services"

@@ -320,7 +320,14 @@ export const HeroSection: React.FC = () => {
               </div>
               <div>
                 <dt className="font-semibold text-[var(--color-fg)]">10 Architecture Domains</dt>
-                <dd className="text-[var(--color-fg-subtle)] mt-0.5">Interactive Network Below</dd>
+                <dd className="text-[var(--color-fg-subtle)] mt-0.5">
+                  <Link
+                    to="/expertise"
+                    className="hover:text-[var(--color-accent-text)] hover:underline"
+                  >
+                    Full-Stack Matrix (/expertise)
+                  </Link>
+                </dd>
               </div>
             </dl>
           </div>
@@ -412,7 +419,7 @@ export const HeroSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    <ButtonLink to="/#capabilities" variant="primary" size="sm">
+                    <ButtonLink to="/expertise" variant="primary" size="sm">
                       Inspect 10-Domain Network
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </ButtonLink>
@@ -461,7 +468,7 @@ export const HeroSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Smooth atmospheric transition seam dissolving persistent story canvas cleanly into #capabilities */}
+      {/* Smooth atmospheric transition seam dissolving persistent story canvas cleanly into #services */}
       <div
         aria-hidden="true"
         className="sx-feathered-blur pointer-events-none relative z-10 h-16 w-full border-b border-[var(--color-border)]"

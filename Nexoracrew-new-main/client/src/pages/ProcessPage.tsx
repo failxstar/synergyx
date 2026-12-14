@@ -101,7 +101,7 @@ export const ProcessPage: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink to="/#capabilities" variant="secondary">
+              <ButtonLink to="/expertise" variant="secondary">
                 <Layers className="h-4 w-4" /> Technical Explorer
               </ButtonLink>
               <ButtonLink to="/contact" variant="primary">
