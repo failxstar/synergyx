@@ -85,7 +85,7 @@ export const SITE_CONFIG = {
   brand: {
     displayName: 'INSYRAA',
     bodyName: 'INSYRAA',
-    primaryHeadline: "WE ENGINEER WHAT'S NEXT.",
+    primaryHeadline: 'We believe every problem deserves a smarter solution.',
     alternateHeadline: 'WHERE IDEAS MEET INNOVATION.',
     supportingMessage: 'Where ideas meet engineering. Where technology becomes useful.',
     positioning:

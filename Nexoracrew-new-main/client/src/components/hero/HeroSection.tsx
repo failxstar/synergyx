@@ -261,21 +261,24 @@ export const HeroSection: React.FC = () => {
               )}
             </div>
 
-            <h1 className="type-hero font-extrabold">
+            <h1 className="font-display font-extrabold text-[clamp(2rem,4.3vw,3.85rem)] leading-[1.06] tracking-[-0.03em]">
               <span className="block overflow-hidden">
                 <span className="block hero-line-mask stagger-2 text-[var(--color-fg)]">
-                  WE ENGINEER
+                  We believe every problem
                 </span>
               </span>
               <span className="block overflow-hidden">
-                <span className="block hero-line-mask stagger-3 sx-stair-indent mt-1 text-[var(--color-accent-text)]">
-                  WHAT&apos;S NEXT.
+                <span className="block hero-line-mask stagger-3 sx-stair-indent mt-1.5 text-[var(--color-accent-text)]">
+                  deserves a smarter solution.
                 </span>
               </span>
             </h1>
 
             <div className="sx-stair-indent">
-              <p className="type-body-lg mt-6 text-[var(--color-fg-muted)] hero-reveal stagger-4">
+              <p className="mt-3 font-display text-sm sm:text-base font-bold tracking-[0.06em] uppercase text-[var(--color-fg)] hero-reveal stagger-3">
+                &mdash; {SITE_CONFIG.brand.displayName}
+              </p>
+              <p className="type-body-lg mt-5 text-[var(--color-fg-muted)] hero-reveal stagger-4">
                 {SITE_CONFIG.brand.positioning}
               </p>
               <p className="mt-2.5 text-sm font-medium text-[var(--color-accent-text)] hero-reveal stagger-4">
