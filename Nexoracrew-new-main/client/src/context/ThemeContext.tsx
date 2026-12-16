@@ -14,18 +14,22 @@ const LEGACY_STORAGE_KEY = 'synergyx-theme';
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readInitialTheme(): ThemeMode {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+
+    const legacySaved = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacySaved === 'dark' || legacySaved === 'light') return legacySaved;
+  } catch {
+    // Storage unavailable in restricted browser context
+  }
+
   if (typeof document !== 'undefined') {
     const attr = document.documentElement.dataset.theme;
     if (attr === 'dark' || attr === 'light') return attr;
   }
-  try {
-    const saved =
-      window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // Storage unavailable in restricted browser context
-  }
-  return 'light';
+
+  return 'dark';
 }
 
 function applyThemeToDocument(theme: ThemeMode) {

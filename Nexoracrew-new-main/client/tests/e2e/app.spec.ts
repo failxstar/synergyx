@@ -438,12 +438,31 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.addInitScript(() => {
+      if (!window.sessionStorage.getItem('__theme-test-initialized')) {
+        window.localStorage.removeItem('insyraa-theme');
+        window.localStorage.removeItem('synergyx-theme');
+        window.sessionStorage.setItem('__theme-test-initialized', 'true');
+      }
+    });
     await page.goto('/');
 
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0a0e17');
 
-    await page.getByRole('button', { name: /Switch to engineered dark theme/i }).click();
+    await page.getByRole('button', { name: /Switch to light editorial theme/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f2f1f0');
+    await expect(page.evaluate(() => window.localStorage.getItem('insyraa-theme'))).resolves.toBe(
+      'light'
+    );
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    await page.evaluate(() => window.localStorage.removeItem('insyraa-theme'));
+    await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     const darkBg = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
