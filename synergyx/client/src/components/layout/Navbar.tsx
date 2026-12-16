@@ -149,7 +149,8 @@ export const Navbar: React.FC = () => {
   return (
     <header ref={wrapperRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
       <div
-        className="glass-overlay mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 sm:px-5 transition-[border-color,box-shadow] duration-200"
+        data-interface="desktop"
+        className="glass-overlay mx-auto hidden h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 sm:px-5 transition-[border-color,box-shadow] duration-200 lg:flex"
         style={{
           boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
         }}
@@ -164,7 +165,7 @@ export const Navbar: React.FC = () => {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+        <nav aria-label="Main navigation" className="flex items-center gap-0.5 xl:gap-1">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -184,7 +185,7 @@ export const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -222,7 +223,26 @@ export const Navbar: React.FC = () => {
           </ButtonLink>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+      </div>
+
+      <div
+        data-interface="mobile"
+        className="glass-overlay mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 transition-[border-color,box-shadow] duration-200 lg:hidden"
+        style={{
+          boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
+        }}
+      >
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
+        >
+          <BrandMark />
+          <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
+            {SITE_CONFIG.brand.displayName}
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}

@@ -85,6 +85,11 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto('/');
 
+    const desktopInterface = page.locator('[data-interface="desktop"]');
+    const mobileInterface = page.locator('[data-interface="mobile"]');
+    await expect(desktopInterface).toBeHidden();
+    await expect(mobileInterface).toBeVisible();
+
     const mobileNavigation = page.getByRole('navigation', { name: 'Mobile quick navigation' });
     await expect(mobileNavigation).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Home' })).toBeVisible();
@@ -94,6 +99,8 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(desktopInterface).toBeVisible();
+    await expect(mobileInterface).toBeHidden();
     await expect(mobileNavigation).toBeHidden();
   });
 
