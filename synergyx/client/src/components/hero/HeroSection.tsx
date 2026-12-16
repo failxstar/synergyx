@@ -277,9 +277,6 @@ export const HeroSection: React.FC = () => {
               <p className="mt-3 font-display text-sm sm:text-base font-bold tracking-[0.06em] uppercase text-[var(--color-fg)] hero-reveal stagger-3">
                 &mdash; {SITE_CONFIG.brand.displayName}
               </p>
-              <p className="type-body-lg mt-5 text-[var(--color-fg-muted)] hero-reveal stagger-4">
-                {SITE_CONFIG.brand.positioning}
-              </p>
               <p className="mt-2.5 text-sm font-medium text-[var(--color-accent-text)] hero-reveal stagger-4">
                 {SITE_CONFIG.brand.supportingMessage}
               </p>
