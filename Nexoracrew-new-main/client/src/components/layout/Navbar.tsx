@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Briefcase, Home, Info, Layers, Mail, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { useTheme } from '@/context/ThemeContext';
@@ -15,6 +15,14 @@ const NAV_LINKS = [
   { label: 'About', to: '/about' },
   { label: 'FAQ', to: '/faq' },
 ];
+
+const MOBILE_NAV_LINKS = [
+  { label: 'Home', to: '/', icon: Home },
+  { label: 'Services', to: '/services', icon: Layers },
+  { label: 'Work', to: '/work', icon: Briefcase },
+  { label: 'About', to: '/about', icon: Info },
+  { label: 'Contact', to: '/contact', icon: Mail },
+] as const;
 
 export const BrandMark: React.FC<{ className?: string }> = ({ className }) => (
   <svg
@@ -283,6 +291,33 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       )}
+
+      <nav
+        aria-label="Mobile quick navigation"
+        className="fixed left-3 right-3 z-40 lg:hidden"
+        style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+      >
+        <div className="glass-overlay mx-auto flex max-w-md items-stretch gap-1 rounded-2xl border border-[var(--color-border-strong)] p-1.5 shadow-[var(--color-shadow-overlay)]">
+          {MOBILE_NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                cn(
+                  'flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[0.68rem] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+                  isActive
+                    ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]'
+                    : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
+                )
+              }
+            >
+              <item.icon aria-hidden="true" className="h-4 w-4" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 };

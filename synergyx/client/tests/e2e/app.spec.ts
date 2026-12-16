@@ -81,6 +81,22 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test('Mobile quick navigation is visible on phones and hidden on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+
+    const mobileNavigation = page.getByRole('navigation', { name: 'Mobile quick navigation' });
+    await expect(mobileNavigation).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'Home' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'Services' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'Work' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'About' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(mobileNavigation).toBeHidden();
+  });
+
   test('Global Search supports Ctrl+K, searches services and projects, and navigates cleanly', async ({
     page,
   }) => {

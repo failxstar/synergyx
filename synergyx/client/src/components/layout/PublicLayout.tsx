@@ -86,7 +86,7 @@ export const PublicLayout: React.FC = () => {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 pb-24 lg:pb-0">
         <Outlet />
       </main>
       <Footer />
