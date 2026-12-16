@@ -106,9 +106,9 @@ export const ToolsPage: React.FC = () => {
       />
       <SectionWrapper
         eyebrow="Client-Side Utility"
-        title={<span className="type-h2">INSYRAA QR Code Generator.</span>}
+        title="INSYRAA Browser Tools."
         asH1
-        subtitle="Encode links, endpoints, or text locally inside your browser and export clean PNG or vector SVG assets—zero data leaves your device."
+        subtitle="Use QR, image, and document utilities privately in your browser—nothing leaves your device."
       >
         <div className="mb-7 space-y-3">
           <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">

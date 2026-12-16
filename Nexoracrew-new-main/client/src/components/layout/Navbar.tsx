@@ -72,6 +72,7 @@ export const Navbar: React.FC = () => {
   const wrapperRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const quickNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -79,19 +80,25 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const el = wrapperRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    let lastHeight = '76px';
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      const measured = entry?.borderBoxSize?.[0]?.blockSize ?? entry?.contentRect.height ?? 0;
-      if (!measured) return;
-      const nextHeight = `${Math.round(measured)}px`;
-      if (nextHeight !== lastHeight) {
-        lastHeight = nextHeight;
-        document.documentElement.style.setProperty('--sx-nav-h', nextHeight);
+    const quickNav = quickNavRef.current;
+    const root = document.documentElement;
+    const measureLayout = () => {
+      const headerHeight = el?.getBoundingClientRect().height ?? 0;
+      const quickNavHeight = quickNav?.getBoundingClientRect().height ?? 0;
+      if (headerHeight > 0) {
+        root.style.setProperty('--sx-nav-h', `${Math.ceil(headerHeight)}px`);
       }
-    });
-    observer.observe(el);
+      if (quickNavHeight > 0) {
+        root.style.setProperty('--sx-mobile-nav-h', `${Math.ceil(quickNavHeight)}px`);
+      }
+    };
+
+    measureLayout();
+    if (typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(measureLayout);
+    if (el) observer.observe(el);
+    if (quickNav) observer.observe(quickNav);
     return () => observer.disconnect();
   }, []);
 
@@ -235,7 +242,6 @@ export const Navbar: React.FC = () => {
             Start a Project
           </ButtonLink>
         </div>
-
       </div>
 
       <div
@@ -326,6 +332,7 @@ export const Navbar: React.FC = () => {
       )}
 
       <nav
+        ref={quickNavRef}
         aria-label="Mobile quick navigation"
         className="fixed left-3 right-3 z-40 lg:hidden"
         style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}

@@ -105,8 +105,8 @@ export const SynergyXConsultant: React.FC = () => {
             role: 'model',
             text: data.error || 'Could not process the request. Try again in a moment.',
             isError: true,
-            },
-          ]);
+          },
+        ]);
         return;
       }
 
@@ -138,9 +138,7 @@ export const SynergyXConsultant: React.FC = () => {
       let streamError = '';
 
       const consumeEvent = (rawEvent: string) => {
-        const dataLine = rawEvent
-          .split(/\r?\n/)
-          .find((line) => line.startsWith('data:'));
+        const dataLine = rawEvent.split(/\r?\n/).find((line) => line.startsWith('data:'));
         if (!dataLine) return;
 
         const event = JSON.parse(dataLine.slice(5).trim()) as StreamEvent;
@@ -166,10 +164,7 @@ export const SynergyXConsultant: React.FC = () => {
       if (buffer.trim()) consumeEvent(buffer);
 
       if (streamError) {
-        setTurns((prev) => [
-          ...prev,
-          { role: 'model', text: streamError, isError: true },
-        ]);
+        setTurns((prev) => [...prev, { role: 'model', text: streamError, isError: true }]);
       } else {
         setTurns((prev) => [
           ...prev,
@@ -233,7 +228,7 @@ export const SynergyXConsultant: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+    <div className="consultant-anchor fixed right-4 z-50 flex flex-col items-end sm:right-6">
       {isOpen && (
         <div
           role="dialog"

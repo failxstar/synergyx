@@ -369,7 +369,7 @@ export const HeroSection: React.FC = () => {
       </section>
 
       {/* CHAPTER 2: INSYRAA CORE EMERGENCE OVER PERSISTENT CANVAS */}
-      <section id="studio" className="relative z-10 py-20 md:py-28">
+      <section id="studio" className="relative z-10 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -467,7 +467,7 @@ export const HeroSection: React.FC = () => {
       {/* Smooth atmospheric transition seam dissolving persistent story canvas cleanly into #services */}
       <div
         aria-hidden="true"
-        className="sx-feathered-blur pointer-events-none relative z-10 h-16 w-full border-b border-[var(--color-border)]"
+        className="sx-feathered-blur pointer-events-none relative z-10 h-12 w-full border-b border-[var(--color-border)]"
       />
     </div>
   );

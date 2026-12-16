@@ -100,7 +100,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
     await mobileNavigation.getByRole('link', { name: 'Tools' }).click();
     await expect(page).toHaveURL(/\/tools$/);
-    await expect(page.getByRole('heading', { name: /INSYRAA QR Code Generator/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /INSYRAA Browser Tools/i })).toBeVisible();
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(desktopInterface).toBeVisible();
@@ -161,7 +161,15 @@ test.describe('INSYRAA E2E Regression Suite', () => {
 
   test('Tools page renders only QR Code Generator and exports PNG and SVG', async ({ page }) => {
     await page.goto('/tools');
-    await expect(page.getByRole('heading', { name: /INSYRAA QR Code Generator/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'INSYRAA Browser Tools.', exact: true })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'INSYRAA QR Code Generator.', exact: true })
+    ).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'QR Code Generator', exact: true })).toHaveCount(
+      1
+    );
     await expect(page.locator('h2.tools-section-heading')).toHaveCount(3);
     await expect(page.getByRole('tab', { name: /Password Checker/i })).toHaveCount(0);
     await expect(page.getByRole('tab', { name: /JSON Formatter/i })).toHaveCount(0);
@@ -184,6 +192,45 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(
       page.getByText('Enter a URL or text payload to generate a QR code.')
     ).toBeVisible();
+  });
+
+  test('Sticky controls clear content at desktop and mobile sizes', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+
+    const chatButton = page.getByRole('button', { name: /Open INSYRAA AI Consultant/i });
+    const mobileNav = page.getByRole('navigation', { name: 'Mobile quick navigation' });
+    await expect(chatButton).toBeVisible({ timeout: 5000 });
+    await expect(mobileNav).toBeVisible();
+    const mobileLayout = await page.evaluate(() => {
+      const chat = document.querySelector<HTMLButtonElement>(
+        'button[aria-label="Open INSYRAA AI Consultant"]'
+      );
+      const nav = document.querySelector<HTMLElement>('nav[aria-label="Mobile quick navigation"]');
+      const chatRect = chat?.getBoundingClientRect();
+      const navRect = nav?.getBoundingClientRect();
+      return {
+        chatBottom: chatRect?.bottom ?? 0,
+        navTop: navRect?.top ?? 0,
+      };
+    });
+    expect(mobileLayout.chatBottom).toBeLessThan(mobileLayout.navTop);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.locator('#studio').evaluate((element) => element.scrollIntoView());
+    await page.waitForTimeout(250);
+    const desktopLayout = await page.evaluate(() => {
+      const header = document.querySelector<HTMLElement>('header');
+      const studio = document.querySelector<HTMLElement>('#studio');
+      const headerRect = header?.getBoundingClientRect();
+      const studioRect = studio?.getBoundingClientRect();
+      return {
+        headerBottom: headerRect?.bottom ?? 0,
+        studioTop: studioRect?.top ?? 0,
+      };
+    });
+    expect(desktopLayout.studioTop).toBeGreaterThanOrEqual(desktopLayout.headerBottom);
   });
 
   test('Image converter processes a local image and exposes download stats', async ({ page }) => {

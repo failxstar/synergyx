@@ -392,11 +392,11 @@ export const HomeBelowFold: React.FC = () => {
               eyebrow="Three Engineering Pillars"
               title="Design, engineer, and deploy as one lifecycle."
               subtitle="Our work flows across three core engineering pillars—supported by eight modular service capabilities."
-              className="section-band-surface"
+              className="section-band-surface py-12 md:py-16"
               showTopConnector
             >
               {/* Three Main Engineering Pillars */}
-              <div className="mb-8 space-y-4">
+              <div className="mb-6 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {SITE_CONFIG.pillars.map((pillar) => {
                     const isSelected = activePillarId === pillar.id;
@@ -452,7 +452,7 @@ export const HomeBelowFold: React.FC = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {SITE_CONFIG.services.map((service, idx) => {
                   const highlighted =
                     !activePillar || activePillar.serviceSlugs.includes(service.slug);
@@ -490,7 +490,7 @@ export const HomeBelowFold: React.FC = () => {
                   );
                 })}
               </div>
-              <div className="mt-8 flex justify-end">
+              <div className="mt-6 flex justify-end">
                 <ButtonLink to="/services" variant="secondary" size="md">
                   View All 8 Services
                   <ArrowRight className="h-4 w-4" />
