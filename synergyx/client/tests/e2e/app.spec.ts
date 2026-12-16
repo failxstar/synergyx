@@ -108,6 +108,38 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation).toBeHidden();
   });
 
+  test('Homepage content reveals use a subtle blur transition', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await page.locator('#services').scrollIntoViewIfNeeded();
+
+    const reveal = page.locator('.sx-reveal-motion').first();
+    await expect(reveal).toBeVisible();
+    const transitionProperty = await reveal.evaluate(
+      (element) => getComputedStyle(element).transitionProperty
+    );
+    expect(transitionProperty).toContain('filter');
+  });
+
+  test('Interactive module cards gain depth on hover', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/work');
+
+    const card = page.locator('.module-surface-interactive').first();
+    await expect(card).toBeVisible();
+    await card.hover();
+
+    const hoverStyles = await card.evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        transform: styles.transform,
+        boxShadow: styles.boxShadow,
+      };
+    });
+    expect(hoverStyles.transform).not.toBe('none');
+    expect(hoverStyles.boxShadow).not.toBe('none');
+  });
+
   test('Primary CTAs use a restrained accent glow and disable it for reduced motion', async ({
     page,
   }) => {
