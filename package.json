@@ -1,0 +1,7 @@
+{
+  "name": "synergyx-deployment",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix synergyx run build"
+  }
+}
