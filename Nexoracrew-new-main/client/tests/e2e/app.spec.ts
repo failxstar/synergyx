@@ -162,6 +162,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
   test('Tools page renders only QR Code Generator and exports PNG and SVG', async ({ page }) => {
     await page.goto('/tools');
     await expect(page.getByRole('heading', { name: /INSYRAA QR Code Generator/i })).toBeVisible();
+    await expect(page.locator('h2.tools-section-heading')).toHaveCount(3);
     await expect(page.getByRole('tab', { name: /Password Checker/i })).toHaveCount(0);
     await expect(page.getByRole('tab', { name: /JSON Formatter/i })).toHaveCount(0);
     await expect(page.getByRole('tab', { name: /SEO HTML Audit/i })).toHaveCount(0);

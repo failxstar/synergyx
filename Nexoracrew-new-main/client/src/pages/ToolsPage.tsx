@@ -106,10 +106,18 @@ export const ToolsPage: React.FC = () => {
       />
       <SectionWrapper
         eyebrow="Client-Side Utility"
-        title="INSYRAA QR Code Generator."
+        title={<span className="type-h2">INSYRAA QR Code Generator.</span>}
         asH1
         subtitle="Encode links, endpoints, or text locally inside your browser and export clean PNG or vector SVG assets—zero data leaves your device."
       >
+        <div className="mb-7 space-y-3">
+          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
+            QR Code Generator
+          </h2>
+          <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
+            Generate downloadable PNG or SVG QR codes privately in your browser.
+          </p>
+        </div>
         <ModuleCard code="QR Studio" status="Client-Side" statusTone="live">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
@@ -249,20 +257,20 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
         </ModuleCard>
-        <div className="mt-12 space-y-2">
+        <div className="mt-16 mb-7 space-y-3 border-t border-[var(--color-divider)] pt-10">
           <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
             Image Compressor &amp; Converter
           </h2>
-          <p className="max-w-2xl text-sm text-[var(--color-fg-muted)]">
+          <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
             Resize and convert JPEG, PNG, and WebP images locally without uploading your files.
           </p>
         </div>
         <ImageConverterTool />
-        <div className="mt-12 space-y-2">
+        <div className="mt-16 mb-7 space-y-3 border-t border-[var(--color-divider)] pt-10">
           <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
             PDF &amp; Document Converter
           </h2>
-          <p className="max-w-2xl text-sm text-[var(--color-fg-muted)]">
+          <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
             Turn text-based documents into PDF, HTML, or TXT files, or extract selectable text from
             PDFs.
           </p>
