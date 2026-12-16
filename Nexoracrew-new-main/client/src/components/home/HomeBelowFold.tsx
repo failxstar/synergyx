@@ -67,7 +67,12 @@ const ParallaxFinalCta: React.FC = () => {
                 </p>
               </Reveal>
               <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
-                <ButtonLink to="/contact?mode=wizard" variant="primary" size="lg">
+                <ButtonLink
+                  to="/contact?mode=wizard"
+                  variant="primary"
+                  size="lg"
+                  className="sx-accent-glow"
+                >
                   Guided Scope Wizard
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>

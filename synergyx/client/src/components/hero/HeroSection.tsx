@@ -282,7 +282,7 @@ export const HeroSection: React.FC = () => {
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 hero-reveal stagger-5">
-                <ButtonLink to="/contact" variant="primary" size="lg">
+                <ButtonLink to="/contact" variant="primary" size="lg" className="sx-accent-glow">
                   Start a Project
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>

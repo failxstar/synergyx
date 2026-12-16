@@ -108,6 +108,43 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation).toBeHidden();
   });
 
+  test('Primary CTAs use a restrained accent glow and disable it for reduced motion', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    const glowCtas = page.locator('a.sx-accent-glow');
+    await expect(glowCtas).toHaveCount(2);
+
+    const normalMotion = await glowCtas.first().evaluate((element) => {
+      const styles = getComputedStyle(element);
+      return {
+        animationName: styles.animationName,
+        filter: styles.filter,
+      };
+    });
+    expect(normalMotion.animationName).toBe('sxAccentGlowPulse');
+    expect(normalMotion.filter).not.toBe('none');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    const reducedMotion = await page
+      .locator('a.sx-accent-glow')
+      .first()
+      .evaluate((element) => {
+        const styles = getComputedStyle(element);
+        return {
+          animationName: styles.animationName,
+          animationDuration: styles.animationDuration,
+          filter: styles.filter,
+        };
+      });
+    expect(reducedMotion.animationName).toBe('none');
+    expect(reducedMotion.animationDuration).toBe('0s');
+    expect(reducedMotion.filter).toBe('none');
+  });
+
   test('AI Consultant renders streamed responses as they arrive', async ({ page }) => {
     await page.route('**/api/ai/chat/stream', (route) =>
       route.fulfill({
