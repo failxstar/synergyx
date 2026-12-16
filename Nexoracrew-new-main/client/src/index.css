@@ -1,0 +1,575 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   DESIGN TOKENS — Dual-Theme Architecture
+   Light Editorial (Default): warm architectural stone + deep ink + ocean teal
+   Engineered Dark ([data-theme="dark"]): #0a0e17 base + #11151d surface + #0f76c0 blue + #ff6b35 highlight
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --color-bg: #f2f1f0;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #e8eaee;
+  --color-fg: #12212e;
+  --color-fg-muted: #3d4653;
+  --color-fg-subtle: #525e6e;
+  --color-accent: #0a6f8c;
+  --color-accent-hover: #085d76;
+  --color-accent-text: #0a6f8c;
+  --color-accent-warm: #c2410c;
+  --color-border: rgba(18, 33, 46, 0.13);
+  --color-border-strong: rgba(18, 33, 46, 0.24);
+  --color-divider: rgba(18, 33, 46, 0.1);
+
+  --color-status-live: #15803d;
+  --color-status-warn: #b45309;
+  --color-status-error: #b91c1c;
+
+  --color-badge-live-bg: rgba(21, 128, 61, 0.08);
+  --color-badge-live-fg: #166534;
+  --color-badge-live-bd: rgba(21, 128, 61, 0.25);
+
+  --color-badge-active-bg: rgba(10, 111, 140, 0.08);
+  --color-badge-active-fg: #0a6f8c;
+  --color-badge-active-bd: rgba(10, 111, 140, 0.26);
+
+  --color-badge-warn-bg: rgba(194, 65, 12, 0.08);
+  --color-badge-warn-fg: #9a3412;
+  --color-badge-warn-bd: rgba(194, 65, 12, 0.26);
+
+  --color-badge-err-bg: rgba(185, 28, 28, 0.08);
+  --color-badge-err-fg: #991b1b;
+  --color-badge-err-bd: rgba(185, 28, 28, 0.26);
+
+  --color-grid-line: rgba(18, 33, 46, 0.045);
+  --color-glass-bg: linear-gradient(125deg, rgba(255, 255, 255, 0.9), rgba(242, 241, 240, 0.84));
+  --color-shadow-nav: 0 8px 28px rgba(18, 33, 46, 0.08);
+  --color-shadow-nav-scrolled: 0 14px 40px rgba(18, 33, 46, 0.12);
+  --color-shadow-overlay: 0 24px 64px rgba(18, 33, 46, 0.18);
+  --color-backdrop: rgba(18, 33, 46, 0.42);
+  --color-scrim-from: rgba(242, 241, 240, 0.96);
+  --color-scrim-via: rgba(242, 241, 240, 0.78);
+  --color-hero-wash: radial-gradient(
+    ellipse 52% 48% at 64% 40%,
+    rgba(10, 111, 140, 0.08) 0%,
+    rgba(18, 33, 46, 0.03) 48%,
+    transparent 74%
+  );
+  --color-spotlight: rgba(10, 111, 140, 0.06);
+  --color-scrollbar-thumb: #94a3b8;
+
+  --text-hero: clamp(2.5rem, 5.4vw, 4.9rem);
+  --text-h1: clamp(2rem, 3.8vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2.15rem);
+  --text-h3: clamp(1.125rem, 1.4vw, 1.35rem);
+  --text-body-lg: clamp(1rem, 1.15vw, 1.125rem);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0a0e17;
+  --color-surface: #11151d;
+  --color-surface-elevated: #171e2b;
+  --color-fg: #e8ebf0;
+  /* Tuned >= 5.8:1 contrast against #11151d & #0a0e17 for strict WCAG AA legibility */
+  --color-fg-muted: #9aa7b8;
+  --color-fg-subtle: #8392a5;
+  --color-accent: #0f76c0;
+  --color-accent-hover: #1485d6;
+  --color-accent-text: #4da6e6;
+  --color-accent-warm: #ff6b35;
+  --color-border: #1e2329;
+  --color-border-strong: #2f3846;
+  --color-divider: #2a303d;
+
+  --color-status-live: #10b981;
+  --color-status-warn: #f59e0b;
+  --color-status-error: #ff6b35;
+
+  --color-badge-live-bg: rgba(16, 185, 129, 0.12);
+  --color-badge-live-fg: #6ee7b7;
+  --color-badge-live-bd: rgba(16, 185, 129, 0.3);
+
+  --color-badge-active-bg: rgba(15, 118, 192, 0.14);
+  --color-badge-active-fg: #67b9f5;
+  --color-badge-active-bd: rgba(15, 118, 192, 0.34);
+
+  --color-badge-warn-bg: rgba(255, 107, 53, 0.12);
+  --color-badge-warn-fg: #fdba74;
+  --color-badge-warn-bd: rgba(255, 107, 53, 0.32);
+
+  --color-badge-err-bg: rgba(255, 107, 53, 0.14);
+  --color-badge-err-fg: #fca5a5;
+  --color-badge-err-bd: rgba(255, 107, 53, 0.36);
+
+  --color-grid-line: rgba(15, 118, 192, 0.06);
+  --color-glass-bg: linear-gradient(125deg, rgba(17, 21, 29, 0.9), rgba(10, 14, 23, 0.84));
+  --color-shadow-nav: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --color-shadow-nav-scrolled: 0 14px 44px rgba(0, 0, 0, 0.55);
+  --color-shadow-overlay: 0 24px 72px rgba(0, 0, 0, 0.65);
+  --color-backdrop: rgba(4, 7, 13, 0.72);
+  --color-scrim-from: rgba(10, 14, 23, 0.96);
+  --color-scrim-via: rgba(10, 14, 23, 0.72);
+  --color-hero-wash: radial-gradient(
+    ellipse 52% 48% at 64% 40%,
+    rgba(15, 118, 192, 0.16) 0%,
+    rgba(255, 107, 53, 0.04) 48%,
+    transparent 74%
+  );
+  --color-spotlight: rgba(15, 118, 192, 0.12);
+  --color-scrollbar-thumb: #2a303d;
+}
+
+@theme inline {
+  --color-midnight: var(--color-bg);
+  --color-navy-surface: var(--color-surface);
+  --color-navy-elevated: var(--color-surface-elevated);
+  --color-navy-border: var(--color-border);
+
+  --color-electric: var(--color-accent);
+  --color-electric-bright: var(--color-accent-text);
+  --color-cyan-telemetry: var(--color-accent-text);
+  --color-violet-accent: var(--color-accent-warm);
+  --color-offwhite: var(--color-fg);
+  --color-slate-copy: var(--color-fg-muted);
+  --color-slate-muted: var(--color-fg-subtle);
+
+  --color-status-live: var(--color-status-live);
+  --color-status-warn: var(--color-status-warn);
+  --color-status-error: var(--color-status-error);
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--sx-nav-h, 88px) + 24px);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-feature-settings: 'liga', 'ss01';
+  overflow-x: clip;
+}
+
+section[id],
+div[id],
+main {
+  scroll-margin-top: calc(var(--sx-nav-h, 88px) + 24px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Type scale calibrated to Space Grotesk display + Inter body */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.type-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Subtle architectural grid for hero fallback and final CTA canvas */
+.bg-build-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle grain overlay disabled at high opacity so surfaces stay crisp */
+.sx-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.1;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")
+    repeat;
+}
+
+/* Glassmorphism restricted strictly to navigation & overlay dialogs */
+.glass-overlay {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+}
+
+/* Deliberate architectural chamfers reserved for primary calls to action */
+.sx-chamfer-sm {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.sx-chamfer {
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+}
+
+.sx-chamfer-frame {
+  position: relative;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--color-border-strong),
+    var(--color-border) 50%,
+    var(--color-accent)
+  );
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease;
+}
+
+.sx-chamfer-frame-inner {
+  position: relative;
+  height: 100%;
+  background-color: var(--color-surface);
+  clip-path: polygon(
+    17px 0,
+    100% 0,
+    100% calc(100% - 17px),
+    calc(100% - 17px) 100%,
+    0 100%,
+    0 17px
+  );
+}
+
+.sx-chamfer-frame-interactive:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-border-strong) 55%,
+    var(--color-accent-warm)
+  );
+}
+
+.sx-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    var(--color-spotlight),
+    transparent 70%
+  );
+}
+
+.sx-chamfer-frame-interactive:hover .sx-spotlight::before {
+  opacity: 1;
+}
+
+.sx-stair-indent {
+  padding-left: clamp(0px, 8vw, 112px);
+}
+
+/* Secondary architectural module surface */
+.module-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.module-surface-interactive:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+/* Global accessible keyboard focus outline */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Single orchestrated hero load reveal (keeps opacity: 1 on first frame so LCP never flashes blank) */
+@keyframes heroReveal {
+  from {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLineMaskReveal {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroWashDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.04);
+  }
+}
+
+@keyframes heroPathDraw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scrollCueTravel {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-4px);
+    opacity: 0.35;
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-line-mask {
+  animation: heroLineMaskReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-path-draw {
+  stroke-dasharray: 620;
+  animation: heroPathDraw 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-cue-indicator {
+  animation: scrollCueTravel 2.4s ease-in-out infinite;
+}
+
+/* Continuous Autopilot-inspired domain marquee & feathered atmospheric stage edges */
+@keyframes sxMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sxMarqueeScroll 34s linear infinite;
+}
+
+.sx-marquee-wrap:hover .sx-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Atmospheric bottom feather transitioning dark WebGL / hero stage smoothly into content surfaces */
+.sx-feathered-blur {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-bg) 55%, transparent) 55%,
+    var(--color-bg) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 55%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%, #000 100%);
+}
+
+/* Progressive blur + slide reveal for below-hero editorial transitions (off initial LCP) */
+.sx-blur-reveal {
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sxSignalPulse {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sx-node-ray-active {
+  stroke-dasharray: 6 6;
+  animation: sxSignalPulse 1.1s linear infinite;
+}
+
+/* Subtle section cadence alternation anchored strictly to design tokens */
+.section-band-surface {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.stagger-1 {
+  animation-delay: 30ms;
+}
+.stagger-2 {
+  animation-delay: 75ms;
+}
+.stagger-3 {
+  animation-delay: 120ms;
+}
+.stagger-4 {
+  animation-delay: 170ms;
+}
+.stagger-5 {
+  animation-delay: 220ms;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-reveal,
+  .hero-line-mask,
+  .hero-path-draw,
+  .scroll-cue-indicator,
+  .sx-marquee-track,
+  .sx-node-ray-active {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    stroke-dashoffset: 0;
+    filter: none !important;
+  }
+
+  .sx-chamfer-frame-interactive:hover,
+  .module-surface-interactive:hover {
+    transform: none !important;
+  }
+
+  .sx-spotlight::before {
+    opacity: 0 !important;
+  }
+}

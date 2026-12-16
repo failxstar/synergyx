@@ -1,0 +1,31 @@
+{
+  "name": "synergyx-monorepo",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "packages/shared",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,cyan \"npm --workspace=@synergyx/server run dev\" \"npm --workspace=@synergyx/client run dev\"",
+    "build": "npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/server run build && npm --workspace=@synergyx/client run build",
+    "typecheck": "npm --workspace=@synergyx/shared run typecheck && npm --workspace=@synergyx/server run typecheck && npm --workspace=@synergyx/client run typecheck",
+    "test": "npm --workspace=@synergyx/shared run test && npm --workspace=@synergyx/server run test",
+    "test:e2e": "npm --workspace=@synergyx/client run test:e2e",
+    "lint": "eslint . && prettier --check \"packages/*/src/**/*.{ts,tsx}\" \"client/src/**/*.{ts,tsx,css}\" \"server/src/**/*.ts\"",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"client/src/**/*.{ts,tsx,css}\" \"server/src/**/*.ts\"",
+    "seed:admin": "npm --workspace=@synergyx/server run seed:admin"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.11.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "lighthouse": "^13.8.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

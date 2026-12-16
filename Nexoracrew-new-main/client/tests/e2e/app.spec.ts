@@ -1,0 +1,357 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('INSYRAA E2E Regression Suite', () => {
+  test('Public routes navigate cleanly with zero console errors, zero horizontal overflow, single H1, and no JJCET/retired copy', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        consoleErrors.push(msg.text());
+      }
+    });
+    page.on('pageerror', (err) => {
+      consoleErrors.push(err.message);
+    });
+
+    const publicRoutes = [
+      '/',
+      '/services',
+      '/services/web-mobile-development',
+      '/work',
+      '/work/ai-discovery-brief-engine',
+      '/work/enquiry-admin-operations',
+      '/work/browser-local-qr-studio',
+      '/process',
+      '/about',
+      '/tools',
+      '/faq',
+      '/contact',
+      '/privacy',
+      '/terms',
+    ];
+
+    for (const route of publicRoutes) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(route);
+      await expect(page.locator('main')).toBeVisible();
+      await expect(page.locator('h1')).toHaveCount(1);
+
+      const text = await page.locator('body').innerText();
+      expect(text, `Found JJCET reference on ${route}`).not.toMatch(/jjcet|jj college/i);
+
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(hasOverflow, `Overflow on ${route} at 1440px`).toBe(false);
+    }
+
+    // Verify retired routes safely fall back to NotFound without dead or crashing screens
+    for (const retiredRoute of [
+      '/estimator',
+      '/team',
+      '/careers',
+      '/careers/developer-intern',
+      '/community',
+      '/expertise',
+    ]) {
+      await page.goto(retiredRoute);
+      await expect(page.getByText('This page does not exist.')).toBeVisible();
+    }
+
+    // Responsive check across all required breakpoints on Home
+    for (const width of [375, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow, `Horizontal scroll at ${width}px`).toBe(false);
+    }
+
+    // Verify retired links do not exist in Navbar or Footer
+    await expect(page.locator('header a[href="/estimator"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/team"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/careers"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/community"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/expertise"]')).toHaveCount(0);
+    await expect(page.locator('footer a[href="/estimator"]')).toHaveCount(0);
+    await expect(page.locator('footer a[href="/expertise"]')).toHaveCount(0);
+
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('Global Search supports Ctrl+K, searches services and projects, and navigates cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/about');
+    await expect(page.locator('h1')).toBeVisible();
+    await page.locator('main').click();
+
+    await page.keyboard.press('Control+KeyK');
+    const searchInput = page.getByLabel(/Search quick navigation commands and technical topics/i);
+    await expect(searchInput).toBeVisible();
+    await expect(searchInput).toBeFocused();
+
+    await searchInput.fill('AI Automation');
+    await expect(page.getByText('MOD-02 — Grounded conversational assistants')).toBeVisible();
+    await page.getByRole('button', { name: /AI Automation & Assistants/i }).click();
+
+    await expect(page).toHaveURL(/\/services\/ai-automation$/);
+    await expect(page.locator('h1')).toContainText('AI Automation & Assistants');
+
+    // Re-open via search icon button and navigate to a replaced INSYRAA project case study
+    await page.getByRole('button', { name: /Open quick navigation command palette/i }).click();
+    await page
+      .getByLabel(/Search quick navigation commands and technical topics/i)
+      .fill('Discovery Brief Engine');
+    await page.getByRole('button', { name: /INSYRAA AI Discovery & Brief Engine/i }).click();
+    await expect(page).toHaveURL(/\/work\/ai-discovery-brief-engine$/);
+    await expect(page.getByText('03 System Architecture')).toBeVisible();
+  });
+
+  test('Tools page renders only QR Code Generator and exports PNG and SVG', async ({ page }) => {
+    await page.goto('/tools');
+    await expect(page.getByRole('heading', { name: /INSYRAA QR Code Generator/i })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Password Checker/i })).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: /JSON Formatter/i })).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: /SEO HTML Audit/i })).toHaveCount(0);
+
+    await expect(page.getByAltText('Generated QR code preview')).toBeVisible();
+
+    const pngDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Download PNG/i }).click();
+    const pngDownload = await pngDownloadPromise;
+    expect(pngDownload.suggestedFilename()).toBe('insyraa-qr.png');
+
+    const svgDownloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Download SVG/i }).click();
+    const svgDownload = await svgDownloadPromise;
+    expect(svgDownload.suggestedFilename()).toBe('insyraa-qr.svg');
+
+    // Empty payload shows inline validation feedback
+    await page.getByLabel(/Target URL or Text/i).fill('   ');
+    await expect(page.getByText('Enter a URL or text payload to generate a QR code.')).toBeVisible();
+  });
+
+  test('Contact form validates inline errors, handles failure, and succeeds independently without estimate data', async ({
+    page,
+  }) => {
+    await page.goto('/contact');
+
+    await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
+    await expect(page.getByText('Full name must be at least 2 characters')).toBeVisible();
+
+    await page.getByLabel(/Full Name/i).fill('Ananya Dev');
+    await page.getByLabel(/Email Address/i).fill('ananya@example.com');
+    await page.getByLabel(/^Service/i).selectOption('Web & Mobile Development');
+    await page.getByLabel(/Indicative Budget Band/i).selectOption('₹25,000 – ₹75,000 / $300–$900');
+    await page.getByLabel(/Target Timeline/i).selectOption('1 – 2 months');
+    await page
+      .getByLabel(/Project Description/i)
+      .fill('Building a full-stack operations portal with automated scheduling and reporting.');
+
+    await page.route('**/api/enquiries', (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Simulated server outage' }),
+      })
+    );
+    await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
+    await expect(page.getByText('Simulated server outage')).toBeVisible();
+
+    await page.unroute('**/api/enquiries');
+    await page.getByRole('button', { name: /Submit Project Enquiry/i }).click();
+    await expect(page.getByText('Enquiry Received')).toBeVisible();
+    await expect(page.getByText(/SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
+  });
+
+  test('Guided Scope Wizard and mocked AI Consultant save enquiries cleanly', async ({ page }) => {
+    await page.route('**/api/ai/chat', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          mode: 'gemini',
+          reply: 'Here is your structured project brief. Confirm below to save it.',
+          brief: {
+            name: 'Vikram Rao',
+            email: 'vikram@example.com',
+            businessType: 'EdTech Product Team',
+            goal: 'Build an interactive quiz and mentorship dashboard.',
+            recommendedService: 'Web & Mobile Development',
+            budgetBand: '₹75,000 – ₹2,00,000 / $900–$2,400',
+            timeline: '1 – 2 months',
+            summary: 'Full-stack React and MongoDB mentorship platform.',
+          },
+        }),
+      })
+    );
+
+    await page.goto('/');
+    await page.getByRole('button', { name: /Open INSYRAA AI Consultant/i }).click();
+    await page.getByLabel(/Message INSYRAA AI Consultant/i).fill('Help me scope an EdTech MVP');
+    await page.getByRole('button', { name: /Send message/i }).click();
+
+    await expect(page.getByText('Project Brief Ready for Review')).toBeVisible();
+    await page.getByRole('button', { name: /Confirm & Save as Enquiry/i }).click();
+    await expect(page.getByText(/Saved as enquiry SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
+
+    await page.goto('/contact?mode=wizard');
+    await page.getByRole('button', { name: /Web & Mobile Development/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByRole('button', { name: /Web Application/i }).click();
+    await page.getByRole('button', { name: /Basic login only/i }).click();
+    await page.getByRole('button', { name: /Partially ready/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByRole('button', { name: /₹25,000 – ₹75,000/i }).click();
+    await page.getByRole('button', { name: /1 – 2 months/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+
+    await page.getByLabel(/Full Name/i).fill('Karthik R');
+    await page.getByLabel(/Email Address/i).fill('karthik@example.com');
+    await page.getByRole('button', { name: /Submit Guided Brief/i }).click();
+
+    await expect(page.getByText('Enquiry Received')).toBeVisible();
+    await expect(page.getByText(/SYN-\d{8}-[A-F0-9]{6}/)).toBeVisible();
+  });
+
+  test('Admin login, Admin Dashboard (without Estimator Pricing tab), and Portal Login remain intact', async ({
+    page,
+  }) => {
+    const apiBase = process.env.E2E_API_URL || 'http://127.0.0.1:4299';
+    await page.request.post(`${apiBase}/api/enquiries`, {
+      data: {
+        fullName: 'Rohan Mehta',
+        email: 'rohan@example.com',
+        service: 'AI Automation & Assistants',
+        budgetBand: '₹25,000 – ₹75,000 / $300–$900',
+        timeline: '1 – 2 months',
+        projectDescription: 'Need an automated customer support workflow with Gemini.',
+        preferredContact: 'Email',
+      },
+    });
+
+    await page.goto('/admin/login');
+    await page.getByLabel(/Admin Email/i).fill('admin@synergyx.test');
+    await page.getByLabel(/Password/i).fill('SynergyXTestPass!2026');
+    await page.getByRole('button', { name: /Sign In/i }).click();
+
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page.getByText('Admin Dashboard')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Pricing Config' })).toHaveCount(0);
+
+    await page.getByRole('button', { name: /Rohan Mehta/i }).first().click();
+    await page.getByLabel('Status', { exact: true }).selectOption('quoted');
+    await expect(page.getByLabel('Status', { exact: true })).toHaveValue('quoted');
+    await page.getByRole('button', { name: /Dismiss details drawer/i }).click();
+    await page.getByLabel(/Search enquiries/i).fill('Rohan');
+    await expect(page.getByText(/Rohan Mehta/).first()).toBeVisible();
+
+    await page.goto('/portal/login');
+    await expect(page.getByRole('heading', { name: 'Client Portal Login' })).toBeVisible();
+  });
+
+  test('Dual-theme toggle switches between Light Editorial and Engineered Dark cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
+
+    await page.getByRole('button', { name: /Switch to engineered dark theme/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const darkBg = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
+    );
+    expect(darkBg.toLowerCase()).toBe('#0a0e17');
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('Homepage scroll cue, pinned project stage, 5-stage pipeline, FAQ accordion, and reduced-motion mode work cleanly', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+
+    // Persistent story stage & single #studio overview section exist with valid scroll cue
+    await expect(page.locator('#hero-story-stage')).toBeVisible();
+    await expect(page.locator('#studio')).toHaveCount(1);
+    await expect(page.locator('a[href="#studio"]')).toBeVisible();
+
+    // Real scroll activates section transitions & scroll parallax transforms
+    await page.locator('#services').scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, -180));
+    await page.waitForTimeout(250);
+    const hasScrollTransform = await page.evaluate(() => {
+      const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-stage]'));
+      return (
+        stages.length >= 4 &&
+        stages.some((el) => el.style.transform.includes('translate3d'))
+      );
+    });
+    expect(hasScrollTransform).toBe(true);
+
+    // Pinned Featured Work stage switches preview cleanly
+    await page.getByRole('button', { name: 'Switch stage preview to SYS-02' }).click();
+    await expect(page.getByText('SYS-02 — ACTIVE PREVIEW')).toBeVisible();
+
+    // 5-stage process tabs transition cleanly
+    await page.getByRole('tab', { name: /Stage 02/i }).click();
+    await expect(page.getByText('Stage 02 of 5')).toBeVisible();
+
+    // FAQ accordion expands second item cleanly
+    const faqTrigger = page.getByRole('button', {
+      name: /How does project scoping and proposal review work\?/i,
+    });
+    await expect(faqTrigger).toHaveAttribute('aria-expanded', 'false');
+    await faqTrigger.click();
+    await expect(faqTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText(/Guided 4-Step Scope Wizard on \/contact/i)).toBeVisible();
+
+    // Verify reduced-motion mode keeps content accessible and interactive
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('h1')).toBeVisible();
+
+    // Verify Services three-pillar pipeline tabs & translucent module popup overlay
+    await page.goto('/services');
+    await expect(page.getByRole('tab', { name: /PILLAR 01/i })).toBeVisible();
+    await page.getByRole('tab', { name: /PILLAR 02/i }).click();
+    await expect(page.getByText('Expected Deliverables')).toBeVisible();
+    const modBtn = page.getByRole('button', { name: /MOD-02: AI Automation/i });
+    await expect(modBtn).toBeVisible();
+    await modBtn.click();
+
+    await expect(page).toHaveURL(/\/services$/);
+    const modal = page.getByRole('dialog');
+    await expect(modal).toBeVisible();
+    await expect(modal.getByText('Key Benefits')).toBeVisible();
+    await expect(modal.getByText('Typical Use Cases')).toBeVisible();
+
+    // Clicking outside on backdrop closes popup cleanly without navigating away
+    await page.getByTestId('modal-backdrop').click({ position: { x: 10, y: 10 } });
+    await expect(modal).toHaveCount(0);
+    await expect(page).toHaveURL(/\/services$/);
+
+    // Clicking a module card in the 8-grid opens popup and double-clicking outside closes it
+    await page.getByRole('heading', { name: 'Web & Mobile Development' }).click();
+    await expect(modal).toBeVisible();
+    await expect(page).toHaveURL(/\/services$/);
+    await page.getByTestId('modal-backdrop').dblclick({ position: { x: 10, y: 10 } });
+    await expect(modal).toHaveCount(0);
+
+    await page.goto('/about');
+    await expect(page.getByRole('heading', { name: /Why INSYRAA Exists/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Core Areas of Focus/i })).toBeVisible();
+    await expect(page.getByText('Founder Profile')).toHaveCount(0);
+  });
+});

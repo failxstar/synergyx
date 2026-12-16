@@ -1,0 +1,288 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
+import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { SITE_CONFIG } from '@/config/site';
+import { ButtonLink } from '@/components/system/Button';
+import { useTheme } from '@/context/ThemeContext';
+import { cn } from '@/utils/cn';
+
+const NAV_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'Work', to: '/work' },
+  { label: 'Process', to: '/process' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'About', to: '/about' },
+  { label: 'FAQ', to: '/faq' },
+];
+
+export const BrandMark: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 36 36"
+    fill="none"
+    className={cn('h-8 w-8 shrink-0', className)}
+  >
+    <rect
+      width="36"
+      height="36"
+      rx="9"
+      fill="var(--color-surface)"
+      stroke="var(--color-accent)"
+      strokeOpacity="0.45"
+    />
+    <circle cx="10" cy="11" r="2.3" fill="var(--color-accent)" />
+    <circle cx="26" cy="11" r="2.3" fill="var(--color-accent-warm)" />
+    <circle cx="18" cy="25" r="2.3" fill="var(--color-fg)" />
+    <path
+      d="M11.6 12.8L16.8 23.2M24.4 12.8L19.2 23.2M12.3 11H23.7"
+      stroke="var(--color-accent)"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const Navbar: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const { pathname } = useLocation();
+  const wrapperRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let lastHeight = '76px';
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      const measured = entry?.borderBoxSize?.[0]?.blockSize ?? entry?.contentRect.height ?? 0;
+      if (!measured) return;
+      const nextHeight = `${Math.round(measured)}px`;
+      if (nextHeight !== lastHeight) {
+        lastHeight = nextHeight;
+        document.documentElement.style.setProperty('--sx-nav-h', nextHeight);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onBreakpoint = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    mq.addEventListener('change', onBreakpoint);
+
+    const focusTimer = window.setTimeout(() => {
+      const firstLink = drawerRef.current?.querySelector<HTMLElement>('a, button');
+      firstLink?.focus();
+    }, 10);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenuOpen(false);
+        toggleBtnRef.current?.focus();
+        return;
+      }
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusables = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      mq.removeEventListener('change', onBreakpoint);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /mac/i.test(navigator.platform || navigator.userAgent || '');
+
+  const themeToggleLabel =
+    theme === 'dark' ? 'Switch to light editorial theme' : 'Switch to engineered dark theme';
+
+  return (
+    <header ref={wrapperRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
+      <div
+        className="glass-overlay mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 sm:px-5 transition-[border-color,box-shadow] duration-200"
+        style={{
+          boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
+        }}
+      >
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
+        >
+          <BrandMark />
+          <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
+            {SITE_CONFIG.brand.displayName}
+          </span>
+        </Link>
+
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                cn(
+                  'rounded-lg px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+                  isActive
+                    ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
+                    : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-surface-elevated)]'
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            aria-pressed={theme === 'dark'}
+            title={themeToggleLabel}
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 xl:px-3 text-xs font-semibold text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+                <span className="hidden xl:inline">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+                <span className="hidden xl:inline">Dark</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
+            aria-label="Open quick navigation command palette"
+            title={isMac ? 'Quick Search (Cmd+K)' : 'Quick Search (Ctrl+K)'}
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 text-xs font-medium text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+          >
+            <Search className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+            <span className="hidden xl:inline">{isMac ? '⌘K' : 'Ctrl+K'}</span>
+          </button>
+
+          <ButtonLink to="/contact" variant="primary" size="sm">
+            Start a Project
+          </ButtonLink>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            aria-pressed={theme === 'dark'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+            ) : (
+              <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
+            aria-label="Open search and navigation palette"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
+          >
+            <Search className="h-4 w-4 text-[var(--color-accent-text)]" />
+          </button>
+          <button
+            ref={toggleBtnRef}
+            type="button"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          ref={drawerRef}
+          className="glass-overlay mx-auto mt-2 max-w-7xl rounded-2xl border border-[var(--color-border-strong)] lg:hidden px-4 py-4 space-y-1"
+          style={{ boxShadow: 'var(--color-shadow-overlay)' }}
+        >
+          <nav aria-label="Mobile navigation" className="space-y-1">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  cn(
+                    'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                    isActive
+                      ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
+                      : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="pt-3">
+            <ButtonLink to="/contact" variant="primary" size="md" className="w-full">
+              Start a Project
+            </ButtonLink>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};

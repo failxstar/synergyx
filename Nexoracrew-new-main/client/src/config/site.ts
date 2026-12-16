@@ -102,7 +102,7 @@ export const SITE_CONFIG = {
   origin: {
     founded: 'October 2026',
     foundedIso: '2026-10',
-    companyType: 'Independent Technology Company',
+    companyType: 'Independent Technology Group',
     // [PLACEHOLDER] Supply registered legal entity name & registration ID if/when applicable
     legalEntityPlaceholder: '[PLACEHOLDER: Confirm registered legal entity details]',
     // [PLACEHOLDER] Confirm SLA commitment if desired; never invent response guarantees
