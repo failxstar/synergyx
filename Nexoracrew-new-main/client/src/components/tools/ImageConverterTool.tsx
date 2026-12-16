@@ -129,8 +129,8 @@ export const ImageConverterTool: React.FC = () => {
     }
 
     context.drawImage(source.image, 0, 0, width, height);
-    canvas
-      .toBlob((blob) => {
+    canvas.toBlob(
+      (blob) => {
         if (cancelled) return;
         if (!blob) {
           setError('This browser could not export the converted image.');
@@ -142,7 +142,10 @@ export const ImageConverterTool: React.FC = () => {
         outputUrlRef.current = url;
         setResult({ blob, url, width, height });
         setIsProcessing(false);
-      }, outputMimeType(outputFormat), outputFormat === 'png' ? undefined : quality / 100);
+      },
+      outputMimeType(outputFormat),
+      outputFormat === 'png' ? undefined : quality / 100
+    );
 
     return () => {
       cancelled = true;
@@ -195,7 +198,8 @@ export const ImageConverterTool: React.FC = () => {
     link.remove();
   };
 
-  const savedPercentage = source && result ? ((source.file.size - result.blob.size) / source.file.size) * 100 : 0;
+  const savedPercentage =
+    source && result ? ((source.file.size - result.blob.size) / source.file.size) * 100 : 0;
   const savedLabel =
     savedPercentage >= 0
       ? `${savedPercentage.toFixed(1)}% saved`
@@ -210,9 +214,9 @@ export const ImageConverterTool: React.FC = () => {
               <FileImage className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="type-h3 font-bold text-[var(--color-fg)]">
+              <h3 className="type-h3 font-bold text-[var(--color-fg)]">
                 Image Compressor &amp; Converter
-              </h2>
+              </h3>
               <p className="text-xs text-[var(--color-fg-subtle)]">
                 Convert privately in your browser—nothing is uploaded.
               </p>

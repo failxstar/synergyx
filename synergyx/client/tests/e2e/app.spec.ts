@@ -180,7 +180,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
 
     // Empty payload shows inline validation feedback
     await page.getByLabel(/Target URL or Text/i).fill('   ');
-    await expect(page.getByText('Enter a URL or text payload to generate a QR code.')).toBeVisible();
+    await expect(
+      page.getByText('Enter a URL or text payload to generate a QR code.')
+    ).toBeVisible();
   });
 
   test('Image converter processes a local image and exposes download stats', async ({ page }) => {
@@ -199,6 +201,28 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText(/Original size/i)).toBeVisible();
     await expect(page.getByText(/Converted size/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Download Image/i })).toBeEnabled();
+  });
+
+  test('Document converter converts a local text document to PDF', async ({ page }) => {
+    await page.goto('/tools');
+
+    await page.locator('input[type="file"]#document-file').setInputFiles({
+      name: 'project-notes.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('A private browser-local document conversion test.'),
+    });
+
+    await expect(page.getByText('Document ready for conversion')).toBeVisible();
+    await expect(
+      page.locator('h2.tools-section-heading').filter({ hasText: 'PDF & Document Converter' })
+    ).toBeVisible();
+    await page.getByLabel(/Document output format/i).selectOption('pdf');
+    await expect(page.getByRole('button', { name: /Download Document/i })).toBeEnabled();
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Download Document/i }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('project-notes-converted.pdf');
   });
 
   test('Contact form validates inline errors, handles failure, and succeeds independently without estimate data', async ({
@@ -311,7 +335,10 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText('Admin Dashboard')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Pricing Config' })).toHaveCount(0);
 
-    await page.getByRole('button', { name: /Rohan Mehta/i }).first().click();
+    await page
+      .getByRole('button', { name: /Rohan Mehta/i })
+      .first()
+      .click();
     await page.getByLabel('Status', { exact: true }).selectOption('quoted');
     await expect(page.getByLabel('Status', { exact: true })).toHaveValue('quoted');
     await page.getByRole('button', { name: /Dismiss details drawer/i }).click();
@@ -359,10 +386,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.waitForTimeout(250);
     const hasScrollTransform = await page.evaluate(() => {
       const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-stage]'));
-      return (
-        stages.length >= 4 &&
-        stages.some((el) => el.style.transform.includes('translate3d'))
-      );
+      return stages.length >= 4 && stages.some((el) => el.style.transform.includes('translate3d'));
     });
     expect(hasScrollTransform).toBe(true);
 

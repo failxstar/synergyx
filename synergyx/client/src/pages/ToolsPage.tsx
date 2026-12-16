@@ -6,6 +6,7 @@ import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { DocumentConverterTool } from '@/components/tools/DocumentConverterTool';
 import { ImageConverterTool } from '@/components/tools/ImageConverterTool';
 
 const DEFAULT_QR_FG = '#12212E';
@@ -99,7 +100,7 @@ export const ToolsPage: React.FC = () => {
     <>
       <SEOHead
         title="Browser Tools"
-        description="Private browser-local QR code and image compression tools from INSYRAA. Your files stay on your device."
+        description="Private browser-local QR code, image, PDF, and document conversion tools from INSYRAA. Your files stay on your device."
         path="/tools"
         breadcrumbs={[{ name: 'QR Code Generator', path: '/tools' }]}
       />
@@ -248,7 +249,25 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
         </ModuleCard>
+        <div className="mt-12 space-y-2">
+          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
+            Image Compressor &amp; Converter
+          </h2>
+          <p className="max-w-2xl text-sm text-[var(--color-fg-muted)]">
+            Resize and convert JPEG, PNG, and WebP images locally without uploading your files.
+          </p>
+        </div>
         <ImageConverterTool />
+        <div className="mt-12 space-y-2">
+          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
+            PDF &amp; Document Converter
+          </h2>
+          <p className="max-w-2xl text-sm text-[var(--color-fg-muted)]">
+            Turn text-based documents into PDF, HTML, or TXT files, or extract selectable text from
+            PDFs.
+          </p>
+        </div>
+        <DocumentConverterTool />
       </SectionWrapper>
     </>
   );
