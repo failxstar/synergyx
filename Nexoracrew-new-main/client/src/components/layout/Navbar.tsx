@@ -1,6 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Briefcase, Home, Info, Layers, Mail, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import {
+  Briefcase,
+  Home,
+  Info,
+  Layers,
+  Mail,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { useTheme } from '@/context/ThemeContext';
@@ -20,6 +32,7 @@ const MOBILE_NAV_LINKS = [
   { label: 'Home', to: '/', icon: Home },
   { label: 'Services', to: '/services', icon: Layers },
   { label: 'Work', to: '/work', icon: Briefcase },
+  { label: 'Tools', to: '/tools', icon: Wrench },
   { label: 'About', to: '/about', icon: Info },
   { label: 'Contact', to: '/contact', icon: Mail },
 ] as const;

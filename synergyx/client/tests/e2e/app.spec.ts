@@ -95,13 +95,38 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation.getByRole('link', { name: 'Home' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Services' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Work' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'Tools' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'About' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
+    await mobileNavigation.getByRole('link', { name: 'Tools' }).click();
+    await expect(page).toHaveURL(/\/tools$/);
+    await expect(page.getByRole('heading', { name: /INSYRAA QR Code Generator/i })).toBeVisible();
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(desktopInterface).toBeVisible();
     await expect(mobileInterface).toBeHidden();
     await expect(mobileNavigation).toBeHidden();
+  });
+
+  test('AI Consultant renders streamed responses as they arrive', async ({ page }) => {
+    await page.route('**/api/ai/chat/stream', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'text/event-stream',
+        body: [
+          'data: {"text":"Fast "}\n\n',
+          'data: {"text":"response"}\n\n',
+          'data: {"done":true,"reply":"Fast response"}\n\n',
+        ].join(''),
+      })
+    );
+
+    await page.goto('/');
+    await page.getByRole('button', { name: /Open INSYRAA AI Consultant/i }).click();
+    await page.getByLabel(/Message INSYRAA AI Consultant/i).fill('What services do you offer?');
+    await page.getByRole('button', { name: /Send message/i }).click();
+
+    await expect(page.getByText('Fast response')).toBeVisible();
   });
 
   test('Global Search supports Ctrl+K, searches services and projects, and navigates cleanly', async ({
@@ -156,6 +181,24 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     // Empty payload shows inline validation feedback
     await page.getByLabel(/Target URL or Text/i).fill('   ');
     await expect(page.getByText('Enter a URL or text payload to generate a QR code.')).toBeVisible();
+  });
+
+  test('Image converter processes a local image and exposes download stats', async ({ page }) => {
+    await page.goto('/tools');
+
+    await page.locator('input[type="file"]#image-file').setInputFiles({
+      name: 'sample.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+        'base64'
+      ),
+    });
+
+    await expect(page.getByText('Image ready for conversion')).toBeVisible();
+    await expect(page.getByText(/Original size/i)).toBeVisible();
+    await expect(page.getByText(/Converted size/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download Image/i })).toBeEnabled();
   });
 
   test('Contact form validates inline errors, handles failure, and succeeds independently without estimate data', async ({

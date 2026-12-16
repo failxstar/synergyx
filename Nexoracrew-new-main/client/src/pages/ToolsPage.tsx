@@ -6,6 +6,7 @@ import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { ImageConverterTool } from '@/components/tools/ImageConverterTool';
 
 const DEFAULT_QR_FG = '#12212E';
 const DEFAULT_QR_BG = '#FFFFFF';
@@ -97,8 +98,8 @@ export const ToolsPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="QR Code Generator"
-        description="Free browser-local QR code generator from INSYRAA. Customize foreground/background colors and export crisp PNG and SVG files privately."
+        title="Browser Tools"
+        description="Private browser-local QR code and image compression tools from INSYRAA. Your files stay on your device."
         path="/tools"
         breadcrumbs={[{ name: 'QR Code Generator', path: '/tools' }]}
       />
@@ -247,6 +248,7 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
         </ModuleCard>
+        <ImageConverterTool />
       </SectionWrapper>
     </>
   );

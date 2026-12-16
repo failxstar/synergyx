@@ -22,6 +22,14 @@ interface ChatTurn {
   isError?: boolean;
 }
 
+interface StreamEvent {
+  text?: string;
+  done?: boolean;
+  reply?: string;
+  brief?: AiProjectBrief;
+  error?: string;
+}
+
 const INITIAL_MESSAGE: ChatTurn = {
   role: 'model',
   text: 'Welcome to INSYRAA. Ask about our services, architecture layers, and process, or tell me what you want to build and I can prepare a structured project brief.',
@@ -32,12 +40,14 @@ export const SynergyXConsultant: React.FC = () => {
   const [turns, setTurns] = useState<ChatTurn[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [streamingText, setStreamingText] = useState<string | null>(null);
   const [savingBrief, setSavingBrief] = useState(false);
   const [savedReference, setSavedReference] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   const [sessionId] = useState(() => `sess_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`);
+  const requestAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -51,6 +61,10 @@ export const SynergyXConsultant: React.FC = () => {
     return () => window.removeEventListener('insyraa:open-consultant', onOpen);
   }, []);
 
+  useEffect(() => {
+    return () => requestAbortRef.current?.abort();
+  }, []);
+
   const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
 
   const sendMessage = async (textToSend: string) => {
@@ -60,15 +74,19 @@ export const SynergyXConsultant: React.FC = () => {
     const historyPayload = turns
       .slice(1)
       .filter((t) => !t.isError)
-      .map((t) => ({ role: t.role, text: t.text }));
+      .slice(-8)
+      .map((t) => ({ role: t.role, text: t.text.slice(0, 1200) }));
 
     setTurns((prev) => [...prev, { role: 'user', text: trimmed }]);
     setInput('');
     setIsLoading(true);
+    setStreamingText('');
     setSaveError(null);
+    const controller = new AbortController();
+    requestAbortRef.current = controller;
 
     try {
-      const res = await fetch(apiUrl('/api/ai/chat'), {
+      const res = await fetch(apiUrl('/api/ai/chat/stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -76,34 +94,94 @@ export const SynergyXConsultant: React.FC = () => {
           sessionId,
           history: historyPayload,
         }),
+        signal: controller.signal,
       });
 
-      const data = (await res.json()) as {
-        reply?: string;
-        brief?: AiProjectBrief;
-        error?: string;
-      };
-
       if (!res.ok) {
+        const data = (await res.json()) as { error?: string };
         setTurns((prev) => [
           ...prev,
           {
             role: 'model',
             text: data.error || 'Could not process the request. Try again in a moment.',
             isError: true,
-          },
-        ]);
-      } else {
+            },
+          ]);
+        return;
+      }
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('text/event-stream') || !res.body) {
+        const data = (await res.json()) as {
+          reply?: string;
+          brief?: AiProjectBrief;
+          error?: string;
+        };
         setTurns((prev) => [
           ...prev,
           {
             role: 'model',
             text: data.reply || 'How else can I assist?',
             brief: data.brief,
+            isError: Boolean(data.error),
+          },
+        ]);
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let streamedReply = '';
+      let finalReply = '';
+      let finalBrief: AiProjectBrief | undefined;
+      let streamError = '';
+
+      const consumeEvent = (rawEvent: string) => {
+        const dataLine = rawEvent
+          .split(/\r?\n/)
+          .find((line) => line.startsWith('data:'));
+        if (!dataLine) return;
+
+        const event = JSON.parse(dataLine.slice(5).trim()) as StreamEvent;
+        if (event.text) {
+          streamedReply += event.text;
+          setStreamingText(streamedReply);
+        }
+        if (event.done) {
+          finalReply = event.reply || streamedReply;
+          finalBrief = event.brief;
+          streamError = event.error || '';
+        }
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value, { stream: !done });
+        const events = buffer.split(/\r?\n\r?\n/);
+        buffer = events.pop() || '';
+        events.forEach(consumeEvent);
+        if (done) break;
+      }
+      if (buffer.trim()) consumeEvent(buffer);
+
+      if (streamError) {
+        setTurns((prev) => [
+          ...prev,
+          { role: 'model', text: streamError, isError: true },
+        ]);
+      } else {
+        setTurns((prev) => [
+          ...prev,
+          {
+            role: 'model',
+            text: finalReply || 'How else can I assist?',
+            brief: finalBrief,
           },
         ]);
       }
-    } catch {
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
       setTurns((prev) => [
         ...prev,
         {
@@ -113,6 +191,10 @@ export const SynergyXConsultant: React.FC = () => {
         },
       ]);
     } finally {
+      if (requestAbortRef.current === controller) {
+        requestAbortRef.current = null;
+      }
+      setStreamingText(null);
       setIsLoading(false);
     }
   };
@@ -255,7 +337,13 @@ export const SynergyXConsultant: React.FC = () => {
             {isLoading && (
               <div className="flex justify-start">
                 <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2">
-                  <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent-text)]" />
+                  {streamingText ? (
+                    <span className="text-sm leading-relaxed text-[var(--color-fg)]">
+                      {streamingText}
+                    </span>
+                  ) : (
+                    <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent-text)]" />
+                  )}
                 </div>
               </div>
             )}
