@@ -20,6 +20,7 @@ import { TurnstileWidget } from '@/components/security/TurnstileWidget';
 import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
 import { apiUrl } from '@/utils/api';
+import { trackEnquirySubmitted } from '@/utils/analytics';
 
 interface WizardQuestion {
   id: string;
@@ -358,6 +359,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
         setStepErrors([result.error || 'Submission failed. Please verify your contact details.']);
         return;
       }
+      trackEnquirySubmitted(parsed.data.service);
       onSubmitted(result.referenceId || 'LOGGED');
     } catch {
       setStepErrors([

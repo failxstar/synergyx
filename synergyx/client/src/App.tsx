@@ -1,7 +1,9 @@
-import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
 import { PublicLayout } from '@/components/layout/PublicLayout';
+import { isAnalyticsHost } from '@/utils/analytics';
 import { HomePage } from '@/pages/HomePage';
 
 const ServicesPage = lazy(() =>
@@ -89,8 +91,15 @@ const RouteFallback: React.FC = () => (
 const ENABLE_DEV_SYSTEM = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEV_SYSTEM === 'true';
 
 export const App: React.FC = () => {
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+
+  useEffect(() => {
+    if (isAnalyticsHost()) setAnalyticsEnabled(true);
+  }, []);
+
   return (
     <HelmetProvider>
+      {analyticsEnabled && <Analytics />}
       <ScrollToLocation />
       <Suspense fallback={<RouteFallback />}>
         <Routes>

@@ -4,9 +4,9 @@ Source: 21 static public pages. Regenerate after building with `npm --workspace=
 
 | Metric | Count |
 |---|---:|
-| Unique source words | 1270 |
-| Two-, three-, four-, five-word sequences | 3006 / 2778 / 2283 / 1869 |
-| Total source candidates | 11206 |
+| Unique source words | 1278 |
+| Two-, three-, four-, five-word sequences | 3032 / 2799 / 2301 / 1884 |
+| Total source candidates | 11294 |
 | Template candidates | 1072 |
 | Rejected duplicates or same-format pairs | 40 |
 | Accepted queries | 1032 |

@@ -26,6 +26,7 @@ import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { apiUrl } from '@/utils/api';
+import { trackEnquirySubmitted } from '@/utils/analytics';
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -127,6 +128,7 @@ export const ContactPage: React.FC = () => {
       }
 
       setSubmittedRef(result.referenceId || 'LOGGED');
+      trackEnquirySubmitted(parsed.data.service);
     } catch {
       setServerError(
         `Could not connect to the enquiry API. You can email us directly at ${SITE_CONFIG.contact.email}.`

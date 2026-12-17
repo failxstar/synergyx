@@ -30,3 +30,11 @@ The linked examples describe INSYRAA’s own systems. Evidence: `server/src/rout
 1. **Once Search Console has data:** review each service URL’s indexed status and actual queries. Separate searches for INSYRAA from searches for a service. The synthetic queries in `KEYWORD-COMBINATIONS.csv` test internal search only.
 2. **Track successful enquiries:** distinguish the organic landing page from the contact form, wizard or AI assistant used to submit. Count a completion once the server confirms the save. Keep names, contact details, chat messages, form text and reference numbers out of analytics.
 3. **After a full reporting period:** compare non-brand impressions, clicks and completed organic enquiries by landing page over equivalent 28-day periods. If impressions rise but few people click, review the title against the actual queries. If clicks rise without enquiries, review the example, offer and contact flow. Create a new page only where a distinct user need warrants a separate answer.
+
+Vercel Web Analytics is enabled on the production frontend and loads only on `insyraa.com` and `www.insyraa.com`. After the server confirms an enquiry from the contact form or guided wizard, the browser sends `enquiry_submitted` with the service name only. It does not send names, email addresses, phone numbers, messages or reference IDs.
+
+## Trending searches
+
+Google Trends daily searches for India on 17 December 2026 were dominated by films, cricket and general entertainment; the only clearly technology-adjacent item was Oracle layoffs and AI restructuring. Do not add unrelated trending terms such as “doomsday” or “Ronaldo” to page copy, metadata, structured data or internal search. Keyword stuffing and irrelevant content do not make a software studio rank for celebrity or disaster queries and breach Google’s spam policies.
+
+If timely content is published, it should answer a question INSYRAA can support from verified work, with a real example and an update date. Do not invent statistics, quotes, trend demand or service capabilities.

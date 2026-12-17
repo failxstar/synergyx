@@ -26,6 +26,11 @@ export const PrivacyPage: React.FC = () => (
             (such as name, email, phone, company, and project scope notes) in our database so the
             INSYRAA team can review and respond.
           </p>
+          <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mt-3">
+            On insyraa.com, we use cookieless Vercel Web Analytics to count page views and
+            successful enquiry submissions by service. We do not send names, contact details,
+            messages or reference IDs to analytics.
+          </p>
         </ModuleCard>
         <ModuleCard code="02 AI Consultant & Tools">
           <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
