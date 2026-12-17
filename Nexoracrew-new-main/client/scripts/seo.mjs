@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { render, serviceGuides, site, tools } from '../dist-ssr/prerender.js';
@@ -22,6 +22,26 @@ const template = readFileSync(resolve(dist, 'index.html'), 'utf8').replace(
   '<script src="/theme-init.js"',
   `${fontHints}\n    <script src="/theme-init.js"`
 );
+for (const icon of [
+  'favicon.ico',
+  'favicon.svg',
+  'favicon-48x48.png',
+  'favicon-96x96.png',
+  'favicon-192x192.png',
+  'apple-touch-icon.png',
+  'logo-512x512.png',
+  'manifest.webmanifest',
+]) {
+  assert(existsSync(resolve(dist, icon)), `Missing public brand asset: ${icon}`);
+}
+for (const marker of [
+  'rel="icon" href="/favicon.ico"',
+  'sizes="48x48" href="/favicon-48x48.png"',
+  'rel="apple-touch-icon"',
+  'rel="manifest" href="/manifest.webmanifest"',
+]) {
+  assert(template.includes(marker), `Missing favicon or manifest link: ${marker}`);
+}
 const routes = [
   '/',
   '/services',
@@ -94,6 +114,13 @@ for (const path of [...routes, '/404']) {
     );
     const ids = new Set(graph.map((node) => node['@id']));
     assert.equal(ids.size, graph.length, `Duplicate schema identifier: ${path}`);
+    const organizationNode = graph.find((node) => node['@type'] === 'Organization');
+    assert.equal(
+      organizationNode?.logo?.url,
+      `${base}/logo-512x512.png`,
+      `Missing organization logo: ${path}`
+    );
+    assert.equal(organizationNode?.image, `${base}/social-card.png`, path);
     for (const node of graph) {
       assert(node['@id'] && node['@type'], `Incomplete graph: ${path}`);
       for (const item of Object.values(node).flat()) {
