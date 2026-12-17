@@ -26,8 +26,8 @@ export const WorkPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Work & Systems"
-        description="Verified systems engineered by INSYRAA—covering architecture, problem statements, stacks, and operational outcomes."
+        title="Software & AI Engineering Case Studies"
+        description="Explore how INSYRAA built its AI project brief assistant, enquiry dashboard and browser-based QR generator, with implementation details for each system."
         path="/work"
         breadcrumbs={[{ name: 'Work', path: '/work' }]}
       />

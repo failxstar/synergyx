@@ -12,14 +12,14 @@ export const ProcessPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Engineering Process"
-        description="How INSYRAA delivers digital systems from Discovery and Strategy to Design, Engineering, and Release."
+        title="Our Software Development Process in Five Stages"
+        description="Follow a software project from discovery and system architecture through interface design, development, testing, launch and ongoing improvements."
         path="/process"
         breadcrumbs={[{ name: 'Process', path: '/process' }]}
       />
       <SectionWrapper
         eyebrow="Engineering Workflow"
-        title="Five structured stages from discovery to release."
+        title="Five stages of software development."
         asH1
         subtitle="Discover, Strategise, Design, Engineer, and Launch & Evolve. Each stage locks in verified deliverables before advancing."
       >

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
@@ -26,20 +27,17 @@ export const ServicesPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Services"
-        description="Explore INSYRAA's three engineering pillars—Design, Engineer, Deploy—and eight focused engineering, AI automation, design, SEO, cloud, and security capabilities."
+        title={`Software, AI & Design Services in ${SITE_CONFIG.serviceArea.name}`}
+        description={`Compare ${SITE_CONFIG.brand.displayName} services for ${SITE_CONFIG.serviceArea.name} businesses, from software development and AI automation to product design, technical SEO, hosting and security.`}
         path="/services"
         breadcrumbs={[{ name: 'Services', path: '/services' }]}
       />
       <SectionWrapper
-        eyebrow="Engineering Lifecycle"
-        title="Eight modular capabilities. Three engineering pillars."
+        title={`Software, AI and design for ${SITE_CONFIG.serviceArea.name} businesses.`}
         asH1
-        subtitle="Inspect any service module directly, or explore how INSYRAA delivers complete systems across Design, Engineering, and Deployment."
+        subtitle="Choose a service to see how it works, what decisions affect the scope and what to include when you ask for a proposal."
       >
-        <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">
-          All Eight Engineering &amp; Design Modules
-        </h2>
+        <h2 className="type-h2 font-bold text-[var(--color-fg)] mb-6">Explore our services</h2>
 
         <div className="mb-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {SITE_CONFIG.services.map((service) => (
@@ -85,9 +83,17 @@ export const ServicesPage: React.FC = () => {
                     }}
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] rounded"
                   >
-                    Module Details
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Quick view
                   </button>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    onClick={(event) => event.stopPropagation()}
+                    className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+                    aria-label={`Explore ${service.title}`}
+                  >
+                    Details
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
               </ModuleCard>
             </div>

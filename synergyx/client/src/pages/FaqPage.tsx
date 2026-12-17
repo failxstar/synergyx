@@ -1,10 +1,21 @@
 import React, { useMemo, useState } from 'react';
+import { useLocation } from 'react-router';
 import { ArrowRight, ChevronDown, Search, Sparkles } from 'lucide-react';
 import { SITE_CONFIG, type FaqItem } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { buildSearch } from '@/utils/search';
+
+const searchQuestions = buildSearch(
+  SITE_CONFIG.faqs.map((item) => ({
+    item,
+    label: item.question,
+    subtitle: item.category,
+    keywords: item.answer,
+  }))
+);
 
 const CATEGORIES: Array<'All' | FaqItem['category']> = [
   'All',
@@ -16,18 +27,23 @@ const CATEGORIES: Array<'All' | FaqItem['category']> = [
 
 export const FaqPage: React.FC = () => {
   const [query, setQuery] = useState('');
+  const { hash } = useLocation();
   const [category, setCategory] = useState<'All' | FaqItem['category']>('All');
   const [openSlugs, setOpenSlugs] = useState<Record<string, boolean>>({
     [SITE_CONFIG.faqs[0].slug]: true,
   });
+  React.useEffect(() => {
+    const slug = hash.slice(1);
+    if (!SITE_CONFIG.faqs.some((item) => item.slug === slug)) return;
+    setCategory('All');
+    setQuery('');
+    setOpenSlugs({ [slug]: true });
+  }, [hash]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return SITE_CONFIG.faqs.filter((item) => {
-      if (category !== 'All' && item.category !== category) return false;
-      if (!q) return true;
-      return item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q);
-    });
+    return searchQuestions(query)
+      .map((result) => result.item)
+      .filter((item) => category === 'All' || item.category === category);
   }, [query, category]);
 
   const toggle = (slug: string) => {
@@ -35,7 +51,6 @@ export const FaqPage: React.FC = () => {
   };
 
   const faqSchema = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: SITE_CONFIG.faqs.map((item) => ({
       '@type': 'Question',
@@ -50,15 +65,15 @@ export const FaqPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="FAQ & Answers"
-        description="Direct, verified answers about INSYRAA services, project scoping, our 5-stage engineering process, and browser-local QR tools."
+        title="INSYRAA FAQ | Project Scoping, AI & Browser Tools"
+        description="Find answers about starting a project, software delivery, AI assistant development, application security and tools for QR codes, images and documents."
         path="/faq"
         breadcrumbs={[{ name: 'FAQ', path: '/faq' }]}
         jsonLd={faqSchema}
       />
       <SectionWrapper
         eyebrow="Straight Answers"
-        title="Questions we hear before every build."
+        title="Questions about our services and tools."
         asH1
         subtitle="Factual answers grounded in how INSYRAA works—covering capabilities, project scoping, browser tool privacy, and engineering process."
       >
@@ -68,6 +83,7 @@ export const FaqPage: React.FC = () => {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={category === cat}
                 onClick={() => setCategory(cat)}
                 className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   category === cat
@@ -108,32 +124,32 @@ export const FaqPage: React.FC = () => {
                 const panelId = `faq-panel-${item.slug}`;
                 return (
                   <ModuleCard key={item.slug} code={item.category} interactive>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggle(item.slug)}
-                      className="flex w-full min-h-[44px] items-start justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <h2 className="type-h3 font-bold text-[var(--color-fg)] group-hover:text-[var(--color-accent-text)] transition-colors">
-                        {item.question}
-                      </h2>
-                      <ChevronDown
-                        className={`mt-1 h-5 w-5 shrink-0 text-[var(--color-accent-text)] transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        className="mt-4 border-t border-[var(--color-divider)] pt-4"
+                    <h2 id={item.slug} className="scroll-mt-28">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggle(item.slug)}
+                        className="flex w-full min-h-[44px] items-start justify-between gap-4 text-left cursor-pointer"
                       >
-                        <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
-                          {item.answer}
-                        </p>
-                      </div>
-                    )}
+                        <span className="type-h3 font-bold text-[var(--color-fg)] group-hover:text-[var(--color-accent-text)] transition-colors">
+                          {item.question}
+                        </span>
+                        <ChevronDown
+                          className={`mt-1 h-5 w-5 shrink-0 text-[var(--color-accent-text)] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    </h2>
+                    <div
+                      id={panelId}
+                      className={`mt-4 border-t border-[var(--color-divider)] pt-4 ${isOpen ? '' : 'hidden'}`}
+                    >
+                      <p className="text-sm md:text-base text-[var(--color-fg-muted)] leading-relaxed max-w-[65ch]">
+                        {item.answer}
+                      </p>
+                    </div>
                   </ModuleCard>
                 );
               })

@@ -157,7 +157,7 @@ const FOLLOW_UP_QUESTIONS: Record<string, WizardQuestion[]> = {
       optional: true,
     },
   ],
-  'Network & Security Hardening': [
+  'Security Engineering & Hardening': [
     {
       id: 'security_focus',
       label: 'What needs securing or auditing?',
@@ -165,7 +165,7 @@ const FOLLOW_UP_QUESTIONS: Record<string, WizardQuestion[]> = {
       options: [
         'API & Auth Hardening',
         'CORS / CSP / Headers',
-        'Campus / Office LAN',
+        'Upload validation',
         'Role Permissions',
       ],
     },
@@ -173,10 +173,10 @@ const FOLLOW_UP_QUESTIONS: Record<string, WizardQuestion[]> = {
       id: 'environment_size',
       label: 'Approximate system scale',
       type: 'single',
-      options: ['Single web portal', 'Multi-service app', 'Campus / office network'],
+      options: ['Single web portal', 'Multi-service app', 'Multiple applications'],
     },
   ],
-  'Corporate & Event Print Media': [
+  'Digital Product Collateral & Print Media': [
     {
       id: 'print_items',
       label: 'What print collateral is required?',

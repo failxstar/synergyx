@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import QRCode from 'qrcode';
 import { AlertCircle, Download, QrCode, RotateCcw, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { browserTools } from '@/config/tools';
 import { Button } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
@@ -99,23 +101,47 @@ export const ToolsPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Browser Tools"
+        title="QR Generator, Image Compressor & PDF Converter"
         description="Private browser-local QR code, image, PDF, and document conversion tools from INSYRAA. Your files stay on your device."
         path="/tools"
-        breadcrumbs={[{ name: 'QR Code Generator', path: '/tools' }]}
+        breadcrumbs={[{ name: 'Browser Tools', path: '/tools' }]}
+        jsonLd={browserTools.map(({ id, name, description }) => ({
+          '@id': `${SITE_CONFIG.brand.siteUrl}/tools#${id}`,
+          url: `${SITE_CONFIG.brand.siteUrl}/tools#${id}`,
+          '@type': 'WebApplication',
+          name,
+          description,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Any',
+        }))}
       />
       <SectionWrapper
         eyebrow="Client-Side Utility"
         title="INSYRAA Browser Tools."
         asH1
-        subtitle="Use QR, image, and document utilities privately in your browser—nothing leaves your device."
+        subtitle="Generate QR codes, resize images or convert documents in your browser without uploading files."
       >
+        <nav aria-label="Jump to a browser tool" className="mb-8 flex flex-wrap gap-x-6">
+          {browserTools.map((tool) => (
+            <a
+              key={tool.id}
+              href={`#${tool.id}`}
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-accent-text)] underline underline-offset-4"
+            >
+              {tool.name}
+            </a>
+          ))}
+        </nav>
         <div className="mb-7 space-y-3">
-          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
-            QR Code Generator
+          <h2
+            id={browserTools[0].id}
+            className="tools-section-heading scroll-mt-28 type-h2 font-bold text-[var(--color-fg)]"
+          >
+            {browserTools[0].name}
           </h2>
           <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
-            Generate downloadable PNG or SVG QR codes privately in your browser.
+            {browserTools[0].description} Choose SVG for print or PNG for screens. Test the code
+            with your camera before sharing it.
           </p>
         </div>
         <ModuleCard code="QR Studio" status="Client-Side" statusTone="live">
@@ -257,22 +283,36 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
         </ModuleCard>
+        <Link
+          to="/work/browser-local-qr-studio"
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-accent-text)] underline underline-offset-4"
+        >
+          How the QR generator keeps your input in your browser
+        </Link>
         <div className="mt-16 mb-7 space-y-3 border-t border-[var(--color-divider)] pt-10">
-          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
-            Image Compressor &amp; Converter
+          <h2
+            id={browserTools[1].id}
+            className="tools-section-heading scroll-mt-28 type-h2 font-bold text-[var(--color-fg)]"
+          >
+            {browserTools[1].name}
           </h2>
           <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
-            Resize and convert JPEG, PNG, and WebP images locally without uploading your files.
+            {browserTools[1].description} Choose an output format and compare the file sizes. Use
+            PNG or WebP to keep transparent backgrounds.
           </p>
         </div>
         <ImageConverterTool />
         <div className="mt-16 mb-7 space-y-3 border-t border-[var(--color-divider)] pt-10">
-          <h2 className="tools-section-heading type-h2 font-bold text-[var(--color-fg)]">
-            PDF &amp; Document Converter
+          <h2
+            id={browserTools[2].id}
+            className="tools-section-heading scroll-mt-28 type-h2 font-bold text-[var(--color-fg)]"
+          >
+            {browserTools[2].name}
           </h2>
           <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-fg-muted)]">
-            Turn text-based documents into PDF, HTML, or TXT files, or extract selectable text from
-            PDFs.
+            {browserTools[2].description} Start with TXT, Markdown, CSV, JSON, HTML or RTF. PDF
+            export uses plain ASCII text and does not preserve page layouts. Check the result before
+            sharing.
           </p>
         </div>
         <DocumentConverterTool />

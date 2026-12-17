@@ -5,6 +5,8 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      '**/dist-ssr/**',
+      '**/.lh-profile/**',
       '**/node_modules/**',
       '**/coverage/**',
       '**/playwright-report/**',

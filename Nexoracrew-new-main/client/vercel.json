@@ -3,10 +3,14 @@
   "installCommand": "cd .. && npm install --include=dev",
   "buildCommand": "cd .. && npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/client run build",
   "outputDirectory": "dist",
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/:path((?!api(?:/|$)).*)",
+      "has": [{ "type": "host", "value": { "inc": ["www.insyraa.com", "synergyx-client.vercel.app"] } }],
+      "destination": "https://insyraa.com/:path",
+      "permanent": true
     }
   ]
 }

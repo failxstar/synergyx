@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-sm text-[var(--color-fg-muted)]">
               <li>
                 <Link to="/tools" className="hover:text-[var(--color-fg)] transition-colors">
-                  QR Code Generator
+                  QR, Image &amp; Document Tools
                 </Link>
               </li>
               <li>
@@ -161,7 +161,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-fg-subtle)]">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {SITE_CONFIG.brand.bodyName}. Founded{' '}
             {SITE_CONFIG.origin.founded}.
           </p>

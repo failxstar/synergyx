@@ -31,8 +31,7 @@ export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
 
   const initialService = searchParams.get('service') || '';
-  const initialMode = searchParams.get('mode') === 'wizard' ? 'wizard' : 'direct';
-  const [intakeMode, setIntakeMode] = useState<'direct' | 'wizard'>(initialMode);
+  const [intakeMode, setIntakeMode] = useState<'direct' | 'wizard'>('direct');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -40,7 +39,7 @@ export const ContactPage: React.FC = () => {
     email: '',
     phone: '',
     company: '',
-    service: initialService,
+    service: '',
     budgetBand: '' as string,
     timeline: '' as string,
     projectDescription: '',
@@ -140,16 +139,16 @@ export const ContactPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Contact & Project Enquiry"
-        description="Start a project enquiry with INSYRAA or launch our guided scoping workflow."
+        title="Contact INSYRAA | Start a Software or Design Project"
+        description={`Discuss a software, design or AI project in ${SITE_CONFIG.serviceArea.name} with ${SITE_CONFIG.brand.displayName}. Send an enquiry or use the four-step guide to outline your goals, budget and timeline.`}
         path="/contact"
         breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />
       <SectionWrapper
         eyebrow="Start a Project"
-        title="Tell us what you are building."
+        title="Tell us about your project."
         asH1
-        subtitle="Complete the structured brief below. Enquiries are saved reliably to our database before notifications dispatch."
+        subtitle={`We work with businesses across ${SITE_CONFIG.serviceArea.name}. Tell us who will use your product, how they work today and what you want to change.`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left info */}

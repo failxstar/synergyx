@@ -1,0 +1,71 @@
+# INSYRAA search verification
+
+Local and live checks, 17 December 2026. Vercel serves `Nexoracrew-new-main/client` through `synergyx-client` and `Nexoracrew-new-main/server` through `synergyx-u6x7`. The repository-root Vercel configuration builds `synergyx/`. The 47 changed files in each tree match after normalizing line endings. Local verification ran in `Nexoracrew-new-main/`.
+
+## Release configuration
+
+The confirmed canonical origin is `https://insyraa.com`. This is the build default and the production `VITE_SITE_URL` configured in Vercel. `VITE_NOINDEX` is unset in production. Preview builds use `noindex` and the production canonical URLs.
+
+Vite resolved the default, blank, canonical, trailing-slash and two alias cases to the correct origin and rejected eight invalid origins. The Vercel CLI validated all five frontend configurations and compiled their permanent redirects to HTTP 308. Local route checks covered the homepage, nested paths, discovery files and the `/api` exclusion.
+
+## Live production checks
+
+The Vercel CLI promoted the API and frontend from a source-only copy of the working tree. The current production releases are frontend `dpl_7KdLeksJqSQpLQpANhGzAmepYuzu` and API `dpl_8NffGVakZA6xyXoZ3obwrjLd3E8V`; both reported `Ready` on their production domains.
+
+- **Google Search Console:** Google verified the URL-prefix property `https://insyraa.com/` via the homepage HTML tag. The [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Finsyraa.com%2F) showed **Success** for `/sitemap.xml`, submitted and last read on 17 December 2026, with **21 discovered pages** and 0 videos. Discovery does not establish indexing.
+- **Verification release:** `dpl_Hhj33rYrifVMcf7n6Hb52cuwSQC9`. The production `VITE_GOOGLE_SITE_VERIFICATION` setting supplies the public tag. The current release retained exactly one matching tag before and after hydration. The sitemap, robots file and About page matched the prior release byte for byte.
+- **Frontend crawl:** `dpl_7KdLeksJqSQpLQpANhGzAmepYuzu`. The [sitemap](https://insyraa.com/sitemap.xml) lists 21 unique HTTPS URLs on `insyraa.com`. All returned 200 with a single H1, distinct titles and descriptions, matching canonicals and social metadata, and a valid JSON-LD graph. Browser checks confirmed all 21 retained their canonical URL after hydration.
+- **Tamil Nadu release:** The 8 service pages carried Tamil Nadu titles and descriptions, visible regional guidance, 18 buyer questions, Service `areaServed` matching the Organization, and 6 reciprocal case-study links. The homepage, services index, contact, FAQ, About and discovery files named Tamil Nadu without asserting an office address. All 21 pages retained unique metadata and canonical URLs. The live command palette returned the intended service first for Tamil-script, city-qualified, spelling-variant and service-first queries.
+- **Discovery:** `robots.txt` points to the production sitemap. Both `llms.txt` and `llms-full.txt` link to all 21 pages. The 1200 × 630 social card matched the local PNG. Nine private shells and the 404 page had `noindex` and no canonical. An unknown page returned HTTP 404 with `noindex`.
+- **Redirects:** `www.insyraa.com` and `synergyx-client.vercel.app` returned 308 to the canonical homepage, sitemap and a nested service URL with its query string intact. `/api/health` on these frontend aliases did not redirect. HTTP on the apex redirected to HTTPS.
+- **Browser:** With JavaScript disabled at 375px, all eight homepage service links, three case-study links, the FAQ link and ten answers on `/faq` were visible. Keyboard search handled `secure api`, `image compresosr` and `ＪＰＧ → ＰＮＧ`, opening the converter at `/tools#image-converter`. Live checks also covered `தமிழ்நாடு மென்பொருள்`, `AI chatbot Coimbatore`, `technical seo in Tamil Nadu`, `Brochure design Erode` and `custom software development company in Tamilnadu`. A mobile flow moved from a service page to its case study, back to the service, then to contact with the service pre-selected.
+- **API:** `dpl_8NffGVakZA6xyXoZ3obwrjLd3E8V`. `CORS_SITE_ORIGIN` adds `https://insyraa.com` to the existing allow-list. A credentialed browser health request returned 200 with the database connected. Enquiry, chat and streaming chat preflights returned 204 for the site origin. The API responses included `X-Robots-Tag: noindex, nofollow`. Live submissions and AI generation were not exercised.
+
+## Local checks
+
+| Check | Result |
+|---|---|
+| Repository skills | 11/11 passed |
+| Shared build, TypeScript, ESLint and Prettier | Passed |
+| Shared / API and Vercel tests | 10/10 and 11/11 passed, including the production CORS allow-list |
+| Full workspace build | Passed, including server bundle, browser and static rendering |
+| Playwright | 19/19 passed, none skipped; AI interaction used mocks |
+| Public pages | 21/21 returned HTML with an H1 and canonical URL; hydrated metadata remained unique |
+| Regional content | 8/8 service pages exposed Tamil Nadu titles, 18 buyer questions, matching `areaServed` and 6 reciprocal case-study links; all 21 public pages retained canonical and social metadata |
+| Discovery | All 21 canonical URLs, Open Graph URLs, social images, JSON-LD references, QR default and four crawler files use `https://insyraa.com`. Nine private shells and the 404 document are excluded with noindex and no canonical. |
+| Local HTTP behavior | Clean paths, 308 redirects, missing pages, missing assets, sitemap, robots, both LLM summaries and the PNG returned expected responses |
+| Structured data | JSON parsed and identifiers checked; all 18 buyer questions and 11 FAQ answers matched the machine-readable summaries without JavaScript |
+| Links | Build checked public internal anchor destinations and fragment IDs. External sites were not crawled. |
+| Responsive rendering | 40 service-page layouts across 5 widths, all 21 public routes at 1440px and without JavaScript at 375px; no horizontal overflow, undersized example links or browser errors. |
+| Browser bundles | 43 JavaScript files scanned; no matches for the six checked server-only environment variable names or offline keyword report names |
+| Site search | 11,206 source candidates, 1,072 templates, 1,032 accepted queries, 88 intent clusters and 35 destinations. 1,032/1,032 synthetic queries and 117/117 Tamil Nadu queries ranked the intended destination first. See `KEYWORD-COMBINATIONS.csv` and `TAMIL-NADU-QUERIES.csv`. |
+
+The generated query set was used to tune search. This measures coverage of those examples, not performance on independent visitor queries. The reports are offline artifacts outside the published frontend.
+
+## Lighthouse mobile
+
+One local simulated mobile run per page, after font preloading. These are lab results, not site-wide measurements or real-user Core Web Vitals.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---:|---:|---:|---:|---:|---:|
+| `/` | 99 | 100 | 100 | 100 | 1.798 s | 0 |
+| `/services/web-mobile-development` | 100 | 100 | 100 | 100 | 1.149 s | 0 |
+
+The homepage remains the heavier page. Vite warned about the lazy 3D canvas chunk (881 kB minified). These lab results are not real-user Core Web Vitals; check field data after release.
+
+## Reproduce
+
+Run `node scripts/validate-skills.mjs` at the repository root, then run these commands from `Nexoracrew-new-main/` with dependencies and a Playwright-compatible browser installed:
+
+```sh
+npm --workspace=@synergyx/shared run build
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run test:e2e
+node client/scripts/run-lighthouse.mjs
+npm --workspace=@synergyx/client run seo:research
+```
+
+The Tamil Nadu release is live on `https://insyraa.com`. Google URL Inspection confirmed that the homepage was indexed. Google had discovered the web development and AI automation pages; indexing was requested for both. The aggregate Page indexing and Performance reports were still processing. See [SEO next steps](SEO-NEXT-STEPS.md) for the checks and proposed service-page improvements. Search demand, rankings and external rich-result eligibility remain unmeasured.

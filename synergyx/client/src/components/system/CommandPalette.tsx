@@ -15,6 +15,9 @@ import {
   X,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { serviceGuides } from '@/config/serviceGuides';
+import { browserTools } from '@/config/tools';
+import { buildSearch } from '@/utils/search';
 
 type SearchGroup = 'Actions' | 'Navigation' | 'Services' | 'Case Studies' | 'FAQ';
 
@@ -22,9 +25,10 @@ interface PaletteAction {
   id: string;
   group: SearchGroup;
   label: string;
+  heading?: string;
   subtitle: string;
   keywords: string;
-  run: () => void;
+  to?: string;
 }
 
 interface CommandPaletteProps {
@@ -33,6 +37,181 @@ interface CommandPaletteProps {
 }
 
 const GROUP_ORDER: SearchGroup[] = ['Actions', 'Navigation', 'Services', 'Case Studies', 'FAQ'];
+
+function paletteActions(): PaletteAction[] {
+  // Local search qualifiers for the service area, not office locations.
+  const region = `${SITE_CONFIG.serviceArea.name} ${SITE_CONFIG.serviceArea.country} TN Chennai Coimbatore Kovai Madurai Tiruppur Tirupur Tiruchirappalli Trichy Salem Erode சென்னை கோவை மதுரை திருப்பூர் திருச்சி சேலம் ஈரோடு`;
+  const navActions: PaletteAction[] = [
+    {
+      id: 'nav-home',
+      group: 'Navigation',
+      label: 'INSYRAA Home',
+      subtitle: 'INSYRAA overview and architectural build showcase',
+      keywords: 'home landing overview start insyraa',
+      to: '/',
+    },
+    {
+      id: 'nav-services',
+      group: 'Navigation',
+      label: 'Services Index',
+      subtitle: `Software engineering, AI and design for ${SITE_CONFIG.serviceArea.name} businesses`,
+      keywords: `services capabilities modules ${region}`,
+      to: '/services',
+    },
+    {
+      id: 'nav-work',
+      group: 'Navigation',
+      label: 'Work & Systems',
+      subtitle: 'INSYRAA case studies and engineering architecture breakdowns',
+      keywords: 'work portfolio software case studies projects systems',
+      to: '/work',
+    },
+    {
+      id: 'nav-process',
+      group: 'Navigation',
+      label: '5-Stage Engineering Process',
+      subtitle: 'Discover, Strategise, Design, Engineer, Launch & Evolve',
+      keywords: 'process workflow timeline stages delivery software development',
+      to: '/process',
+    },
+    {
+      id: 'nav-tools',
+      group: 'Navigation',
+      label: 'Browser Tools',
+      subtitle: 'Local QR, image and document utilities',
+      keywords: 'tools utility local private browser',
+      to: '/tools',
+    },
+    ...browserTools.map((tool) => ({
+      id: `tool-${tool.id}`,
+      group: 'Navigation' as const,
+      label: tool.name,
+      subtitle: tool.description,
+      keywords: `${tool.keywords} tools browser insyraa`,
+      to: `/tools#${tool.id}`,
+    })),
+    {
+      id: 'nav-about',
+      group: 'Navigation',
+      label: 'About INSYRAA',
+      subtitle: 'Company overview, engineering mission, and focus',
+      keywords: 'about company mission vision insyraa team',
+      to: '/about',
+    },
+    {
+      id: 'nav-faq',
+      group: 'Navigation',
+      label: 'FAQ & Answers',
+      subtitle: 'Questions on scoping, engineering workflow, AI assistant, and tools',
+      keywords: 'insyraa faq answers help questions scoping',
+      to: '/faq',
+    },
+    {
+      id: 'nav-contact',
+      group: 'Navigation',
+      label: 'Contact INSYRAA & Project Enquiry',
+      subtitle: 'Submit a project brief or start the 4-step guided wizard',
+      keywords: `insyraa contact enquiry hire quote email phone whatsapp ${region}`,
+      to: '/contact',
+    },
+    {
+      id: 'nav-privacy',
+      group: 'Navigation',
+      label: 'Privacy Policy',
+      subtitle: 'How INSYRAA handles personal data',
+      keywords: 'privacy data policy',
+      to: '/privacy',
+    },
+    {
+      id: 'nav-terms',
+      group: 'Navigation',
+      label: 'Terms of Service',
+      subtitle: 'Terms for using the INSYRAA website',
+      keywords: 'terms conditions legal',
+      to: '/terms',
+    },
+  ];
+
+  const topics: Record<string, string> = {
+    'web-mobile-development':
+      'build business software create startup mvp saas developer fullstack frontend backend website custom app REST replace manual data entry மென்பொருள் இணையதளம் செயலி உருவாக்கம்',
+    'ai-automation':
+      'assistant chatbot development lead qualification qualify leads automatically document extraction copilot தானியக்கம்',
+    'product-ui-ux-design': 'development prototyping simplify product interface',
+    'seo-growth': 'improve website performance optimization speed audit metadata',
+    'cloud-hosting': 'deploy web application plan',
+    'network-infrastructure': 'secure API authentication access control system',
+    'branding-identity': 'logo brand colors launch kit லோகோ வடிவமைப்பு',
+    'corporate-printing':
+      'brochure banners stationery product deck print conference prepare print-ready files',
+  };
+  const serviceActions: PaletteAction[] = SITE_CONFIG.services.map((s) => ({
+    id: `svc-${s.slug}`,
+    group: 'Services',
+    label: s.title,
+    heading: serviceGuides[s.slug].title,
+    subtitle: `${s.code} — ${s.tagline}`,
+    keywords: [
+      'insyraa hire services company agency request proposal approach founders startups growing businesses product teams established organizations',
+      region,
+      s.shortTitle,
+      ...s.stack,
+      s.description,
+      ...s.benefits,
+      ...s.useCases,
+      ...serviceGuides[s.slug].questions.map(({ question }) => question),
+      topics[s.slug],
+    ].join(' '),
+    to: `/services/${s.slug}`,
+  }));
+
+  const workActions: PaletteAction[] = SITE_CONFIG.projects.map((p) => ({
+    id: `work-${p.slug}`,
+    group: 'Case Studies',
+    label: p.title,
+    subtitle: `${p.category} (${p.status}) — ${p.stack.join(', ')}`,
+    keywords: `case study architecture ${p.summary}`,
+    to: `/work/${p.slug}`,
+  }));
+
+  const faqActions: PaletteAction[] = SITE_CONFIG.faqs.map((faq) => ({
+    id: `faq-${faq.slug}`,
+    group: 'FAQ',
+    label: faq.question,
+    subtitle: faq.category,
+    keywords: `${faq.question} ${faq.answer} ${faq.category}`,
+    to: `/faq#${faq.slug}`,
+  }));
+
+  const quickActions: PaletteAction[] = [
+    {
+      id: 'act-wizard',
+      group: 'Actions',
+      label: 'Launch 4-Step Guided Scope Wizard',
+      subtitle: 'Structured module-by-module project scoping flow',
+      keywords: 'wizard scope guided questionnaire start project',
+      to: '/contact?mode=wizard',
+    },
+    {
+      id: 'act-ai',
+      group: 'Actions',
+      label: 'Ask INSYRAA AI Consultant',
+      subtitle: 'Interactive capability Q&A and structured brief builder',
+      keywords: 'ai gemini consultant brief',
+    },
+    {
+      id: 'act-copy-email',
+      group: 'Actions',
+      label: `Copy Email (${SITE_CONFIG.contact.email})`,
+      subtitle: 'Copy the INSYRAA email address to the clipboard',
+      keywords: 'email copy mailto',
+    },
+  ];
+
+  return [...quickActions, ...navActions, ...serviceActions, ...workActions, ...faqActions];
+}
+
+export const searchPalette = buildSearch(paletteActions());
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
   const navigate = useNavigate();
@@ -50,171 +229,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     []
   );
 
-  const actions = useMemo<PaletteAction[]>(() => {
-    const go = (to: string) => () => {
-      onClose();
-      navigate(to);
-    };
-
-    const navActions: PaletteAction[] = [
-      {
-        id: 'nav-home',
-        group: 'Navigation',
-        label: 'Home',
-        subtitle: 'INSYRAA overview and architectural build showcase',
-        keywords: 'home landing overview start insyraa',
-        run: go('/'),
-      },
-      {
-        id: 'nav-services',
-        group: 'Navigation',
-        label: 'Services Index',
-        subtitle: 'All 8 modular engineering, AI, cloud, and design services',
-        keywords: 'services capabilities modules web ai design seo cloud security',
-        run: go('/services'),
-      },
-      {
-        id: 'nav-work',
-        group: 'Navigation',
-        label: 'Work & Systems',
-        subtitle: 'INSYRAA case studies and engineering architecture breakdowns',
-        keywords: 'work portfolio case studies projects systems',
-        run: go('/work'),
-      },
-      {
-        id: 'nav-process',
-        group: 'Navigation',
-        label: '5-Stage Engineering Process',
-        subtitle: 'Discover, Strategise, Design, Engineer, Launch & Evolve',
-        keywords: 'process workflow timeline stages delivery',
-        run: go('/process'),
-      },
-      {
-        id: 'nav-tools',
-        group: 'Navigation',
-        label: 'QR Code Generator',
-        subtitle: 'Browser-local QR encoder with PNG and SVG downloads',
-        keywords: 'tools utility qr code generator png svg url',
-        run: go('/tools'),
-      },
-      {
-        id: 'nav-about',
-        group: 'Navigation',
-        label: 'About INSYRAA',
-        subtitle: 'Company overview, engineering mission, and focus',
-        keywords: 'about company mission vision insyraa',
-        run: go('/about'),
-      },
-      {
-        id: 'nav-faq',
-        group: 'Navigation',
-        label: 'FAQ & Answers',
-        subtitle: 'Questions on scoping, engineering workflow, AI assistant, and tools',
-        keywords: 'faq answers help questions scoping',
-        run: go('/faq'),
-      },
-      {
-        id: 'nav-contact',
-        group: 'Navigation',
-        label: 'Contact & Project Enquiry',
-        subtitle: 'Submit a project brief or start the 4-step guided wizard',
-        keywords: 'contact enquiry hire quote email phone whatsapp',
-        run: go('/contact'),
-      },
-    ];
-
-    const serviceActions: PaletteAction[] = SITE_CONFIG.services.map((s) => ({
-      id: `svc-${s.slug}`,
-      group: 'Services',
-      label: s.title,
-      subtitle: `${s.code} — ${s.tagline}`,
-      keywords: `${s.title} ${s.shortTitle} ${s.stack.join(' ')} ${s.tagline}`,
-      run: go(`/services/${s.slug}`),
-    }));
-
-    const workActions: PaletteAction[] = SITE_CONFIG.projects.map((p) => ({
-      id: `work-${p.slug}`,
-      group: 'Case Studies',
-      label: p.title,
-      subtitle: `${p.category} (${p.status}) — ${p.stack.join(', ')}`,
-      keywords: `${p.title} ${p.category} ${p.status} ${p.stack.join(' ')} ${p.summary}`,
-      run: go(`/work/${p.slug}`),
-    }));
-
-    const faqActions: PaletteAction[] = SITE_CONFIG.faqs.map((faq) => ({
-      id: `faq-${faq.slug}`,
-      group: 'FAQ',
-      label: faq.question,
-      subtitle: faq.category,
-      keywords: `${faq.question} ${faq.answer} ${faq.category}`,
-      run: go('/faq'),
-    }));
-
-    const quickActions: PaletteAction[] = [
-      {
-        id: 'act-wizard',
-        group: 'Actions',
-        label: 'Launch 4-Step Guided Scope Wizard',
-        subtitle: 'Structured module-by-module project scoping flow',
-        keywords: 'wizard scope guided questionnaire start project',
-        run: go('/contact?mode=wizard'),
-      },
-      {
-        id: 'act-ai',
-        group: 'Actions',
-        label: 'Ask INSYRAA AI Consultant',
-        subtitle: 'Interactive capability Q&A and structured brief builder',
-        keywords: 'ai chatbot gemini consultant brief',
-        run: () => {
-          onClose();
-          window.dispatchEvent(new Event('insyraa:open-consultant'));
-        },
-      },
-      {
-        id: 'act-copy-email',
-        group: 'Actions',
-        label: `Copy Contact Email (${SITE_CONFIG.contact.email})`,
-        subtitle: 'Copy direct INSYRAA contact address to clipboard',
-        keywords: 'email copy contact mailto',
-        run: () => {
-          void navigator.clipboard?.writeText(SITE_CONFIG.contact.email);
-          setCopiedEmail(true);
-          window.setTimeout(() => setCopiedEmail(false), 1400);
-        },
-      },
-    ];
-
-    return [...quickActions, ...navActions, ...serviceActions, ...workActions, ...faqActions];
-  }, [navigate, onClose]);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) {
-      return actions;
+  const run = (action: PaletteAction) => {
+    if (action.id === 'act-copy-email') {
+      void navigator.clipboard?.writeText(SITE_CONFIG.contact.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1400);
+      return;
     }
+    onClose();
+    if (action.to) navigate(action.to);
+    else if (action.id === 'act-ai') window.dispatchEvent(new Event('insyraa:open-consultant'));
+  };
 
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const scored = actions
-      .map((item) => {
-        const label = item.label.toLowerCase();
-        const haystack = `${label} ${item.group.toLowerCase()} ${item.subtitle.toLowerCase()} ${item.keywords.toLowerCase()}`;
-        const matches = tokens.every((token) => haystack.includes(token));
-        if (!matches) return null;
-
-        let rank = 2;
-        if (label === q) rank = 0;
-        else if (label.startsWith(q)) rank = 1;
-        else if (label.includes(q)) rank = 1.5;
-
-        return { item, rank };
-      })
-      .filter((entry): entry is { item: PaletteAction; rank: number } => entry !== null);
-
-    scored.sort((a, b) => a.rank - b.rank);
-    return scored.map((entry) => entry.item);
-  }, [actions, query]);
+  const filtered = useMemo(() => searchPalette(query), [query]);
 
   const groupedResults = useMemo(() => {
+    if (query.trim())
+      return [
+        {
+          group: 'Search results',
+          entries: filtered.map((item, flatIndex) => ({ item, flatIndex })),
+        },
+      ];
     const map = new Map<SearchGroup, Array<{ item: PaletteAction; flatIndex: number }>>();
     for (const grp of GROUP_ORDER) {
       map.set(grp, []);
@@ -225,7 +261,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     return GROUP_ORDER.map((grp) => ({ group: grp, entries: map.get(grp) || [] })).filter(
       (section) => section.entries.length > 0
     );
-  }, [filtered]);
+  }, [filtered, query]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -276,7 +312,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       );
     } else if (e.key === 'Enter' && filtered[activeIndex]) {
       e.preventDefault();
-      filtered[activeIndex].run();
+      run(filtered[activeIndex]);
     }
   };
 
@@ -291,7 +327,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         <Copy className={cls} />
       );
     }
-    if (item.id === 'nav-tools') return <Wrench className={cls} />;
+    if (item.id === 'nav-tools' || item.id.startsWith('tool-')) return <Wrench className={cls} />;
     if (item.group === 'Case Studies') return <Briefcase className={cls} />;
     if (item.group === 'Services') return <Layers className={cls} />;
     if (item.group === 'FAQ' || item.id === 'nav-faq') return <HelpCircle className={cls} />;
@@ -305,6 +341,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       role="dialog"
       aria-modal="true"
       aria-label="Global site search"
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>('input,button');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -319,11 +365,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             ref={inputRef}
             type="text"
             value={query}
+            maxLength={200}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
             placeholder="Search pages, services, projects, or FAQs..."
             aria-label="Search quick navigation commands and technical topics"
-            className="flex-1 min-h-[36px] bg-transparent text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
+            className="flex-1 min-w-0 min-h-11 bg-transparent text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)]"
           />
           {query && (
             <button
@@ -333,7 +380,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                 inputRef.current?.focus();
               }}
               aria-label="Clear search query"
-              className="inline-flex h-9 px-2 items-center justify-center rounded-lg text-xs text-[var(--color-fg-subtle)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
+              className="inline-flex h-11 px-2 items-center justify-center rounded-lg text-xs text-[var(--color-fg-subtle)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
             >
               Clear
             </button>
@@ -342,12 +389,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
+        <span className="sr-only" role="status">
+          {filtered.length} results. {filtered[activeIndex]?.label}
+        </span>
         <div className="max-h-[58vh] overflow-y-auto p-3 space-y-4">
           {filtered.length === 0 ? (
             <div className="px-4 py-8 text-center space-y-2">
@@ -357,7 +407,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
               </p>
               <p className="text-xs text-[var(--color-fg-subtle)]">
                 Try searching for a service (&ldquo;AI Automation&rdquo;), a stack topic
-                (&ldquo;PostgreSQL&rdquo;, &ldquo;Kubernetes&rdquo;), or &ldquo;QR&rdquo;.
+                (&ldquo;React&rdquo;, &ldquo;MongoDB&rdquo;), or &ldquo;QR&rdquo;.
               </p>
             </div>
           ) : (
@@ -377,7 +427,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
                         }}
                         type="button"
                         onMouseEnter={() => setActiveIndex(flatIndex)}
-                        onClick={item.run}
+                        onClick={() => run(item)}
                         className={`w-full min-h-[44px] flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors cursor-pointer ${
                           selected
                             ? 'bg-[var(--color-badge-active-bg)] border border-[var(--color-badge-active-bd)] text-[var(--color-fg)]'

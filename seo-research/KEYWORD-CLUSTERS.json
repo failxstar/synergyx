@@ -1,0 +1,1562 @@
+[
+  {
+    "path": "/",
+    "topic": "INSYRAA",
+    "queries": [
+      "insyraa"
+    ]
+  },
+  {
+    "path": "/services",
+    "topic": "software engineering services",
+    "queries": [
+      "software engineering services"
+    ]
+  },
+  {
+    "path": "/work",
+    "topic": "software engineering case studies",
+    "queries": [
+      "software engineering case studies"
+    ]
+  },
+  {
+    "path": "/process",
+    "topic": "software development process",
+    "queries": [
+      "software development process"
+    ]
+  },
+  {
+    "path": "/about",
+    "topic": "INSYRAA team",
+    "queries": [
+      "insyraa team"
+    ]
+  },
+  {
+    "path": "/faq",
+    "topic": "INSYRAA FAQ",
+    "queries": [
+      "insyraa faq"
+    ]
+  },
+  {
+    "path": "/tools",
+    "topic": "browser tools",
+    "queries": [
+      "browser tools"
+    ]
+  },
+  {
+    "path": "/contact",
+    "topic": "contact INSYRAA",
+    "queries": [
+      "contact insyraa",
+      "contact email",
+      "project enquiry",
+      "project inquiry",
+      "guided scope wizard",
+      "start a project"
+    ]
+  },
+  {
+    "path": "/privacy",
+    "topic": "INSYRAA privacy policy",
+    "queries": [
+      "insyraa privacy policy"
+    ]
+  },
+  {
+    "path": "/terms",
+    "topic": "INSYRAA terms of service",
+    "queries": [
+      "insyraa terms of service"
+    ]
+  },
+  {
+    "path": "/work/ai-discovery-brief-engine",
+    "topic": "INSYRAA AI Discovery & Brief Engine",
+    "queries": [
+      "insyraa ai discovery & brief engine",
+      "insyraa ai discovery & brief engine architecture",
+      "insyraa ai discovery & brief engine case study"
+    ]
+  },
+  {
+    "path": "/work/enquiry-admin-operations",
+    "topic": "Enquiry & Operations Control Platform",
+    "queries": [
+      "enquiry & operations control platform",
+      "enquiry & operations control platform architecture",
+      "enquiry & operations control platform case study"
+    ]
+  },
+  {
+    "path": "/work/browser-local-qr-studio",
+    "topic": "Browser-Local QR Code Utility",
+    "queries": [
+      "browser-local qr code utility",
+      "browser-local qr code utility architecture",
+      "browser-local qr code utility case study"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "web application development",
+    "queries": [
+      "insyraa web & mobile development",
+      "how can i replace manual data entry?",
+      "request a client portal",
+      "should we start with a web portal or a mobile app?",
+      "what affects the cost of a first release?",
+      "what if the notification email never arrives?",
+      "web application development in tamil nadu",
+      "tamil nadu web application development",
+      "web application development for tamil nadu businesses",
+      "web application development",
+      "insyraa web application development",
+      "how does insyraa approach web application development?",
+      "request a proposal for web application development",
+      "web application development for startups",
+      "startups looking for web application development",
+      "web application development for founders",
+      "founders looking for web application development",
+      "web application development for growing businesses",
+      "growing businesses looking for web application development",
+      "web application development for product teams",
+      "product teams looking for web application development",
+      "web application development for established organizations",
+      "established organizations looking for web application development",
+      "web application development using react",
+      "web application development with react for startups",
+      "web application development with react for founders",
+      "web application development with react for growing businesses",
+      "web application development with react for product teams",
+      "web application development with react for established organizations",
+      "web application development using node.js",
+      "web application development with node.js for startups",
+      "web application development with node.js for founders",
+      "web application development with node.js for growing businesses",
+      "web application development with node.js for product teams",
+      "web application development with node.js for established organizations",
+      "web application development using typescript",
+      "web application development with typescript for startups",
+      "web application development with typescript for founders",
+      "web application development with typescript for growing businesses",
+      "web application development with typescript for product teams",
+      "web application development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "mobile app development",
+    "queries": [
+      "mobile app developers chennai",
+      "சென்னை செயலி உருவாக்கம்",
+      "mobile app development in tamil nadu",
+      "tamil nadu mobile app development",
+      "mobile app development for tamil nadu businesses",
+      "mobile app development",
+      "insyraa mobile app development",
+      "how does insyraa approach mobile app development?",
+      "request a proposal for mobile app development",
+      "mobile app development for startups",
+      "startups looking for mobile app development",
+      "mobile app development for founders",
+      "founders looking for mobile app development",
+      "mobile app development for growing businesses",
+      "growing businesses looking for mobile app development",
+      "mobile app development for product teams",
+      "product teams looking for mobile app development",
+      "mobile app development for established organizations",
+      "established organizations looking for mobile app development",
+      "mobile app development using typescript",
+      "mobile app development with typescript for startups",
+      "mobile app development with typescript for founders",
+      "mobile app development with typescript for growing businesses",
+      "mobile app development with typescript for product teams",
+      "mobile app development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "SaaS MVP development",
+    "queries": [
+      "saas mvp development in tamil nadu",
+      "tamil nadu saas mvp development",
+      "saas mvp development for tamil nadu businesses",
+      "saas mvp development",
+      "insyraa saas mvp development",
+      "how does insyraa approach saas mvp development?",
+      "request a proposal for saas mvp development",
+      "saas mvp development for startups",
+      "startups looking for saas mvp development",
+      "saas mvp development for founders",
+      "founders looking for saas mvp development",
+      "saas mvp development for growing businesses",
+      "growing businesses looking for saas mvp development",
+      "saas mvp development for product teams",
+      "product teams looking for saas mvp development",
+      "saas mvp development for established organizations",
+      "established organizations looking for saas mvp development",
+      "saas mvp development using react",
+      "saas mvp development with react for startups",
+      "saas mvp development with react for founders",
+      "saas mvp development with react for growing businesses",
+      "saas mvp development with react for product teams",
+      "saas mvp development with react for established organizations",
+      "saas mvp development using node.js",
+      "saas mvp development with node.js for startups",
+      "saas mvp development with node.js for founders",
+      "saas mvp development with node.js for growing businesses",
+      "saas mvp development with node.js for product teams",
+      "saas mvp development with node.js for established organizations",
+      "saas mvp development using typescript",
+      "saas mvp development with typescript for startups",
+      "saas mvp development with typescript for founders",
+      "saas mvp development with typescript for growing businesses",
+      "saas mvp development with typescript for product teams",
+      "saas mvp development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "client portal development",
+    "queries": [
+      "client portal development tiruppur",
+      "client portal development in tamil nadu",
+      "tamil nadu client portal development",
+      "client portal development for tamil nadu businesses",
+      "client portal development",
+      "insyraa client portal development",
+      "how does insyraa approach client portal development?",
+      "request a proposal for client portal development",
+      "client portal development for startups",
+      "startups looking for client portal development",
+      "client portal development for founders",
+      "founders looking for client portal development",
+      "client portal development for growing businesses",
+      "growing businesses looking for client portal development",
+      "client portal development for product teams",
+      "product teams looking for client portal development",
+      "client portal development for established organizations",
+      "established organizations looking for client portal development",
+      "client portal development using react",
+      "client portal development with react for startups",
+      "client portal development with react for founders",
+      "client portal development with react for growing businesses",
+      "client portal development with react for product teams",
+      "client portal development with react for established organizations",
+      "client portal development using node.js",
+      "client portal development with node.js for startups",
+      "client portal development with node.js for founders",
+      "client portal development with node.js for growing businesses",
+      "client portal development with node.js for product teams",
+      "client portal development with node.js for established organizations",
+      "client portal development using typescript",
+      "client portal development with typescript for startups",
+      "client portal development with typescript for founders",
+      "client portal development with typescript for growing businesses",
+      "client portal development with typescript for product teams",
+      "client portal development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "custom software development",
+    "queries": [
+      "custom software development company in tamilnadu",
+      "மென்பொருள் உருவாக்கம் தமிழ்நாடு",
+      "custom software development in tamil nadu",
+      "tamil nadu custom software development",
+      "custom software development for tamil nadu businesses",
+      "custom software development",
+      "insyraa custom software development",
+      "how does insyraa approach custom software development?",
+      "request a proposal for custom software development",
+      "custom software development for startups",
+      "startups looking for custom software development",
+      "custom software development for founders",
+      "founders looking for custom software development",
+      "custom software development for growing businesses",
+      "growing businesses looking for custom software development",
+      "custom software development for product teams",
+      "product teams looking for custom software development",
+      "custom software development for established organizations",
+      "established organizations looking for custom software development",
+      "custom software development using react",
+      "custom software development with react for startups",
+      "custom software development with react for founders",
+      "custom software development with react for growing businesses",
+      "custom software development with react for product teams",
+      "custom software development with react for established organizations",
+      "custom software development using node.js",
+      "custom software development with node.js for startups",
+      "custom software development with node.js for founders",
+      "custom software development with node.js for growing businesses",
+      "custom software development with node.js for product teams",
+      "custom software development with node.js for established organizations",
+      "custom software development using typescript",
+      "custom software development with typescript for startups",
+      "custom software development with typescript for founders",
+      "custom software development with typescript for growing businesses",
+      "custom software development with typescript for product teams",
+      "custom software development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "business dashboard development",
+    "queries": [
+      "business dashboard development in tamil nadu",
+      "tamil nadu business dashboard development",
+      "business dashboard development for tamil nadu businesses",
+      "business dashboard development",
+      "insyraa business dashboard development",
+      "how does insyraa approach business dashboard development?",
+      "request a proposal for business dashboard development",
+      "business dashboard development for startups",
+      "startups looking for business dashboard development",
+      "business dashboard development for founders",
+      "founders looking for business dashboard development",
+      "business dashboard development for growing businesses",
+      "growing businesses looking for business dashboard development",
+      "business dashboard development for product teams",
+      "product teams looking for business dashboard development",
+      "business dashboard development for established organizations",
+      "established organizations looking for business dashboard development",
+      "business dashboard development using react",
+      "business dashboard development with react for startups",
+      "business dashboard development with react for founders",
+      "business dashboard development with react for growing businesses",
+      "business dashboard development with react for product teams",
+      "business dashboard development with react for established organizations",
+      "business dashboard development using node.js",
+      "business dashboard development with node.js for startups",
+      "business dashboard development with node.js for founders",
+      "business dashboard development with node.js for growing businesses",
+      "business dashboard development with node.js for product teams",
+      "business dashboard development with node.js for established organizations",
+      "business dashboard development using typescript",
+      "business dashboard development with typescript for startups",
+      "business dashboard development with typescript for founders",
+      "business dashboard development with typescript for growing businesses",
+      "business dashboard development with typescript for product teams",
+      "business dashboard development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/web-mobile-development",
+    "topic": "REST API development",
+    "queries": [
+      "rest api development in tamil nadu",
+      "tamil nadu rest api development",
+      "rest api development for tamil nadu businesses",
+      "rest api development",
+      "insyraa rest api development",
+      "how does insyraa approach rest api development?",
+      "request a proposal for rest api development",
+      "rest api development for startups",
+      "startups looking for rest api development",
+      "rest api development for founders",
+      "founders looking for rest api development",
+      "rest api development for growing businesses",
+      "growing businesses looking for rest api development",
+      "rest api development for product teams",
+      "product teams looking for rest api development",
+      "rest api development for established organizations",
+      "established organizations looking for rest api development",
+      "rest api development using node.js",
+      "rest api development with node.js for startups",
+      "rest api development with node.js for founders",
+      "rest api development with node.js for growing businesses",
+      "rest api development with node.js for product teams",
+      "rest api development with node.js for established organizations",
+      "rest api development using typescript",
+      "rest api development with typescript for startups",
+      "rest api development with typescript for founders",
+      "rest api development with typescript for growing businesses",
+      "rest api development with typescript for product teams",
+      "rest api development with typescript for established organizations"
+    ]
+  },
+  {
+    "path": "/services/ai-automation",
+    "topic": "AI assistant development",
+    "queries": [
+      "insyraa ai automation & assistants",
+      "how can i qualify leads automatically?",
+      "request a lead qualification assistant",
+      "which part of a quotation request should we automate?",
+      "when is a form better than an ai chatbot?",
+      "who checks the brief before it becomes an enquiry?",
+      "ai assistant development in tamil nadu",
+      "tamil nadu ai assistant development",
+      "ai assistant development for tamil nadu businesses",
+      "ai assistant development",
+      "insyraa ai assistant development",
+      "how does insyraa approach ai assistant development?",
+      "request a proposal for ai assistant development",
+      "ai assistant development for startups",
+      "startups looking for ai assistant development",
+      "ai assistant development for founders",
+      "founders looking for ai assistant development",
+      "ai assistant development for growing businesses",
+      "growing businesses looking for ai assistant development",
+      "ai assistant development for product teams",
+      "product teams looking for ai assistant development",
+      "ai assistant development for established organizations",
+      "established organizations looking for ai assistant development",
+      "ai assistant development using google gemini",
+      "ai assistant development with google gemini for startups",
+      "ai assistant development with google gemini for founders",
+      "ai assistant development with google gemini for growing businesses",
+      "ai assistant development with google gemini for product teams",
+      "ai assistant development with google gemini for established organizations",
+      "ai assistant development using node.js",
+      "ai assistant development with node.js for startups",
+      "ai assistant development with node.js for founders",
+      "ai assistant development with node.js for growing businesses",
+      "ai assistant development with node.js for product teams",
+      "ai assistant development with node.js for established organizations",
+      "artificial intelligence assistant development"
+    ]
+  },
+  {
+    "path": "/services/ai-automation",
+    "topic": "AI workflow automation",
+    "queries": [
+      "ai automation company in tamil nadu",
+      "செயற்கை நுண்ணறிவு தானியக்கம் கோவை",
+      "ai workflow automation in tamil nadu",
+      "tamil nadu ai workflow automation",
+      "ai workflow automation for tamil nadu businesses",
+      "ai workflow automation",
+      "insyraa ai workflow automation",
+      "how does insyraa approach ai workflow automation?",
+      "request a proposal for ai workflow automation",
+      "ai workflow automation for startups",
+      "startups looking for ai workflow automation",
+      "ai workflow automation for founders",
+      "founders looking for ai workflow automation",
+      "ai workflow automation for growing businesses",
+      "growing businesses looking for ai workflow automation",
+      "ai workflow automation for product teams",
+      "product teams looking for ai workflow automation",
+      "ai workflow automation for established organizations",
+      "established organizations looking for ai workflow automation",
+      "ai workflow automation using google gemini",
+      "ai workflow automation with google gemini for startups",
+      "ai workflow automation with google gemini for founders",
+      "ai workflow automation with google gemini for growing businesses",
+      "ai workflow automation with google gemini for product teams",
+      "ai workflow automation with google gemini for established organizations",
+      "ai workflow automation using node.js",
+      "ai workflow automation with node.js for startups",
+      "ai workflow automation with node.js for founders",
+      "ai workflow automation with node.js for growing businesses",
+      "ai workflow automation with node.js for product teams",
+      "ai workflow automation with node.js for established organizations",
+      "artificial intelligence workflow automation"
+    ]
+  },
+  {
+    "path": "/services/ai-automation",
+    "topic": "AI chatbot development",
+    "queries": [
+      "ai chatbot development coimbatore",
+      "ai chatbot development in tamil nadu",
+      "tamil nadu ai chatbot development",
+      "ai chatbot development for tamil nadu businesses",
+      "ai chatbot development",
+      "insyraa ai chatbot development",
+      "how does insyraa approach ai chatbot development?",
+      "request a proposal for ai chatbot development",
+      "ai chatbot development for startups",
+      "startups looking for ai chatbot development",
+      "ai chatbot development for founders",
+      "founders looking for ai chatbot development",
+      "ai chatbot development for growing businesses",
+      "growing businesses looking for ai chatbot development",
+      "ai chatbot development for product teams",
+      "product teams looking for ai chatbot development",
+      "ai chatbot development for established organizations",
+      "established organizations looking for ai chatbot development",
+      "ai chatbot development using google gemini",
+      "ai chatbot development with google gemini for startups",
+      "ai chatbot development with google gemini for founders",
+      "ai chatbot development with google gemini for growing businesses",
+      "ai chatbot development with google gemini for product teams",
+      "ai chatbot development with google gemini for established organizations",
+      "ai chatbot development using node.js",
+      "ai chatbot development with node.js for startups",
+      "ai chatbot development with node.js for founders",
+      "ai chatbot development with node.js for growing businesses",
+      "ai chatbot development with node.js for product teams",
+      "ai chatbot development with node.js for established organizations",
+      "artificial intelligence chatbot development"
+    ]
+  },
+  {
+    "path": "/services/ai-automation",
+    "topic": "AI lead qualification",
+    "queries": [
+      "ai lead qualification in tamil nadu",
+      "tamil nadu ai lead qualification",
+      "ai lead qualification for tamil nadu businesses",
+      "ai lead qualification",
+      "insyraa ai lead qualification",
+      "how does insyraa approach ai lead qualification?",
+      "request a proposal for ai lead qualification",
+      "ai lead qualification for startups",
+      "startups looking for ai lead qualification",
+      "ai lead qualification for founders",
+      "founders looking for ai lead qualification",
+      "ai lead qualification for growing businesses",
+      "growing businesses looking for ai lead qualification",
+      "ai lead qualification for product teams",
+      "product teams looking for ai lead qualification",
+      "ai lead qualification for established organizations",
+      "established organizations looking for ai lead qualification",
+      "ai lead qualification using google gemini",
+      "ai lead qualification with google gemini for startups",
+      "ai lead qualification with google gemini for founders",
+      "ai lead qualification with google gemini for growing businesses",
+      "ai lead qualification with google gemini for product teams",
+      "ai lead qualification with google gemini for established organizations",
+      "ai lead qualification using node.js",
+      "ai lead qualification with node.js for startups",
+      "ai lead qualification with node.js for founders",
+      "ai lead qualification with node.js for growing businesses",
+      "ai lead qualification with node.js for product teams",
+      "ai lead qualification with node.js for established organizations",
+      "artificial intelligence lead qualification"
+    ]
+  },
+  {
+    "path": "/services/product-ui-ux-design",
+    "topic": "UI/UX design",
+    "queries": [
+      "insyraa product & ui/ux design",
+      "how can i simplify a product interface?",
+      "request a reusable design system",
+      "how do we test a form in tamil and english?",
+      "what should the prototype show beyond the main screen?",
+      "ui ux design agency in madurai",
+      "ui/ux design in tamil nadu",
+      "tamil nadu ui/ux design",
+      "ui/ux design for tamil nadu businesses",
+      "ui/ux design",
+      "insyraa ui/ux design",
+      "how does insyraa approach ui/ux design?",
+      "request a proposal for ui/ux design",
+      "ui/ux design for startups",
+      "startups looking for ui/ux design",
+      "ui/ux design for founders",
+      "founders looking for ui/ux design",
+      "ui/ux design for growing businesses",
+      "growing businesses looking for ui/ux design",
+      "ui/ux design for product teams",
+      "product teams looking for ui/ux design",
+      "ui/ux design for established organizations",
+      "established organizations looking for ui/ux design",
+      "ui/ux design using react",
+      "ui/ux design with react for startups",
+      "ui/ux design with react for founders",
+      "ui/ux design with react for growing businesses",
+      "ui/ux design with react for product teams",
+      "ui/ux design with react for established organizations",
+      "ui/ux design using tailwind css",
+      "ui/ux design with tailwind css for startups",
+      "ui/ux design with tailwind css for founders",
+      "ui/ux design with tailwind css for growing businesses",
+      "ui/ux design with tailwind css for product teams",
+      "ui/ux design with tailwind css for established organizations",
+      "ui ux design"
+    ]
+  },
+  {
+    "path": "/services/product-ui-ux-design",
+    "topic": "product design",
+    "queries": [
+      "product design tamil-nadu",
+      "product design in tamil nadu",
+      "tamil nadu product design",
+      "product design for tamil nadu businesses",
+      "product design",
+      "insyraa product design",
+      "how does insyraa approach product design?",
+      "request a proposal for product design",
+      "product design for startups",
+      "startups looking for product design",
+      "product design for founders",
+      "founders looking for product design",
+      "product design for growing businesses",
+      "growing businesses looking for product design",
+      "product design for product teams",
+      "product teams looking for product design",
+      "product design for established organizations",
+      "established organizations looking for product design",
+      "product design using react",
+      "product design with react for startups",
+      "product design with react for founders",
+      "product design with react for growing businesses",
+      "product design with react for product teams",
+      "product design with react for established organizations",
+      "product design using tailwind css",
+      "product design with tailwind css for startups",
+      "product design with tailwind css for founders",
+      "product design with tailwind css for growing businesses",
+      "product design with tailwind css for product teams",
+      "product design with tailwind css for established organizations"
+    ]
+  },
+  {
+    "path": "/services/product-ui-ux-design",
+    "topic": "design system development",
+    "queries": [
+      "design system development in tamil nadu",
+      "tamil nadu design system development",
+      "design system development for tamil nadu businesses",
+      "design system development",
+      "insyraa design system development",
+      "how does insyraa approach design system development?",
+      "request a proposal for design system development",
+      "design system development for startups",
+      "startups looking for design system development",
+      "design system development for founders",
+      "founders looking for design system development",
+      "design system development for growing businesses",
+      "growing businesses looking for design system development",
+      "design system development for product teams",
+      "product teams looking for design system development",
+      "design system development for established organizations",
+      "established organizations looking for design system development",
+      "design system development using react",
+      "design system development with react for startups",
+      "design system development with react for founders",
+      "design system development with react for growing businesses",
+      "design system development with react for product teams",
+      "design system development with react for established organizations",
+      "design system development using tailwind css",
+      "design system development with tailwind css for startups",
+      "design system development with tailwind css for founders",
+      "design system development with tailwind css for growing businesses",
+      "design system development with tailwind css for product teams",
+      "design system development with tailwind css for established organizations"
+    ]
+  },
+  {
+    "path": "/services/product-ui-ux-design",
+    "topic": "interactive prototyping",
+    "queries": [
+      "interactive prototyping in tamil nadu",
+      "tamil nadu interactive prototyping",
+      "interactive prototyping for tamil nadu businesses",
+      "interactive prototyping",
+      "insyraa interactive prototyping",
+      "how does insyraa approach interactive prototyping?",
+      "request a proposal for interactive prototyping",
+      "interactive prototyping for startups",
+      "startups looking for interactive prototyping",
+      "interactive prototyping for founders",
+      "founders looking for interactive prototyping",
+      "interactive prototyping for growing businesses",
+      "growing businesses looking for interactive prototyping",
+      "interactive prototyping for product teams",
+      "product teams looking for interactive prototyping",
+      "interactive prototyping for established organizations",
+      "established organizations looking for interactive prototyping",
+      "interactive prototyping using react",
+      "interactive prototyping with react for startups",
+      "interactive prototyping with react for founders",
+      "interactive prototyping with react for growing businesses",
+      "interactive prototyping with react for product teams",
+      "interactive prototyping with react for established organizations",
+      "interactive prototyping using tailwind css",
+      "interactive prototyping with tailwind css for startups",
+      "interactive prototyping with tailwind css for founders",
+      "interactive prototyping with tailwind css for growing businesses",
+      "interactive prototyping with tailwind css for product teams",
+      "interactive prototyping with tailwind css for established organizations"
+    ]
+  },
+  {
+    "path": "/services/branding-identity",
+    "topic": "brand identity design",
+    "queries": [
+      "insyraa branding & visual identity",
+      "how can i refresh a brand identity?",
+      "request a brand launch kit",
+      "will the same logo work on a shopfront and a phone?",
+      "how should we choose colours for a bilingual launch?",
+      "brand identity design trichy",
+      "brand identity design in tamil nadu",
+      "tamil nadu brand identity design",
+      "brand identity design for tamil nadu businesses",
+      "brand identity design",
+      "insyraa brand identity design",
+      "how does insyraa approach brand identity design?",
+      "request a proposal for brand identity design",
+      "brand identity design for startups",
+      "startups looking for brand identity design",
+      "brand identity design for founders",
+      "founders looking for brand identity design",
+      "brand identity design for growing businesses",
+      "growing businesses looking for brand identity design",
+      "brand identity design for product teams",
+      "product teams looking for brand identity design",
+      "brand identity design for established organizations",
+      "established organizations looking for brand identity design"
+    ]
+  },
+  {
+    "path": "/services/branding-identity",
+    "topic": "logo design",
+    "queries": [
+      "லோகோ வடிவமைப்பு தமிழ்நாடு",
+      "logo design in tamil nadu",
+      "tamil nadu logo design",
+      "logo design for tamil nadu businesses",
+      "logo design",
+      "insyraa logo design",
+      "how does insyraa approach logo design?",
+      "request a proposal for logo design",
+      "logo design for startups",
+      "startups looking for logo design",
+      "logo design for founders",
+      "founders looking for logo design",
+      "logo design for growing businesses",
+      "growing businesses looking for logo design",
+      "logo design for product teams",
+      "product teams looking for logo design",
+      "logo design for established organizations",
+      "established organizations looking for logo design"
+    ]
+  },
+  {
+    "path": "/services/branding-identity",
+    "topic": "visual identity design",
+    "queries": [
+      "visual identity design in tamil nadu",
+      "tamil nadu visual identity design",
+      "visual identity design for tamil nadu businesses",
+      "visual identity design",
+      "insyraa visual identity design",
+      "how does insyraa approach visual identity design?",
+      "request a proposal for visual identity design",
+      "visual identity design for startups",
+      "startups looking for visual identity design",
+      "visual identity design for founders",
+      "founders looking for visual identity design",
+      "visual identity design for growing businesses",
+      "growing businesses looking for visual identity design",
+      "visual identity design for product teams",
+      "product teams looking for visual identity design",
+      "visual identity design for established organizations",
+      "established organizations looking for visual identity design"
+    ]
+  },
+  {
+    "path": "/services/seo-growth",
+    "topic": "technical SEO",
+    "queries": [
+      "insyraa seo & digital growth",
+      "how can i improve website performance?",
+      "request a technical seo audit",
+      "do we need a separate page for every city we serve?",
+      "why is a page in the sitemap but missing from google?",
+      "technical seo agency chennai",
+      "seo services in tamilnadu",
+      "technical seo in tamil nadu",
+      "tamil nadu technical seo",
+      "technical seo for tamil nadu businesses",
+      "technical seo",
+      "insyraa technical seo",
+      "how does insyraa approach technical seo?",
+      "request a proposal for technical seo",
+      "technical seo for startups",
+      "startups looking for technical seo",
+      "technical seo for founders",
+      "founders looking for technical seo",
+      "technical seo for growing businesses",
+      "growing businesses looking for technical seo",
+      "technical seo for product teams",
+      "product teams looking for technical seo",
+      "technical seo for established organizations",
+      "established organizations looking for technical seo",
+      "technical seo using lighthouse",
+      "technical seo with lighthouse for startups",
+      "technical seo with lighthouse for founders",
+      "technical seo with lighthouse for growing businesses",
+      "technical seo with lighthouse for product teams",
+      "technical seo with lighthouse for established organizations"
+    ]
+  },
+  {
+    "path": "/services/seo-growth",
+    "topic": "Core Web Vitals optimization",
+    "queries": [
+      "core web vitals optimization in tamil nadu",
+      "tamil nadu core web vitals optimization",
+      "core web vitals optimization for tamil nadu businesses",
+      "core web vitals optimization",
+      "insyraa core web vitals optimization",
+      "how does insyraa approach core web vitals optimization?",
+      "request a proposal for core web vitals optimization",
+      "core web vitals optimization for startups",
+      "startups looking for core web vitals optimization",
+      "core web vitals optimization for founders",
+      "founders looking for core web vitals optimization",
+      "core web vitals optimization for growing businesses",
+      "growing businesses looking for core web vitals optimization",
+      "core web vitals optimization for product teams",
+      "product teams looking for core web vitals optimization",
+      "core web vitals optimization for established organizations",
+      "established organizations looking for core web vitals optimization",
+      "core web vitals optimization using lighthouse",
+      "core web vitals optimization with lighthouse for startups",
+      "core web vitals optimization with lighthouse for founders",
+      "core web vitals optimization with lighthouse for growing businesses",
+      "core web vitals optimization with lighthouse for product teams",
+      "core web vitals optimization with lighthouse for established organizations",
+      "core web vitals optimisation"
+    ]
+  },
+  {
+    "path": "/services/seo-growth",
+    "topic": "metadata audits",
+    "queries": [
+      "metadata audits in tamil nadu",
+      "tamil nadu metadata audits",
+      "metadata audits for tamil nadu businesses",
+      "metadata audits",
+      "insyraa metadata audits",
+      "how does insyraa approach metadata audits?",
+      "request a proposal for metadata audits",
+      "metadata audits for startups",
+      "startups looking for metadata audits",
+      "metadata audits for founders",
+      "founders looking for metadata audits",
+      "metadata audits for growing businesses",
+      "growing businesses looking for metadata audits",
+      "metadata audits for product teams",
+      "product teams looking for metadata audits",
+      "metadata audits for established organizations",
+      "established organizations looking for metadata audits"
+    ]
+  },
+  {
+    "path": "/services/seo-growth",
+    "topic": "website performance optimization",
+    "queries": [
+      "website performance optimization in tamil nadu",
+      "tamil nadu website performance optimization",
+      "website performance optimization for tamil nadu businesses",
+      "website performance optimization",
+      "insyraa website performance optimization",
+      "how does insyraa approach website performance optimization?",
+      "request a proposal for website performance optimization",
+      "website performance optimization for startups",
+      "startups looking for website performance optimization",
+      "website performance optimization for founders",
+      "founders looking for website performance optimization",
+      "website performance optimization for growing businesses",
+      "growing businesses looking for website performance optimization",
+      "website performance optimization for product teams",
+      "product teams looking for website performance optimization",
+      "website performance optimization for established organizations",
+      "established organizations looking for website performance optimization",
+      "website performance optimization using lighthouse",
+      "website performance optimization with lighthouse for startups",
+      "website performance optimization with lighthouse for founders",
+      "website performance optimization with lighthouse for growing businesses",
+      "website performance optimization with lighthouse for product teams",
+      "website performance optimization with lighthouse for established organizations",
+      "website performance optimisation"
+    ]
+  },
+  {
+    "path": "/services/cloud-hosting",
+    "topic": "cloud deployment",
+    "queries": [
+      "insyraa cloud & hosting architecture",
+      "how can i deploy a web application?",
+      "request a production deployment plan",
+      "what needs to move when we change website hosts?",
+      "why test an enquiry after the homepage loads?",
+      "vercel deployment tamil nadu",
+      "cloud deployment in tamil nadu",
+      "tamil nadu cloud deployment",
+      "cloud deployment for tamil nadu businesses",
+      "cloud deployment",
+      "insyraa cloud deployment",
+      "how does insyraa approach cloud deployment?",
+      "request a proposal for cloud deployment",
+      "cloud deployment for startups",
+      "startups looking for cloud deployment",
+      "cloud deployment for founders",
+      "founders looking for cloud deployment",
+      "cloud deployment for growing businesses",
+      "growing businesses looking for cloud deployment",
+      "cloud deployment for product teams",
+      "product teams looking for cloud deployment",
+      "cloud deployment for established organizations",
+      "established organizations looking for cloud deployment",
+      "cloud deployment using vercel",
+      "cloud deployment with vercel for startups",
+      "cloud deployment with vercel for founders",
+      "cloud deployment with vercel for growing businesses",
+      "cloud deployment with vercel for product teams",
+      "cloud deployment with vercel for established organizations"
+    ]
+  },
+  {
+    "path": "/services/cloud-hosting",
+    "topic": "serverless API deployment",
+    "queries": [
+      "serverless api deployment in tamil nadu",
+      "tamil nadu serverless api deployment",
+      "serverless api deployment for tamil nadu businesses",
+      "serverless api deployment",
+      "insyraa serverless api deployment",
+      "how does insyraa approach serverless api deployment?",
+      "request a proposal for serverless api deployment",
+      "serverless api deployment for startups",
+      "startups looking for serverless api deployment",
+      "serverless api deployment for founders",
+      "founders looking for serverless api deployment",
+      "serverless api deployment for growing businesses",
+      "growing businesses looking for serverless api deployment",
+      "serverless api deployment for product teams",
+      "product teams looking for serverless api deployment",
+      "serverless api deployment for established organizations",
+      "established organizations looking for serverless api deployment",
+      "serverless api deployment using vercel",
+      "serverless api deployment with vercel for startups",
+      "serverless api deployment with vercel for founders",
+      "serverless api deployment with vercel for growing businesses",
+      "serverless api deployment with vercel for product teams",
+      "serverless api deployment with vercel for established organizations"
+    ]
+  },
+  {
+    "path": "/services/cloud-hosting",
+    "topic": "web application hosting",
+    "queries": [
+      "web app hosting salem",
+      "web application hosting in tamil nadu",
+      "tamil nadu web application hosting",
+      "web application hosting for tamil nadu businesses",
+      "web application hosting",
+      "insyraa web application hosting",
+      "how does insyraa approach web application hosting?",
+      "request a proposal for web application hosting",
+      "web application hosting for startups",
+      "startups looking for web application hosting",
+      "web application hosting for founders",
+      "founders looking for web application hosting",
+      "web application hosting for growing businesses",
+      "growing businesses looking for web application hosting",
+      "web application hosting for product teams",
+      "product teams looking for web application hosting",
+      "web application hosting for established organizations",
+      "established organizations looking for web application hosting",
+      "web application hosting using vercel",
+      "web application hosting with vercel for startups",
+      "web application hosting with vercel for founders",
+      "web application hosting with vercel for growing businesses",
+      "web application hosting with vercel for product teams",
+      "web application hosting with vercel for established organizations"
+    ]
+  },
+  {
+    "path": "/services/network-infrastructure",
+    "topic": "API security hardening",
+    "queries": [
+      "insyraa security engineering & hardening",
+      "how can i secure a web api?",
+      "request a role-based access system",
+      "who should be able to read customer enquiries?",
+      "how do we check that permissions work?",
+      "api security kovai",
+      "api security hardening in tamil nadu",
+      "tamil nadu api security hardening",
+      "api security hardening for tamil nadu businesses",
+      "api security hardening",
+      "insyraa api security hardening",
+      "how does insyraa approach api security hardening?",
+      "request a proposal for api security hardening",
+      "api security hardening for startups",
+      "startups looking for api security hardening",
+      "api security hardening for founders",
+      "founders looking for api security hardening",
+      "api security hardening for growing businesses",
+      "growing businesses looking for api security hardening",
+      "api security hardening for product teams",
+      "product teams looking for api security hardening",
+      "api security hardening for established organizations",
+      "established organizations looking for api security hardening"
+    ]
+  },
+  {
+    "path": "/services/network-infrastructure",
+    "topic": "web application security",
+    "queries": [
+      "web application security tamilnadu",
+      "web application security tn",
+      "web application security in tamil nadu",
+      "tamil nadu web application security",
+      "web application security for tamil nadu businesses",
+      "web application security",
+      "insyraa web application security",
+      "how does insyraa approach web application security?",
+      "request a proposal for web application security",
+      "web application security for startups",
+      "startups looking for web application security",
+      "web application security for founders",
+      "founders looking for web application security",
+      "web application security for growing businesses",
+      "growing businesses looking for web application security",
+      "web application security for product teams",
+      "product teams looking for web application security",
+      "web application security for established organizations",
+      "established organizations looking for web application security"
+    ]
+  },
+  {
+    "path": "/services/network-infrastructure",
+    "topic": "role-based access control",
+    "queries": [
+      "role-based access control in tamil nadu",
+      "tamil nadu role-based access control",
+      "role-based access control for tamil nadu businesses",
+      "role-based access control",
+      "insyraa role-based access control",
+      "how does insyraa approach role-based access control?",
+      "request a proposal for role-based access control",
+      "role-based access control for startups",
+      "startups looking for role-based access control",
+      "role-based access control for founders",
+      "founders looking for role-based access control",
+      "role-based access control for growing businesses",
+      "growing businesses looking for role-based access control",
+      "role-based access control for product teams",
+      "product teams looking for role-based access control",
+      "role-based access control for established organizations",
+      "established organizations looking for role-based access control"
+    ]
+  },
+  {
+    "path": "/services/corporate-printing",
+    "topic": "brochure design",
+    "queries": [
+      "insyraa digital product collateral & print media",
+      "how can i prepare print-ready files?",
+      "request a product brochure",
+      "what should go on a trade fair brochure?",
+      "how do we check a qr code before a print run?",
+      "brochure design erode",
+      "brochure design in tamil nadu",
+      "tamil nadu brochure design",
+      "brochure design for tamil nadu businesses",
+      "brochure design",
+      "insyraa brochure design",
+      "how does insyraa approach brochure design?",
+      "request a proposal for brochure design",
+      "brochure design for startups",
+      "startups looking for brochure design",
+      "brochure design for founders",
+      "founders looking for brochure design",
+      "brochure design for growing businesses",
+      "growing businesses looking for brochure design",
+      "brochure design for product teams",
+      "product teams looking for brochure design",
+      "brochure design for established organizations",
+      "established organizations looking for brochure design"
+    ]
+  },
+  {
+    "path": "/services/corporate-printing",
+    "topic": "product deck design",
+    "queries": [
+      "product deck design in tamil nadu",
+      "tamil nadu product deck design",
+      "product deck design for tamil nadu businesses",
+      "product deck design",
+      "insyraa product deck design",
+      "how does insyraa approach product deck design?",
+      "request a proposal for product deck design",
+      "product deck design for startups",
+      "startups looking for product deck design",
+      "product deck design for founders",
+      "founders looking for product deck design",
+      "product deck design for growing businesses",
+      "growing businesses looking for product deck design",
+      "product deck design for product teams",
+      "product teams looking for product deck design",
+      "product deck design for established organizations",
+      "established organizations looking for product deck design"
+    ]
+  },
+  {
+    "path": "/services/corporate-printing",
+    "topic": "print collateral design",
+    "queries": [
+      "print collateral design tiruchirappalli",
+      "print collateral design in tamil nadu",
+      "tamil nadu print collateral design",
+      "print collateral design for tamil nadu businesses",
+      "print collateral design",
+      "insyraa print collateral design",
+      "how does insyraa approach print collateral design?",
+      "request a proposal for print collateral design",
+      "print collateral design for startups",
+      "startups looking for print collateral design",
+      "print collateral design for founders",
+      "founders looking for print collateral design",
+      "print collateral design for growing businesses",
+      "growing businesses looking for print collateral design",
+      "print collateral design for product teams",
+      "product teams looking for print collateral design",
+      "print collateral design for established organizations",
+      "established organizations looking for print collateral design"
+    ]
+  },
+  {
+    "path": "/services/corporate-printing",
+    "topic": "conference badge design",
+    "queries": [
+      "conference badge design in tamil nadu",
+      "tamil nadu conference badge design",
+      "conference badge design for tamil nadu businesses",
+      "conference badge design",
+      "insyraa conference badge design",
+      "how does insyraa approach conference badge design?",
+      "request a proposal for conference badge design",
+      "conference badge design for startups",
+      "startups looking for conference badge design",
+      "conference badge design for founders",
+      "founders looking for conference badge design",
+      "conference badge design for growing businesses",
+      "growing businesses looking for conference badge design",
+      "conference badge design for product teams",
+      "product teams looking for conference badge design",
+      "conference badge design for established organizations",
+      "established organizations looking for conference badge design"
+    ]
+  },
+  {
+    "path": "/faq#what-does-insyraa-do",
+    "topic": "What does INSYRAA engineer and build?",
+    "queries": [
+      "what does insyraa engineer and build?"
+    ]
+  },
+  {
+    "path": "/faq#how-do-we-scope-a-project",
+    "topic": "How does project scoping and proposal review work?",
+    "queries": [
+      "how does project scoping and proposal review work?"
+    ]
+  },
+  {
+    "path": "/faq#how-does-the-build-process-work",
+    "topic": "What happens during the 5-stage build pipeline?",
+    "queries": [
+      "what happens during the 5-stage build pipeline?"
+    ]
+  },
+  {
+    "path": "/faq#how-does-the-ai-consultant-work",
+    "topic": "How does the INSYRAA AI Consultant work?",
+    "queries": [
+      "how does the insyraa ai consultant work?"
+    ]
+  },
+  {
+    "path": "/faq#is-the-qr-tool-private",
+    "topic": "Does the QR Code Generator on /tools send data to a server?",
+    "queries": [
+      "does the qr code generator on /tools send data to a server?"
+    ]
+  },
+  {
+    "path": "/faq#who-does-insyraa-help",
+    "topic": "Who does INSYRAA work with?",
+    "queries": [
+      "who does insyraa work with?"
+    ]
+  },
+  {
+    "path": "/faq#tamil-nadu-services",
+    "topic": "Does INSYRAA work with businesses across Tamil Nadu?",
+    "queries": [
+      "does insyraa work with businesses across tamil nadu?"
+    ]
+  },
+  {
+    "path": "/faq#building-ai-assistants",
+    "topic": "How does INSYRAA build AI assistants?",
+    "queries": [
+      "how does insyraa build ai assistants?"
+    ]
+  },
+  {
+    "path": "/faq#application-security",
+    "topic": "How does INSYRAA protect web applications?",
+    "queries": [
+      "how does insyraa protect web applications?"
+    ]
+  },
+  {
+    "path": "/faq#browser-file-formats",
+    "topic": "Which image and document formats can I convert?",
+    "queries": [
+      "which image and document formats can i convert?"
+    ]
+  },
+  {
+    "path": "/faq#how-to-contact-insyraa",
+    "topic": "How can teams reach INSYRAA directly?",
+    "queries": [
+      "how can teams reach insyraa directly?"
+    ]
+  },
+  {
+    "path": "/tools#qr-code-generator",
+    "topic": "QR Code Generator",
+    "queries": [
+      "qr code generator"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "Image Compressor & Converter",
+    "queries": [
+      "image compressor & converter"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "PDF & Document Converter",
+    "queries": [
+      "pdf & document converter"
+    ]
+  },
+  {
+    "path": "/tools#qr-code-generator",
+    "topic": "URL to QR code",
+    "queries": [
+      "url to svg qr code",
+      "how do i create a qr code from url and download it as svg?",
+      "url to png qr code",
+      "how do i create a qr code from url and download it as png?"
+    ]
+  },
+  {
+    "path": "/tools#qr-code-generator",
+    "topic": "text to QR code",
+    "queries": [
+      "text to svg qr code",
+      "how do i create a qr code from text and download it as svg?",
+      "text to png qr code",
+      "how do i create a qr code from text and download it as png?"
+    ]
+  },
+  {
+    "path": "/tools#qr-code-generator",
+    "topic": "vCard to QR code",
+    "queries": [
+      "vcard to svg qr code",
+      "how do i create a qr code from vcard and download it as svg?",
+      "vcard to png qr code",
+      "how do i create a qr code from vcard and download it as png?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "jpeg to png",
+    "queries": [
+      "jpeg to png",
+      "convert jpeg to png",
+      "jpeg to png converter",
+      "how do i convert jpeg to png in my browser?",
+      "jpg to png",
+      "convert jpg to png",
+      "jpg to png converter",
+      "how do i convert jpg to png in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "jpeg to webp",
+    "queries": [
+      "jpeg to webp",
+      "convert jpeg to webp",
+      "jpeg to webp converter",
+      "how do i convert jpeg to webp in my browser?",
+      "jpg to webp",
+      "convert jpg to webp",
+      "jpg to webp converter",
+      "how do i convert jpg to webp in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "png to jpeg",
+    "queries": [
+      "png to jpeg",
+      "convert png to jpeg",
+      "png to jpeg converter",
+      "how do i convert png to jpeg in my browser?",
+      "png to jpg",
+      "convert png to jpg",
+      "png to jpg converter",
+      "how do i convert png to jpg in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "png to webp",
+    "queries": [
+      "png to webp",
+      "convert png to webp",
+      "png to webp converter",
+      "how do i convert png to webp in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "webp to jpeg",
+    "queries": [
+      "webp to jpeg",
+      "convert webp to jpeg",
+      "webp to jpeg converter",
+      "how do i convert webp to jpeg in my browser?",
+      "webp to jpg",
+      "convert webp to jpg",
+      "webp to jpg converter",
+      "how do i convert webp to jpg in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "webp to png",
+    "queries": [
+      "webp to png",
+      "convert webp to png",
+      "webp to png converter",
+      "how do i convert webp to png in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "txt to pdf",
+    "queries": [
+      "txt to pdf",
+      "convert txt to pdf",
+      "txt to pdf converter",
+      "how do i convert txt to pdf in my browser?",
+      "text to pdf",
+      "convert text to pdf",
+      "text to pdf converter",
+      "how do i convert text to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "txt to html",
+    "queries": [
+      "txt to html",
+      "convert txt to html",
+      "txt to html converter",
+      "how do i convert txt to html in my browser?",
+      "text to html",
+      "convert text to html",
+      "text to html converter",
+      "how do i convert text to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "markdown to pdf",
+    "queries": [
+      "markdown to pdf",
+      "convert markdown to pdf",
+      "markdown to pdf converter",
+      "how do i convert markdown to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "markdown to txt",
+    "queries": [
+      "markdown to txt",
+      "convert markdown to txt",
+      "markdown to txt converter",
+      "how do i convert markdown to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "markdown to html",
+    "queries": [
+      "markdown to html",
+      "convert markdown to html",
+      "markdown to html converter",
+      "how do i convert markdown to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "csv to pdf",
+    "queries": [
+      "csv to pdf",
+      "convert csv to pdf",
+      "csv to pdf converter",
+      "how do i convert csv to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "csv to txt",
+    "queries": [
+      "csv to txt",
+      "convert csv to txt",
+      "csv to txt converter",
+      "how do i convert csv to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "csv to html",
+    "queries": [
+      "csv to html",
+      "convert csv to html",
+      "csv to html converter",
+      "how do i convert csv to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "json to pdf",
+    "queries": [
+      "json to pdf",
+      "convert json to pdf",
+      "json to pdf converter",
+      "how do i convert json to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "json to txt",
+    "queries": [
+      "json to txt",
+      "convert json to txt",
+      "json to txt converter",
+      "how do i convert json to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "json to html",
+    "queries": [
+      "json to html",
+      "convert json to html",
+      "json to html converter",
+      "how do i convert json to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "html to pdf",
+    "queries": [
+      "html to pdf",
+      "convert html to pdf",
+      "html to pdf converter",
+      "how do i convert html to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "html to txt",
+    "queries": [
+      "html to txt",
+      "convert html to txt",
+      "html to txt converter",
+      "how do i convert html to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "rtf to pdf",
+    "queries": [
+      "rtf to pdf",
+      "convert rtf to pdf",
+      "rtf to pdf converter",
+      "how do i convert rtf to pdf in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "rtf to txt",
+    "queries": [
+      "rtf to txt",
+      "convert rtf to txt",
+      "rtf to txt converter",
+      "how do i convert rtf to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "rtf to html",
+    "queries": [
+      "rtf to html",
+      "convert rtf to html",
+      "rtf to html converter",
+      "how do i convert rtf to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "pdf to txt",
+    "queries": [
+      "pdf to txt",
+      "convert pdf to txt",
+      "pdf to txt converter",
+      "how do i convert pdf to txt in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#document-converter",
+    "topic": "pdf to html",
+    "queries": [
+      "pdf to html",
+      "convert pdf to html",
+      "pdf to html converter",
+      "how do i convert pdf to html in my browser?"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "resize images",
+    "queries": [
+      "resize jpeg image",
+      "resize jpg image",
+      "resize png image",
+      "resize webp image"
+    ]
+  },
+  {
+    "path": "/tools#image-converter",
+    "topic": "compress images",
+    "queries": [
+      "compress jpeg image",
+      "compress jpg image",
+      "compress png image",
+      "compress webp image"
+    ]
+  }
+]

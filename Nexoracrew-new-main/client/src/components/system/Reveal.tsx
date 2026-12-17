@@ -18,12 +18,12 @@ export const Reveal: React.FC<RevealProps> = ({
   className,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(() => prefersReducedMotion());
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (visible) return;
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
+    if (!node || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
       setVisible(true);
       return;
     }

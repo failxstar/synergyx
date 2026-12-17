@@ -8,7 +8,7 @@ export const PrivacyPage: React.FC = () => (
   <>
     <SEOHead
       title="Privacy Policy"
-      description="How INSYRAA collects, stores, and handles enquiry and AI assistant interaction data."
+      description="Learn how INSYRAA handles project enquiries and AI consultant messages, and how QR generation and file conversion work in your browser."
       path="/privacy"
       breadcrumbs={[{ name: 'Privacy Policy', path: '/privacy' }]}
     />
@@ -32,10 +32,10 @@ export const PrivacyPage: React.FC = () => (
             AI Assistant &amp; Browser Tools
           </h2>
           <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-            Messages sent to the INSYRAA AI Consultant are processed by our backend API to answer
-            questions and draft a project brief only after you confirm submission. The QR Code
-            Generator under /tools runs entirely inside your browser without transmitting entered
-            URLs or text to our servers.
+            Our server sends chat messages and recent conversation context to Google Gemini when the
+            AI consultant is online. You review the project brief before submitting it as an
+            enquiry. QR generation, image processing and document conversion run in your browser
+            without uploading the input to our servers.
           </p>
         </ModuleCard>
         <ModuleCard code="03 Controller Details">
@@ -43,10 +43,7 @@ export const PrivacyPage: React.FC = () => (
             Data Controller &amp; Legal Notice
           </h2>
           <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-            Contact: {SITE_CONFIG.contact.email} ({SITE_CONFIG.contact.phone}).{' '}
-            <span className="text-[var(--color-badge-warn-fg)]">
-              {SITE_CONFIG.origin.legalEntityPlaceholder}
-            </span>
+            Contact: {SITE_CONFIG.contact.email} ({SITE_CONFIG.contact.phone}).
           </p>
         </ModuleCard>
       </div>

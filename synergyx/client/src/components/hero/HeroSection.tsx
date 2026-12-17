@@ -14,11 +14,11 @@ const HERO_MARQUEE_STACK = [
   'React 19',
   'TypeScript 6',
   'Node.js & Express 5',
-  'MongoDB & PostgreSQL',
+  'MongoDB & Mongoose',
   'Google Gemini AI',
   'Zod Validation',
   'Three.js / R3F',
-  'Cloudflare Security',
+  'Cloudflare Turnstile',
   'Playwright & Vitest',
   'Tailwind CSS 4',
 ];

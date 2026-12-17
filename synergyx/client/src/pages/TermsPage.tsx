@@ -8,7 +8,7 @@ export const TermsPage: React.FC = () => (
   <>
     <SEOHead
       title="Terms of Service"
-      description="Terms governing the use of the INSYRAA website, scoping assistance, and browser QR utility."
+      description="Read the terms for using INSYRAA’s website, guided project scoping, AI consultant, QR code generator and browser-based file conversion tools."
       path="/terms"
       breadcrumbs={[{ name: 'Terms of Service', path: '/terms' }]}
     />
@@ -31,21 +31,16 @@ export const TermsPage: React.FC = () => (
           </p>
         </ModuleCard>
         <ModuleCard code="02 Client Tools">
-          <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2">
-            Browser-Local QR Utility
-          </h2>
+          <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Browser tools</h2>
           <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-            The QR Code Generator on /tools is provided on an &ldquo;as-is&rdquo; basis for
-            convenience without warranties of any kind.
+            The QR generator, image converter and document converter on /tools are provided on an
+            &ldquo;as-is&rdquo; basis for convenience without warranties of any kind.
           </p>
         </ModuleCard>
         <ModuleCard code="03 Governing Entity">
           <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-2">Legal Review Status</h2>
           <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-            Inquiries: {SITE_CONFIG.contact.email}.{' '}
-            <span className="text-[var(--color-badge-warn-fg)]">
-              {SITE_CONFIG.origin.legalEntityPlaceholder}
-            </span>
+            For questions about these terms, email {SITE_CONFIG.contact.email}.
           </p>
         </ModuleCard>
       </div>

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { HomePage } from '@/pages/HomePage';
@@ -56,10 +56,21 @@ const ScrollToLocation: React.FC = () => {
 
     if (hash) {
       const targetId = hash.slice(1);
-      const timer = window.setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-      return () => window.clearTimeout(timer);
+      const scroll = () => {
+        const target = document.getElementById(targetId);
+        target?.scrollIntoView({ behavior: 'auto' });
+        return Boolean(target);
+      };
+      if (scroll()) return;
+      const observer = new MutationObserver(() => {
+        if (scroll()) observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      const timer = window.setTimeout(() => observer.disconnect(), 5000);
+      return () => {
+        window.clearTimeout(timer);
+        observer.disconnect();
+      };
     }
     if (pathChanged) {
       window.scrollTo(0, 0);
@@ -80,39 +91,37 @@ const ENABLE_DEV_SYSTEM = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEV
 export const App: React.FC = () => {
   return (
     <HelmetProvider>
-      <BrowserRouter>
-        <ScrollToLocation />
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/:slug" element={<ServiceDetailPage />} />
-              <Route path="/work" element={<WorkPage />} />
-              <Route path="/work/:slug" element={<WorkDetailPage />} />
-              <Route path="/process" element={<ProcessPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/tools" element={<ToolsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/faq" element={<FaqPage />} />
-              <Route path="/portal/login" element={<PortalLoginPage />} />
-              <Route path="/portal" element={<PortalDashboardPage />} />
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-              <Route path="/admin/dashboard" element={<Navigate to="/admin" replace />} />
-              <Route path="/admin-login" element={<Navigate to="/admin/login" replace />} />
-              <Route path="/login" element={<Navigate to="/admin/login" replace />} />
-              <Route path="/dashboard" element={<Navigate to="/admin" replace />} />
-              <Route path="/admin" element={<AdminDashboardPage />} />
-              <Route path="/index.html" element={<Navigate to="/" replace />} />
-              {ENABLE_DEV_SYSTEM && <Route path="/dev/system" element={<DevSystemPage />} />}
-              <Route path="/404" element={<NotFoundPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <ScrollToLocation />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/work/:slug" element={<WorkDetailPage />} />
+            <Route path="/process" element={<ProcessPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/portal/login" element={<PortalLoginPage />} />
+            <Route path="/portal" element={<PortalDashboardPage />} />
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="/admin/dashboard" element={<Navigate to="/admin" replace />} />
+            <Route path="/admin-login" element={<Navigate to="/admin/login" replace />} />
+            <Route path="/login" element={<Navigate to="/admin/login" replace />} />
+            <Route path="/dashboard" element={<Navigate to="/admin" replace />} />
+            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
+            {ENABLE_DEV_SYSTEM && <Route path="/dev/system" element={<DevSystemPage />} />}
+            <Route path="/404" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </HelmetProvider>
   );
 };

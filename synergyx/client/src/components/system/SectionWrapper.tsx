@@ -16,12 +16,12 @@ interface SectionWrapperProps {
 
 export const BuildConnector: React.FC<{ className?: string }> = ({ className }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(() => prefersReducedMotion());
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     if (active) return;
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
+    if (!node || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
       setActive(true);
       return;
     }
@@ -86,13 +86,12 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   showTopConnector = false,
 }) => {
   const headerRef = useRef<HTMLDivElement>(null);
-  const skipHeaderEntrance = asH1 || prefersReducedMotion();
-  const [headerVisible, setHeaderVisible] = useState(skipHeaderEntrance);
+  const [headerVisible, setHeaderVisible] = useState(asH1);
 
   useEffect(() => {
     if (headerVisible) return;
     const node = headerRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
+    if (!node || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
       setHeaderVisible(true);
       return;
     }

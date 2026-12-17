@@ -18,14 +18,14 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="About INSYRAA"
-        description={SITE_CONFIG.brand.positioning}
+        title="About INSYRAA | Our Engineering Team & Mission"
+        description="Meet the team behind INSYRAA and learn how we approach software architecture, accessible product design and practical AI for growing businesses."
         path="/about"
         breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
       <SectionWrapper
         eyebrow="Who We Are"
-        title="Engineering intelligent software and resilient digital systems."
+        title="About INSYRAA and our engineering team."
         asH1
         subtitle={SITE_CONFIG.brand.positioning}
       >

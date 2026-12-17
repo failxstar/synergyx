@@ -4,14 +4,20 @@
   "installCommand": "npm --prefix synergyx install --include=dev",
   "buildCommand": "npm --prefix synergyx run build",
   "outputDirectory": "synergyx/client/dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path((?!api(?:/|$)).*)",
+      "has": [{ "type": "host", "value": { "inc": ["www.insyraa.com", "synergyx-client.vercel.app"] } }],
+      "destination": "https://insyraa.com/:path",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api"
-    },
-    {
-      "source": "/((?!api(?:/|$)).*)",
-      "destination": "/index.html"
     }
   ]
 }

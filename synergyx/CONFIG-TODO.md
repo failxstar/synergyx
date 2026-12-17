@@ -3,7 +3,7 @@
 All unverified company facts, external portfolio assets, links, and credentials are isolated in `client/src/config/site.ts` and `.env.local` (never fabricated in UI copy).
 
 ## 1. Domain, Brand & Status
-- [ ] **`VITE_SITE_URL`** (`.env.local` & `client/src/config/site.ts`): Replace `https://insyraa.example.com` with your verified production domain so canonical URLs, Open Graph metadata, default QR payload, `sitemap.xml`, `robots.txt`, and `llms.txt` match the live origin.
+- [x] **`VITE_SITE_URL`**: `https://insyraa.com` is the confirmed origin. `client/vite.config.ts` supplies it to the browser and prerender builds for canonical links, social metadata, structured data, QR defaults and discovery files.
 - [ ] **`SITE_CONFIG.brand.statusLine`** (`client/src/config/site.ts`): Currently blank (hidden). Set only once capacity is confirmed.
 - [ ] **Logo Artwork & Clear-Space Rules**: Currently using `client/public/favicon.svg` and inline `BrandMark`. Supply dedicated INSYRAA vector/PNG wordmarks when ready.
 

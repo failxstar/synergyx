@@ -6,9 +6,9 @@ export interface ServiceDefinition {
   status: 'LIVE' | 'CORE';
   tagline: string;
   description: string;
-  benefits: string[];
-  stack: string[];
-  useCases: string[];
+  benefits: readonly string[];
+  stack: readonly string[];
+  useCases: readonly string[];
 }
 
 export type ProjectStatus = 'DEPLOYED' | 'IN DEVELOPMENT' | 'PROTOTYPE' | 'ARCHIVED';
@@ -83,16 +83,18 @@ export function getWhatsappHref(rawNumber: string): string | null {
   return `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
 }
 
-const DEFAULT_SITE_URL = import.meta.env.VITE_SITE_URL || 'https://insyraa.example.com';
+const DEFAULT_SITE_URL = import.meta.env.VITE_SITE_URL;
 const CONTACT_PHONE = '+91 96267 35840';
+const SERVICE_AREA = { name: 'Tamil Nadu', country: 'India' } as const;
 
 export const SITE_CONFIG = {
+  serviceArea: SERVICE_AREA,
   brand: {
     displayName: 'INSYRAA',
     bodyName: 'INSYRAA',
     primaryHeadline: 'We believe every problem deserves a smarter solution.',
     alternateHeadline: 'WHERE IDEAS MEET INNOVATION.',
-    supportingMessage: 'Where ideas meet engineering. Where technology becomes useful.',
+    supportingMessage: `Custom software, AI automation and product design for businesses across ${SERVICE_AREA.name}.`,
     positioning:
       'An independent technology company building intelligent software, AI-powered products and scalable digital systems.',
     // [PLACEHOLDER] Set statusLine only once team confirms availability (e.g., "Accepting new projects")
@@ -125,8 +127,7 @@ export const SITE_CONFIG = {
   studioIntro: {
     whatWeDo:
       'INSYRAA understands business and technical bottlenecks first, then designs system architectures, engineers full-stack software and AI products, integrates third-party workflows, and ships through production deployment.',
-    whoWeHelp:
-      'Startup founders, early-stage startups, growing businesses, established organizations, entrepreneurs launching new products, and teams modernizing legacy software systems.',
+    whoWeHelp: `We work with founders and growing teams across ${SERVICE_AREA.name}, ${SERVICE_AREA.country}, to launch products and replace manual work with software.`,
     problemsWeSolve:
       'Replacing manual bottlenecks, fragmented tools, brittle APIs, and dated digital experiences with clean, maintainable, scalable architectures.',
     whyDifferent:
@@ -172,7 +173,7 @@ export const SITE_CONFIG = {
         'Database schema & API contract planning',
         'UI/UX design, user journeys & visual identity',
       ],
-      technologies: ['Figma', 'TypeScript Schemas', 'Zod 4', 'Tailwind Design Tokens'],
+      technologies: ['TypeScript Schemas', 'Zod 4', 'Tailwind Design Tokens'],
       deliverables: [
         'Scoped requirement & feasibility brief',
         'Data model & API contract blueprint',
@@ -190,14 +191,14 @@ export const SITE_CONFIG = {
         'Engineers assemble frontend modules, Express APIs, database indexes, AI automation pipelines, and automated verification suites.',
       capabilities: [
         'Web & cross-platform mobile application engineering',
-        'Backend services, REST/GraphQL APIs & database modeling',
+        'Backend services, REST APIs & database modeling',
         'Server-proxied AI integrations & workflow automation',
         'System integrations & automated quality assurance',
       ],
       technologies: [
         'React 19',
         'Node.js & Express 5',
-        'MongoDB & PostgreSQL',
+        'MongoDB & Mongoose',
         'Google Gemini',
         'Playwright & Vitest',
       ],
@@ -216,10 +217,10 @@ export const SITE_CONFIG = {
       objective:
         'Ensure reliable cloud delivery, security posture, search discoverability, and maintainability.',
       whatHappens:
-        'We configure hosting, CI/CD verification, domain/SSL routing, security headers, Lighthouse performance tuning, and operational monitoring.',
+        'We configure hosting, build verification, domain routing, security headers and Lighthouse performance checks.',
       capabilities: [
         'Cloud deployment & hosting configuration',
-        'CI/CD verification & production environment setup',
+        'Build verification & production environment setup',
         'Domain, SSL, security hardening & rate limiting',
         'Performance optimization, technical SEO & maintenance',
       ],
@@ -239,18 +240,18 @@ export const SITE_CONFIG = {
       title: 'Web & Mobile Development',
       shortTitle: 'Web & Mobile Dev',
       status: 'CORE',
-      tagline: 'Full-stack TypeScript web platforms and cross-platform mobile apps.',
+      tagline: 'Customer portals, business dashboards and mobile apps built around your workflow.',
       description:
-        'High-performance digital products engineered with React, Node.js, Firebase, MongoDB, and modern cross-platform toolkits—built for clarity, responsiveness, and long-term maintainability.',
+        'Build a web application, mobile app or SaaS MVP that lets customers submit requests, track progress and work with your team in one place.',
       benefits: [
         'Clean modular component architecture and strict TypeScript safety',
         'Mobile-first responsive UI with accessible keyboard navigation',
         'Structured API integration, validation, and authentication flows',
       ],
-      stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'PostgreSQL'],
+      stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Express'],
       useCases: [
         'Multi-tenant operations dashboards and client portals',
-        'High-converting SaaS web applications and MVPs',
+        'SaaS web applications and first-release MVPs',
         'Workflow automation portals for internal teams',
       ],
     },
@@ -262,13 +263,13 @@ export const SITE_CONFIG = {
       status: 'LIVE',
       tagline: 'Grounded conversational assistants and practical AI workflow integrations.',
       description:
-        'Custom Gemini and LLM-backed support agents, structured lead qualification assistants, and automated document workflows wrapped behind secure backend endpoints.',
+        'Use an AI chatbot to answer routine questions, collect missing details and draft a project brief for review before it reaches your team.',
       benefits: [
         'Server-side AI proxies with rate limits and strict input validation',
-        'Curated domain knowledge grounding to prevent off-brand hallucinations',
-        'Structured JSON output pipelines feeding straight into CRM or enquiry queues',
+        'Answers based on a defined set of service and product information',
+        'Structured project briefs with validation and a confirmation step',
       ],
-      stack: ['Google Gemini', 'OpenAI API', 'Python', 'Node.js', 'Zod'],
+      stack: ['Google Gemini', 'TypeScript', 'Node.js', 'Zod'],
       useCases: [
         'Interactive service discovery & project brief qualification',
         'Automated document summarization and structured data extraction',
@@ -281,15 +282,15 @@ export const SITE_CONFIG = {
       title: 'Product & UI/UX Design',
       shortTitle: 'Product Design',
       status: 'CORE',
-      tagline: 'System-driven interfaces, interactive prototypes, and 3D web craft.',
+      tagline: 'Responsive interfaces, interactive prototypes and reusable design systems.',
       description:
-        'End-to-end interface architecture from user flows and Figma design systems to interactive motion and lightweight 3D product visuals integrated seamlessly in React.',
+        'Design user flows, responsive interfaces and reusable design systems, with accessible interactions and lightweight 3D visuals built in React.',
       benefits: [
         'Reusable design token systems with WCAG contrast validation',
         'Interactive prototypes tested before production code begins',
         'Lightweight motion choreography that respects reduced-motion preferences',
       ],
-      stack: ['Figma', 'Tailwind CSS', 'Three.js / R3F', 'Motion'],
+      stack: ['React', 'Tailwind CSS', 'Three.js / R3F', 'Motion'],
       useCases: [
         'SaaS and portal redesigns for speed and clarity',
         'Interactive launch microsites and product demos',
@@ -302,15 +303,15 @@ export const SITE_CONFIG = {
       title: 'Branding & Visual Identity',
       shortTitle: 'Branding & Identity',
       status: 'CORE',
-      tagline: 'Cohesive visual languages, motion graphics, and launch kits.',
+      tagline: 'A consistent logo, colour palette and type system for screens and print.',
       description:
-        'Distinct brand marks, typography systems, digital product identities, and promotional motion assets designed to scale clearly across screen and print.',
+        'Create a visual identity that works on a phone screen, a product deck and a printed brochure, with clear rules for using your logo, colours and type.',
       benefits: [
         'Unified visual direction across web platforms and launch collateral',
         'Scalable vector mark systems and clear design tokens',
         'Consistent storytelling backed by disciplined layout grids',
       ],
-      stack: ['Figma', 'Adobe Creative Suite', 'Motion Graphics'],
+      stack: ['Vector graphics', 'Typography', 'Motion design'],
       useCases: [
         'Startup launch brand systems and pitch collateral',
         'Product visual identity refreshes',
@@ -323,15 +324,15 @@ export const SITE_CONFIG = {
       title: 'SEO & Digital Growth',
       shortTitle: 'SEO & Growth',
       status: 'LIVE',
-      tagline: 'Technical SEO hygiene, analytics instrumentation, and organic reach.',
+      tagline: 'Technical SEO audits, search indexing checks and mobile performance improvements.',
       description:
-        'Search-first site architecture, structured metadata, Core Web Vitals optimization, and clean semantic delivery built to earn sustainable organic visibility.',
+        'Find out why search engines miss a page. Check crawlable HTML, internal links, structured data and Core Web Vitals before measuring results in Search Console.',
       benefits: [
         'Semantic HTML, canonical tags, XML sitemaps, and JSON-LD schema',
-        'Performance tuning targeting sub-2.5s mobile LCP',
+        'Mobile load time and layout stability checks with Lighthouse',
         'Actionable search crawlability and metadata audits',
       ],
-      stack: ['Technical SEO', 'JSON-LD', 'Lighthouse', 'Analytics'],
+      stack: ['Technical SEO', 'JSON-LD', 'Lighthouse', 'Google Search Console'],
       useCases: [
         'SaaS and corporate website technical SEO remediation',
         'Search-ready multi-page product architectures',
@@ -344,17 +345,17 @@ export const SITE_CONFIG = {
       title: 'Cloud & Hosting Architecture',
       shortTitle: 'Cloud & Hosting',
       status: 'CORE',
-      tagline: 'Reliable deployment pipelines, environment hygiene, and uptime discipline.',
+      tagline: 'Cloud deployment, domain routing and separate preview and production settings.',
       description:
-        'Production hosting setup across modern cloud platforms, automated build pipelines, strict environment separation, and ongoing reliability maintenance.',
+        'Deploy a web application and its Node.js API on Vercel, connect your domain and check that forms and database connections work after release.',
       benefits: [
         'Separated frontend edge delivery and hardened Node/API hosting',
-        'Automated TLS, environment separation, and database backup discipline',
+        'HTTPS routing and environment settings for previews and production',
         'Clean build verification and deployment workflows',
       ],
       stack: ['Vercel', 'Node.js', 'MongoDB Atlas', 'Cloudflare'],
       useCases: [
-        'Zero-downtime frontend and serverless API deployments',
+        'Frontend and serverless API deployments',
         'Database migration and production configuration hardening',
         'Ongoing engineering maintenance retainers',
       ],
@@ -365,17 +366,18 @@ export const SITE_CONFIG = {
       title: 'Security Engineering & Hardening',
       shortTitle: 'Security & APIs',
       status: 'CORE',
-      tagline: 'Application security baselines, RBAC, and resilient API boundaries.',
+      tagline:
+        'Role-based access, session management and validation for web applications and APIs.',
       description:
-        'Practical web security engineering including strict schema validation, HTTP security headers, rate limiting, cookie session rotation, and role-based access control.',
+        'Protect web applications and APIs with role-based access control, secure session cookies, input validation, rate limits and HTTP security headers.',
       benefits: [
-        'OWASP-aligned input sanitization, CORS allow-lists, and Helmet CSP headers',
+        'Request validation, CORS allow-lists and Helmet security headers',
         'Magic-byte upload validation and secret isolation on servers',
         'Protected admin workflows with hashed credentials and scoped RBAC tokens',
       ],
       stack: ['Express Security', 'Helmet', 'JWT Cookies', 'Zod Validation'],
       useCases: [
-        'Hardening web portals and REST/GraphQL backends',
+        'Hardening web portals and REST backends',
         'Implementing httpOnly cookie authentication and RBAC',
         'Bot-protected enquiry and file upload pipelines',
       ],
@@ -386,22 +388,22 @@ export const SITE_CONFIG = {
       title: 'Digital Product Collateral & Print Media',
       shortTitle: 'Collateral & Print',
       status: 'CORE',
-      tagline: 'Press-ready brand assets, product decks, badges, and launch media.',
+      tagline: 'Product decks, brochures, badges and print-ready launch materials.',
       description:
-        'High-resolution digital and print collateral—from executive product decks and brochures to launch stationery—aligned directly with your digital brand system.',
+        'Turn product information into a sales deck, brochure or event badge with layouts suited to the final print size and a clear next step for readers.',
       benefits: [
         'Press-ready exports with accurate bleed and layout precision',
         'Visual consistency matching your production web application',
         'Streamlined delivery for product launches and conferences',
       ],
-      stack: ['Adobe Illustrator', 'InDesign', 'Figma', 'Print Prepress'],
+      stack: ['Typography', 'Layout design', 'Print prepress'],
       useCases: [
         'Product summit banners, badges, and brochures',
         'Executive company decks and product collateral',
         'Launch-day physical brand kits',
       ],
     },
-  ] satisfies ServiceDefinition[],
+  ] as const satisfies readonly ServiceDefinition[],
   projects: [
     {
       slug: 'ai-discovery-brief-engine',
@@ -467,7 +469,7 @@ export const SITE_CONFIG = {
       outcome:
         'Ships natively at /tools and passes desktop/mobile E2E checks across 375px to 1920px viewports.',
       stack: ['React 19', 'TypeScript', 'qrcode', 'Tailwind CSS 4', 'Vite'],
-      appRoute: '/tools',
+      appRoute: '/tools#qr-code-generator',
       liveUrl: '',
       githubUrl: '',
       screenshotUrl: '',
@@ -564,19 +566,19 @@ export const SITE_CONFIG = {
     },
     {
       layer: 'Backend & Data',
-      tools: ['Node.js', 'Express 5', 'MongoDB / Mongoose', 'PostgreSQL', 'Zod 4'],
+      tools: ['Node.js', 'Express 5', 'MongoDB / Mongoose', 'Zod 4'],
     },
     {
       layer: 'AI & Automation',
-      tools: ['Google Gemini API', 'OpenAI API', 'Python', 'Structured JSON Pipelines'],
+      tools: ['Google Gemini API', 'Structured JSON Pipelines'],
     },
     {
       layer: 'Design & 3D',
-      tools: ['Figma', 'Three.js / R3F', 'Adobe Creative Suite', 'Design Token Systems'],
+      tools: ['Three.js / R3F', 'Design Token Systems'],
     },
     {
       layer: 'Quality & Cloud',
-      tools: ['Vitest', 'Playwright', 'Lighthouse', 'Vercel & Linux Hosting'],
+      tools: ['Vitest', 'Playwright', 'Lighthouse', 'Vercel'],
     },
   ],
   faqs: [
@@ -614,6 +616,40 @@ export const SITE_CONFIG = {
       question: 'Does the QR Code Generator on /tools send data to a server?',
       answer:
         'No. The QR Code Generator under /tools runs 100% locally inside your browser memory to preview and export PNG and SVG files without transmitting your URLs or text to any backend.',
+    },
+    {
+      slug: 'who-does-insyraa-help',
+      category: 'Company',
+      question: 'Who does INSYRAA work with?',
+      answer:
+        'We help founders launch software products and help growing teams replace manual workflows, connect separate tools and modernize existing applications.',
+    },
+    {
+      slug: 'tamil-nadu-services',
+      category: 'Services & Scoping',
+      question: `Does INSYRAA work with businesses across ${SERVICE_AREA.name}?`,
+      answer: `Yes. We offer software development, AI automation and design services across ${SERVICE_AREA.name}, ${SERVICE_AREA.country}. To request a proposal, describe one task your team handles today, who uses the result and what you want to improve. If users need Tamil and English screens, include that in your brief.`,
+    },
+    {
+      slug: 'building-ai-assistants',
+      category: 'Process & Architecture',
+      question: 'How does INSYRAA build AI assistants?',
+      answer:
+        'We define the task and approved knowledge first. Our own consultant uses Google Gemini through a server-side API and validates the resulting project brief before asking you to confirm it.',
+    },
+    {
+      slug: 'application-security',
+      category: 'Process & Architecture',
+      question: 'How does INSYRAA protect web applications?',
+      answer:
+        'Our platform validates requests on the server, limits request rates and restricts administrative actions by role. We keep credentials out of browser code.',
+    },
+    {
+      slug: 'browser-file-formats',
+      category: 'Tools & Security',
+      question: 'Which image and document formats can I convert?',
+      answer:
+        'Resize, compress or convert JPEG, PNG and WebP images. Convert text-based documents to PDF, HTML or TXT, or extract text from simple PDFs. Scanned PDFs and OCR are not supported.',
     },
     {
       slug: 'how-to-contact-insyraa',

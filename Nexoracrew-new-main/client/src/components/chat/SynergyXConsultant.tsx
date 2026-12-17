@@ -74,7 +74,7 @@ export const SynergyXConsultant: React.FC = () => {
     const historyPayload = turns
       .slice(1)
       .filter((t) => !t.isError)
-      .slice(-8)
+      .slice(-12)
       .map((t) => ({ role: t.role, text: t.text.slice(0, 1200) }));
 
     setTurns((prev) => [...prev, { role: 'user', text: trimmed }]);

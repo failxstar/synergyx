@@ -92,14 +92,13 @@ const ProcessScrollPipeline: React.FC<{
   activeStageIdx: number;
   onSelectStage: (idx: number) => void;
 }> = ({ activeStageIdx, onSelectStage }) => {
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
-  );
+  const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
     const sync = () => setIsDesktop(mq.matches);
+    sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
@@ -372,6 +371,8 @@ export const HomeBelowFold: React.FC = () => {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    // The visitor may already have scrolled through the prerendered page.
+    if (window.scrollY > 1) onScroll();
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);

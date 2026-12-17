@@ -42,16 +42,22 @@ function applyThemeToDocument(theme: ThemeMode) {
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(readInitialTheme);
+  // Match static markup until hydration. theme-init.js paints saved colours before JS loads.
+  const [preference, setThemeState] = useState<ThemeMode | null>(null);
+  const theme = preference ?? 'dark';
 
   useEffect(() => {
+    if (!preference) {
+      setThemeState(readInitialTheme());
+      return;
+    }
     applyThemeToDocument(theme);
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // Ignore storage persistence errors cleanly
     }
-  }, [theme]);
+  }, [theme, preference]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);

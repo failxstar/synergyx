@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Code2, ExternalLink } from 'lucide-react';
+import { serviceGuides } from '@/config/serviceGuides';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { ModuleCard } from '@/components/system/ModuleCard';
@@ -17,18 +18,15 @@ export const WorkDetailPage: React.FC = () => {
   if (!project) {
     return <NotFoundPage />;
   }
+  const relatedServices = SITE_CONFIG.services.filter(
+    (service) => serviceGuides[service.slug].example.to === `/work/${project.slug}`
+  );
 
   const workJsonLd = {
-    '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: project.title,
     description: project.summary,
     genre: project.category,
-    creator: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.brand.bodyName,
-      url: SITE_CONFIG.brand.siteUrl,
-    },
   };
 
   return (
@@ -96,6 +94,21 @@ export const WorkDetailPage: React.FC = () => {
                 {project.outcome}
               </p>
             </ModuleCard>
+            {relatedServices.length > 0 && (
+              <ModuleCard variant="none">
+                <h2 className="type-h3 font-bold mb-2">Related services</h2>
+                {relatedServices.map((service) => (
+                  <Link
+                    key={service.slug}
+                    to={`/services/${service.slug}`}
+                    className="flex min-h-11 items-center gap-2 text-[var(--color-accent-text)] hover:underline"
+                  >
+                    {serviceGuides[service.slug].title}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                ))}
+              </ModuleCard>
+            )}
           </div>
 
           <div className="space-y-6">

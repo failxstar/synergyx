@@ -26,6 +26,7 @@ const EnvSchema = z.object({
     .optional()
     .default('')
     .transform((v) => v === 'true'),
+  CORS_SITE_ORIGIN: z.union([z.literal(''), z.url({ protocol: /^https$/ })]).default(''),
   CORS_ORIGINS: z
     .string()
     .optional()
@@ -86,7 +87,7 @@ const vercelOrigins = [
 
 const normalizedCorsOrigins = Array.from(
   new Set([
-    ...parsed.CORS_ORIGINS.split(',')
+    ...[parsed.CORS_SITE_ORIGIN, ...parsed.CORS_ORIGINS.split(',')]
       .map((o) => o.trim().replace(/\/+$/, ''))
       .filter(Boolean),
     ...vercelOrigins,

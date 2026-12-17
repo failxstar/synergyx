@@ -4,167 +4,82 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-const PUBLIC_STATIC_ROUTES = [
-  '/',
-  '/services',
-  '/services/web-mobile-development',
-  '/services/ai-automation',
-  '/services/product-ui-ux-design',
-  '/services/branding-identity',
-  '/services/seo-growth',
-  '/services/cloud-hosting',
-  '/services/network-infrastructure',
-  '/services/corporate-printing',
-  '/work',
-  '/work/ai-discovery-brief-engine',
-  '/work/enquiry-admin-operations',
-  '/work/browser-local-qr-studio',
-  '/process',
-  '/about',
-  '/tools',
-  '/contact',
-  '/faq',
-  '/privacy',
-  '/terms',
-];
+const CANONICAL_ORIGIN = 'https://insyraa.com';
 
-const seoAssetsPlugin = (siteUrl: string): Plugin => ({
-  name: 'insyraa-seo-assets',
-  closeBundle() {
-    const outDir = path.resolve(import.meta.dirname, 'dist');
-    if (!fs.existsSync(outDir)) return;
+function publicOrigin(value: string | undefined) {
+  const url = URL.parse(value?.trim() || CANONICAL_ORIGIN);
+  // Old deployment settings can point at one of the site's redirect aliases.
+  if (
+    url?.href === 'https://www.insyraa.com/' ||
+    url?.href === 'https://synergyx-client.vercel.app/'
+  ) {
+    return CANONICAL_ORIGIN;
+  }
+  if (
+    !url ||
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.href !== `${url.origin}/` ||
+    !url.hostname.includes('.') ||
+    /(?:^|\.)(?:example\.(?:com|org|net)|localhost|local|invalid|test|example|vercel\.app|\d+)$/i.test(
+      url.hostname
+    )
+  ) {
+    throw new Error('Set VITE_SITE_URL to the confirmed HTTPS production origin without a path.');
+  }
+  return url.origin;
+}
 
-    const cleanBase = siteUrl.replace(/\/+$/, '');
-    const today = new Date().toISOString().split('T')[0];
-
-    const urlEntries = PUBLIC_STATIC_ROUTES.map(
-      (route) =>
-        `  <url>\n    <loc>${cleanBase}${route}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${route === '/' ? '1.0' : '0.8'}</priority>\n  </url>`
-    ).join('\n');
-
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
-
-    const robots = [
-      'User-agent: *',
-      'Allow: /',
-      'Disallow: /admin',
-      'Disallow: /portal',
-      'Disallow: /dev/system',
-      '',
-      '# AI Answer & Search Crawlers',
-      'User-agent: GPTBot',
-      'Allow: /',
-      'User-agent: OAI-SearchBot',
-      'Allow: /',
-      'User-agent: ChatGPT-User',
-      'Allow: /',
-      'User-agent: ClaudeBot',
-      'Allow: /',
-      'User-agent: PerplexityBot',
-      'Allow: /',
-      'User-agent: Google-Extended',
-      'Allow: /',
-      'User-agent: Applebot',
-      'Allow: /',
-      '',
-      `Sitemap: ${cleanBase}/sitemap.xml`,
-      '',
-    ].join('\n');
-
-    const llmsTxt = [
-      '# INSYRAA',
-      '',
-      '> INSYRAA is an independent technology company building intelligent software, AI-powered products and scalable digital systems.',
-      '',
-      '## Key Facts',
-      '- Company: INSYRAA',
-      '- Founded: October 2026',
-      '- Contact Email: insyraatech@gmail.com',
-      '- Contact Phone: +91 96267 35840',
-      '- Process: Discover -> Strategise -> Design -> Engineer -> Launch & Evolve',
-      '- Browser-Local Utility: QR Code Generator (PNG and SVG export) at /tools',
-      '- Project Scoping: Direct Brief & Guided 4-Step Wizard at /contact',
-      '',
-      '## Core Service Modules',
-      `- [Web & Mobile Development](${cleanBase}/services/web-mobile-development): React, TypeScript, Node.js, MongoDB, PostgreSQL`,
-      `- [AI Automation & Assistants](${cleanBase}/services/ai-automation): Google Gemini, OpenAI API, Python, Node.js, Zod`,
-      `- [Product & UI/UX Design](${cleanBase}/services/product-ui-ux-design): Figma, Tailwind CSS, Three.js / R3F, Motion`,
-      `- [Branding & Visual Identity](${cleanBase}/services/branding-identity): Figma, Adobe Creative Suite, Motion Graphics`,
-      `- [SEO & Digital Growth](${cleanBase}/services/seo-growth): Technical SEO, JSON-LD, Lighthouse, Analytics`,
-      `- [Cloud & Hosting Architecture](${cleanBase}/services/cloud-hosting): Vercel, Node.js, MongoDB Atlas, Cloudflare`,
-      `- [Security Engineering & Hardening](${cleanBase}/services/network-infrastructure): Express Security, Helmet, JWT Cookies, Zod Validation`,
-      `- [Digital Product Collateral & Print Media](${cleanBase}/services/corporate-printing): Adobe Illustrator, InDesign, Figma, Print Prepress`,
-      '',
-      '## Platform Systems',
-      `- [INSYRAA AI Discovery & Brief Engine](${cleanBase}/work/ai-discovery-brief-engine): Grounded AI scoping assistant extracting confirmed Zod project briefs.`,
-      `- [Enquiry & Operations Control Platform](${cleanBase}/work/enquiry-admin-operations): Full-stack intake, MongoDB persistence, and RBAC triage dashboard.`,
-      `- [Browser-Local QR Code Utility](${cleanBase}/work/browser-local-qr-studio): Zero-network QR encoder with PNG and SVG export.`,
-      '',
-      '## Pages',
-      `- [Home](${cleanBase}/)`,
-      `- [Services](${cleanBase}/services)`,
-      `- [Work](${cleanBase}/work)`,
-      `- [Process](${cleanBase}/process)`,
-      `- [About](${cleanBase}/about)`,
-      `- [QR Code Generator](${cleanBase}/tools)`,
-      `- [FAQ](${cleanBase}/faq)`,
-      `- [Contact](${cleanBase}/contact)`,
-      `- [Full Summary](${cleanBase}/llms-full.txt)`,
-      `- [Sitemap](${cleanBase}/sitemap.xml)`,
-      '',
-    ].join('\n');
-
-    const llmsFullTxt = [
-      llmsTxt,
-      '## Frequently Asked Questions',
-      '- What does INSYRAA engineer? Full-stack web/mobile software, server-proxied AI automation, UI/UX design systems, API architectures, security hardening, and technical SEO foundations.',
-      '- How do teams start a project? Submit a brief or launch the Guided 4-Step Scope Wizard on /contact, or consult the INSYRAA AI Consultant.',
-      '- Does the QR tool send data to a server? No. The QR Code Generator under /tools executes strictly inside browser memory.',
-      '',
-    ].join('\n');
-
-    fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap, 'utf8');
-    fs.writeFileSync(path.join(outDir, 'robots.txt'), robots, 'utf8');
-    fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt, 'utf8');
-    fs.writeFileSync(path.join(outDir, 'llms-full.txt'), llmsFullTxt, 'utf8');
+// Match Vercel cleanUrls and its custom 404 page during local production checks.
+const previewPages: Plugin = {
+  name: 'insyraa-static-preview',
+  configurePreviewServer(server) {
+    const dist = path.resolve(import.meta.dirname, 'dist');
+    server.middlewares.use((req, res, next) => {
+      const url = new URL(req.url || '/', 'http://localhost');
+      if (
+        /^\/(?:api|assets)(?:\/|$)/.test(url.pathname) ||
+        (path.extname(url.pathname) && !url.pathname.endsWith('.html'))
+      )
+        return next();
+      const route =
+        url.pathname
+          .replace(/\/+$/, '')
+          .replace(/\.html$/, '')
+          .replace(/^\/index$/, '') || '/';
+      if (route !== url.pathname) {
+        res.writeHead(308, { Location: route + url.search });
+        return res.end();
+      }
+      const file = path.join(dist, `${route === '/' ? 'index' : route}.html`);
+      const found = route !== '/404' && fs.existsSync(file);
+      res.writeHead(found ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(found ? file : path.join(dist, '404.html')).pipe(res);
+    });
   },
-});
+};
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, path.resolve(import.meta.dirname, '..'), '');
-  const siteUrl = env.VITE_SITE_URL || 'https://insyraa.example.com';
-  const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:5000';
-
+  const envDir = path.resolve(import.meta.dirname, '..');
+  const env = loadEnv(mode, envDir, 'VITE_');
+  const siteUrl = publicOrigin(env.VITE_SITE_URL);
+  const preview = process.env.VERCEL_ENV === 'preview' || env.VITE_NOINDEX === 'true';
+  const proxy = {
+    '/api': { target: env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:5000', changeOrigin: true },
+  };
   return {
-    plugins: [react(), tailwindcss(), seoAssetsPlugin(siteUrl)],
-    resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, 'src'),
-      },
+    envDir,
+    // Public pages have their own HTML. Unknown files should never return the home page.
+    appType: mode === 'production' ? 'mpa' : 'spa',
+    define: {
+      'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
+      'import.meta.env.VITE_NOINDEX': JSON.stringify(String(preview)),
     },
-    server: {
-      port: 3000,
-      host: '0.0.0.0',
-      proxy: {
-        '/api': {
-          target: apiProxyTarget,
-          changeOrigin: true,
-        },
-      },
-    },
-    preview: {
-      port: 4173,
-      host: '127.0.0.1',
-      proxy: {
-        '/api': {
-          target: apiProxyTarget,
-          changeOrigin: true,
-        },
-      },
-    },
-    build: {
-      outDir: 'dist',
-      sourcemap: false,
-    },
+    plugins: [react(), tailwindcss(), previewPages],
+    resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
+    server: { port: 3000, host: '0.0.0.0', proxy },
+    preview: { port: 4173, host: '127.0.0.1', proxy },
+    build: { sourcemap: false },
   };
 });

@@ -83,7 +83,7 @@ Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919626735840`). Leave e
    - `NODE_ENV=production`
    - `MONGODB_URI` (MongoDB Atlas URI)
    - `JWT_ACCESS_SECRET` & `JWT_REFRESH_SECRET` (32+ random chars each)
-   - `CORS_ORIGINS` = `https://your-client-project.vercel.app` (your deployed Client URL)
+   - `CORS_SITE_ORIGIN` = `https://insyraa.com` (production client origin). `CORS_ORIGINS` lists additional allowed origins, separated by commas.
    - `COOKIE_SAME_SITE=auto` (automatically sets `SameSite=None; Secure` for cross-origin Vercel cookies)
    - Optional: `GEMINI_API_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_NOTIFICATION_EMAIL`, `TURNSTILE_SECRET_KEY`, `STORAGE_PROVIDER=cloudinary` + `CLOUDINARY_*`.
 
@@ -92,7 +92,8 @@ Set `VITE_WHATSAPP_NUMBER` (country code + digits, e.g. `919626735840`). Leave e
 2. Enable **Include source files outside of the Root Directory in the Build Step** (`client/vercel.json` installs from workspace root, builds `@synergyx/shared` + `@synergyx/client`, and outputs `dist`).
 3. Set Environment Variables on the Client project:
    - `VITE_API_URL` = `https://your-server-project.vercel.app` (no trailing slash)
-   - `VITE_SITE_URL` = `https://your-client-project.vercel.app`
+   - `VITE_SITE_URL` = `https://insyraa.com` (also the build default). Keep `VITE_NOINDEX` unset in production. Vercel previews automatically use `noindex`.
+   - `VITE_GOOGLE_SITE_VERIFICATION` = the public `content` value from Search Console's HTML tag. Keep it set in production so the generated homepage retains ownership verification across releases.
    - Optional: `VITE_TURNSTILE_SITE_KEY`, `VITE_WHATSAPP_NUMBER`.
 
 ### Alternative: Single Full-Stack Vercel Project (`Nexoracrew-new-main`) or Node Host

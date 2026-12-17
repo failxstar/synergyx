@@ -18,6 +18,10 @@ export function createApp() {
   const app = express();
 
   app.set('trust proxy', 1);
+  app.use('/api', (_req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
 
   app.use(
     helmet({

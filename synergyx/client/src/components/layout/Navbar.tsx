@@ -159,9 +159,8 @@ export const Navbar: React.FC = () => {
     };
   }, [menuOpen]);
 
-  const isMac =
-    typeof navigator !== 'undefined' &&
-    /mac/i.test(navigator.platform || navigator.userAgent || '');
+  const [isMac, setIsMac] = useState(false);
+  useEffect(() => setIsMac(/mac/i.test(navigator.platform || navigator.userAgent || '')), []);
 
   const themeToggleLabel =
     theme === 'dark' ? 'Switch to light editorial theme' : 'Switch to engineered dark theme';

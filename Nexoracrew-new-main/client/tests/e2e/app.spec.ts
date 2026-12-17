@@ -4,6 +4,8 @@ test.describe('INSYRAA E2E Regression Suite', () => {
   test('Public routes navigate cleanly with zero console errors, zero horizontal overflow, single H1, and no JJCET/retired copy', async ({
     page,
   }) => {
+    // This test visits every sitemap URL and reloads the homepage at five widths.
+    test.slow();
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') {
@@ -14,26 +16,28 @@ test.describe('INSYRAA E2E Regression Suite', () => {
       consoleErrors.push(err.message);
     });
 
-    const publicRoutes = [
-      '/',
-      '/services',
-      '/services/web-mobile-development',
-      '/work',
-      '/work/ai-discovery-brief-engine',
-      '/work/enquiry-admin-operations',
-      '/work/browser-local-qr-studio',
-      '/process',
-      '/about',
-      '/tools',
-      '/faq',
-      '/contact',
-      '/privacy',
-      '/terms',
-    ];
+    const sitemap = await (await page.request.get('/sitemap.xml')).text();
+    const publicRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
+    expect(new Set(publicRoutes.map((url) => url.pathname)).size).toBe(21);
+    expect([...new Set(publicRoutes.map((url) => url.origin))]).toEqual(['https://insyraa.com']);
 
-    for (const route of publicRoutes) {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(route);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const url of publicRoutes) {
+      const route = url.pathname;
+      const response = await page.goto(route);
+      expect(response?.status()).toBe(200);
+      const initial = await response!.text();
+      expect(initial).toContain('<h1');
+      expect(initial).toContain(`rel="canonical" href="${url.href}"`);
+      await expect(page.locator('[data-prerender]'), route).toHaveCount(0, { timeout: 10000 });
+      await expect(page.locator('head title')).toHaveCount(1);
+      await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', url.href);
+      await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        url.href
+      );
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
       await expect(page.locator('main')).toBeVisible();
       await expect(page.locator('h1')).toHaveCount(1);
 
@@ -55,8 +59,11 @@ test.describe('INSYRAA E2E Regression Suite', () => {
       '/community',
       '/expertise',
     ]) {
-      await page.goto(retiredRoute);
-      await expect(page.getByText('This page does not exist.')).toBeVisible();
+      const response = await page.request.get(retiredRoute, { headers: { Accept: 'text/html' } });
+      expect(response.status()).toBe(404);
+      const html = await response.text();
+      expect(html).toContain('This page does not exist.');
+      expect(html).toContain('noindex');
     }
 
     // Responsive check across all required breakpoints on Home
@@ -79,6 +86,130 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.locator('footer a[href="/expertise"]')).toHaveCount(0);
 
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('Homepage links are visible and FAQ answers match structured data without JavaScript', async ({
+    browser,
+    baseURL,
+  }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+    try {
+      await page.goto('/');
+      await expect(page.locator('main #services a[href^="/services/"]:visible')).toHaveCount(8);
+      await expect(page.locator('main #work a[href^="/work/"] h3:visible')).toHaveCount(3);
+      await expect(page.locator('main #answers a[href="/faq"]')).toBeVisible();
+
+      await page.goto('/faq');
+      const schema = JSON.parse(
+        (await page.locator('script[type="application/ld+json"]').textContent())!
+      );
+      const questions = schema['@graph'].find(
+        (node: Record<string, unknown>) => node['@type'] === 'FAQPage'
+      ).mainEntity;
+      const answers = page.locator('[id^="faq-panel-"]:visible');
+      await expect(answers).toHaveCount(questions.length);
+      for (const [index, question] of questions.entries()) {
+        await expect(answers.nth(index)).toHaveText(question.acceptedAnswer.text);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('Regional service pages link to supporting examples and back without JavaScript', async ({
+    browser,
+    baseURL,
+  }) => {
+    const page = await browser.newPage({
+      baseURL,
+      javaScriptEnabled: false,
+      viewport: { width: 375, height: 812 },
+    });
+    try {
+      await page.goto('/services');
+      const services = await page
+        .locator('main a[href^="/services/"]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+      expect(new Set(services).size).toBe(8);
+      const studies = new Set<string>();
+      for (const path of services) {
+        await page.goto(path);
+        const main = page.locator('main');
+        await expect(main).toContainText('Tamil Nadu');
+        const schema = JSON.parse(
+          (await page.locator('script[type="application/ld+json"]').textContent())!
+        );
+        const service = schema['@graph'].find(
+          (node: Record<string, unknown>) => node['@type'] === 'Service'
+        );
+        expect(service.areaServed).toMatchObject({
+          name: 'Tamil Nadu',
+          containedInPlace: { name: 'India' },
+        });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          375
+        );
+        const example = main.locator('a[href^="/work/"]');
+        if (!(await example.count())) continue;
+        await expect(example).toBeVisible();
+        studies.add((await example.getAttribute('href'))!);
+        await example.click();
+        await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+      }
+      expect(studies.size).toBe(3);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('Search handles formats, phrases, synonyms and typos with keyboard navigation', async ({
+    page,
+  }) => {
+    await page.goto('/about');
+    await page.waitForFunction(() => !document.querySelector('[data-prerender]'));
+    await page.keyboard.press('Control+KeyK');
+    const input = page.getByLabel(/Search quick navigation commands/i);
+    await expect(input).toBeFocused();
+    await input.press('Shift+Tab');
+    await expect(page.getByRole('dialog').getByRole('button').last()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(input).toBeFocused();
+    for (const [q, expected] of [
+      ['INSYRAA', 'INSYRAA Home'],
+      ['contact', 'Contact INSYRAA'],
+      ['How can I secure a web API?', 'Security Engineering'],
+      ['ＪＰＧ → ＰＮＧ', 'Image Compressor'],
+      ['convert JPG to WebP', 'Image Compressor'],
+      ['pdf to text', 'Document Converter'],
+      ['make QR', 'QR Code Generator'],
+      ['build business software', 'Web & Mobile Development'],
+      ['create startup MVP', 'Web & Mobile Development'],
+      ['secure api', 'Security Engineering'],
+      ['website performance', 'SEO & Digital Growth'],
+      ['image compresosr', 'Image Compressor'],
+      ['artificial intelligence chatbot', 'AI Automation'],
+      ['custom software development company in Tamilnadu', 'Web & Mobile Development'],
+      ['AI chatbot Coimbatore', 'AI Automation'],
+      ['தமிழ்நாடு மென்பொருள்', 'Web & Mobile Development'],
+      ['செயற்கை நுண்ணறிவு தானியக்கம்', 'AI Automation'],
+      ['technical SEO in Tamil Nadu', 'SEO & Digital Growth'],
+      ['PNG to WEBP', 'Image Compressor'],
+    ]) {
+      await input.fill(q);
+      await expect(
+        page
+          .getByRole('dialog')
+          .locator('button')
+          .filter({ has: page.locator('p') })
+          .first(),
+        q
+      ).toContainText(expected);
+    }
+    await input.press('Enter');
+    await expect(page).toHaveURL(/\/tools#image-converter$/);
+    await expect(page.locator('#image-converter')).toBeInViewport();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/tools$/);
+    await expect(page.locator('head title')).toHaveCount(1);
   });
 
   test('Mobile quick navigation is visible on phones and hidden on desktop', async ({ page }) => {
@@ -228,7 +359,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText('03 System Architecture')).toBeVisible();
   });
 
-  test('Tools page renders only QR Code Generator and exports PNG and SVG', async ({ page }) => {
+  test('Tools page renders three browser tools and exports QR codes as PNG and SVG', async ({
+    page,
+  }) => {
     await page.goto('/tools');
     await expect(
       page.getByRole('heading', { name: 'INSYRAA Browser Tools.', exact: true })
@@ -376,7 +509,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
   });
 
   test('Guided Scope Wizard and mocked AI Consultant save enquiries cleanly', async ({ page }) => {
-    await page.route('**/api/ai/chat', (route) =>
+    await page.route('**/api/ai/chat/stream', (route) =>
       route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -519,12 +652,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     // Real scroll activates section transitions & scroll parallax transforms
     await page.locator('#services').scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, -180));
-    await page.waitForTimeout(250);
-    const hasScrollTransform = await page.evaluate(() => {
-      const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-stage]'));
-      return stages.length >= 4 && stages.some((el) => el.style.transform.includes('translate3d'));
-    });
-    expect(hasScrollTransform).toBe(true);
+    const stages = page.locator('[data-scroll-stage]');
+    await expect(stages).toHaveCount(4);
+    await expect(stages.last()).toHaveAttribute('style', /translate3d/);
 
     // Pinned Featured Work stage switches preview cleanly
     await page.getByRole('button', { name: 'Switch stage preview to SYS-02' }).click();

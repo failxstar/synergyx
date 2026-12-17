@@ -7,6 +7,7 @@ import './index.css';
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
 
@@ -15,10 +16,19 @@ if (!rootEl) {
   throw new Error('Root element not found');
 }
 
-ReactDOM.createRoot(rootEl).render(
+const app = (
   <React.StrictMode>
     <ThemeProvider>
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </ThemeProvider>
   </React.StrictMode>
 );
+
+if (rootEl.hasChildNodes()) {
+  ReactDOM.hydrateRoot(rootEl, app);
+} else {
+  document.querySelector('[data-shell]')?.remove();
+  ReactDOM.createRoot(rootEl).render(app);
+}
