@@ -38,12 +38,18 @@ Commit `d762774` deployed through the Vercel Git integration: frontend `dpl_Hgqh
 
 Commit `0565664` deployed through the Vercel Git integration: frontend `dpl_5WiYPQukhi39yBCe7J31hsvw6Cft` (`synergyx-client-7w51ilx2u-sivas-projects-7ebe3374.vercel.app`, aliases `insyraa.com` and `www.insyraa.com`) and API `dpl_87wCswqQ1AKDySYNjqKo7t4C1GBz` (`synergyx-u6x7-gccsky4ry-sivas-projects-7ebe3374.vercel.app`). Both reported `Ready`. This followed a report that the Google result showed the default globe icon and the bare URL as its title.
 
-- **Cause:** the site declared only `favicon.svg`. Google Search favicons support BMP, GIF, ICO, PNG, JPEG, PPM and TIFF, not SVG. The Organization schema also had no `logo` property.
+- **Initial findings:** the site declared only `favicon.svg`, which is outside [Google Search's list of favicon formats](https://developers.google.com/search/docs/appearance/favicon-in-search). The Organization schema also had no `logo` property. Neither finding establishes why Google showed a globe.
 - **Fix:** rendered the existing `favicon.svg` brand mark into `favicon.ico` (16, 32, 48, 64, 128 and 256 px), transparent 48/96/192 px PNGs, an opaque 180 px `apple-touch-icon.png` and an opaque 512 px `logo-512x512.png` (no new logo artwork). Added `manifest.webmanifest`. Linked the icons and manifest from `index.html`. Added `Organization.logo` (512×512 ImageObject), `Organization.image`, `Organization.description`, and `WebSite.description`/`inLanguage` to the JSON-LD graph. Extended `scripts/seo.mjs` to fail the build if icon links, public assets or organization logo are missing. Mirrored every change in `Nexoracrew-new-main/` and `synergyx/`.
 - **Live checks:** `favicon.ico` returned 200 `image/vnd.microsoft.icon`; the SVG, PNGs and manifest returned 200 with the expected types. All 21 sitemap pages returned 200 with unique titles/descriptions, matching canonicals, one H1, the new icon/manifest links and the Organization logo. `www.insyraa.com` and the legacy frontend alias still returned 308 to `https://insyraa.com`; `/api/health` returned 200 with the production CORS origin.
 - **IndexNow:** resubmitted all 21 sitemap URLs after deploy: HTTP 200.
 - **Local verification:** TypeScript, ESLint/Prettier, build with 21 prerendered routes and Playwright 19/19 passed on `0565664`.
-- **Search appearance:** Google must recrawl the homepage before any favicon, site name or snippet change can appear. Request indexing for `https://insyraa.com/` in Search Console URL Inspection after this deploy and recheck the result in a few days. Favicons and rich result displays are not guaranteed.
+- **Search appearance:** Google chooses whether to show a favicon. Recrawling and processing can take several days to several weeks. Use URL Inspection for `https://insyraa.com/` and avoid repeat requests while a recrawl is pending.
+
+### Favicon follow-up, 18 December 2026
+
+The new search screenshot showed a title and snippet but still had the globe. The homepage now lists the existing `/favicon-96x96.png` URL first and `/favicon.ico` with its actual 16, 32 and 48 px sizes. Each ICO frame uses an uncompressed Windows bitmap. The navy three-node mark also appears in the touch icon, manifest icons and 512 px organization logo.
+
+Local checks passed for all 21 prerendered routes, the manifest dimensions and all three decoded ICO sizes. TypeScript, lint, 10 shared tests, 11 API/Vercel tests and 19 browser tests passed. Mobile Lighthouse scored 100 for SEO, accessibility and best practices on both targets; performance was 90 on the homepage and 87 on the web development page.
 
 ## Local checks
 
