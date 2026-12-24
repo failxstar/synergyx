@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "concurrently -n server,client -c blue,cyan \"npm --workspace=@synergyx/server run dev\" \"npm --workspace=@synergyx/client run dev\"",
     "build": "npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/server run build && npm --workspace=@synergyx/client run build",
-    "typecheck": "npm --workspace=@synergyx/shared run typecheck && npm --workspace=@synergyx/server run typecheck && npm --workspace=@synergyx/client run typecheck",
-    "test": "npm --workspace=@synergyx/shared run test && npm --workspace=@synergyx/server run test",
+    "typecheck": "npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/shared run typecheck && npm --workspace=@synergyx/server run typecheck && npm --workspace=@synergyx/client run typecheck",
+    "test": "npm --workspace=@synergyx/shared run build && npm --workspace=@synergyx/shared run test && npm --workspace=@synergyx/server run test",
     "test:e2e": "npm --workspace=@synergyx/client run test:e2e",
     "lint": "eslint . && prettier --check \"packages/*/src/**/*.{ts,tsx}\" \"client/src/**/*.{ts,tsx,css}\" \"server/src/**/*.ts\"",
     "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\" \"client/src/**/*.{ts,tsx,css}\" \"server/src/**/*.ts\"",
