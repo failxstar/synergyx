@@ -160,9 +160,7 @@ export const SITE_CONFIG = {
       name: 'Sanjay S M',
       role: 'Founder & CEO',
       group: 'founders',
-      duties: [
-        "Leads the company's vision, strategy and overall business direction.",
-      ],
+      duties: ["Leads the company's vision, strategy and overall business direction."],
       photoUrl: '/team/sanjay-s-m.webp',
     },
     {
@@ -229,6 +227,17 @@ export const SITE_CONFIG = {
         'Maintenance and feature implementation.',
       ],
       photoUrl: '/team/ravi-kumar-s.webp',
+    },
+    {
+      name: 'Shahina Anjum A',
+      role: 'Digital Marketing Associate',
+      group: 'operations',
+      duties: [
+        'Social media management.',
+        'Digital marketing campaigns.',
+        'Content promotion and brand awareness.',
+      ],
+      photoUrl: '/team/shahina-anjum-a.webp',
     },
   ] satisfies TeamMemberProfile[],
   pillars: [

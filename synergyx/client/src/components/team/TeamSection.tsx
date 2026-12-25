@@ -6,7 +6,12 @@ import { cn } from '@/utils/cn';
 const GROUPS: { id: TeamGroup; title: string; list: string }[] = [
   { id: 'founders', title: 'Founders', list: 'grid-cols-2 gap-4 sm:gap-8 md:gap-10' },
   { id: 'leads', title: 'Department Leadership', list: 'gap-10 md:grid-cols-2 md:gap-8' },
-  { id: 'operations', title: 'Operations & Execution', list: 'gap-10 md:grid-cols-3 md:gap-8' },
+  {
+    id: 'operations',
+    title: 'Operations & Execution',
+    // Four people: 2 + 2 on tablets, one row of 4 on wide screens, so nobody sits alone on a row.
+    list: 'gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-4',
+  },
 ];
 
 /** Portrait and text arrangement per tier: founders largest, then leads, then operations. */
