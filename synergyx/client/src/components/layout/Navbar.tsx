@@ -1,19 +1,7 @@
 import { lockScroll } from '@/utils/lockScroll';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import {
-  Briefcase,
-  Home,
-  Layers,
-  Mail,
-  Menu,
-  Moon,
-  Search,
-  Sun,
-  Workflow,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { Briefcase, Home, Layers, Mail, Menu, Moon, Search, Sun, Wrench, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ButtonLink } from '@/components/system/Button';
 import { useTheme } from '@/context/ThemeContext';
@@ -33,7 +21,6 @@ const MOBILE_NAV_LINKS = [
   { label: 'Home', to: '/', icon: Home },
   { label: 'Services', to: '/services', icon: Layers },
   { label: 'Work', to: '/work', icon: Briefcase },
-  { label: 'Process', to: '/process', icon: Workflow },
   { label: 'Tools', to: '/tools', icon: Wrench },
   { label: 'Contact', to: '/contact', icon: Mail },
 ] as const;
@@ -351,14 +338,15 @@ export const Navbar: React.FC = () => {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-12 min-w-0 max-w-28 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1 text-[0.625rem] min-[375px]:text-[0.6875rem] font-semibold tracking-tight sm:px-1 sm:text-xs sm:tracking-normal leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+                  // Five tabs share the width equally; there is room for full-size labels and icons.
+                  'flex min-h-12 min-w-0 max-w-28 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[0.6875rem] min-[375px]:text-xs font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
                   isActive
                     ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]'
                     : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
                 )
               }
             >
-              <item.icon aria-hidden="true" className="h-4 w-4" />
+              <item.icon aria-hidden="true" className="h-5 w-5" />
               <span>{item.label}</span>
             </NavLink>
           ))}

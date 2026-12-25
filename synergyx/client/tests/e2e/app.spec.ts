@@ -228,6 +228,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation.getByRole('link', { name: 'Work' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Tools' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'About' })).toHaveCount(0);
+    await expect(mobileNavigation.getByRole('link', { name: 'Process' })).toHaveCount(0);
     await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
     await mobileNavigation.getByRole('link', { name: 'Tools' }).click();
     await expect(page).toHaveURL(/\/tools$/);
@@ -661,9 +662,9 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByRole('navigation')).toHaveCount(0);
 
     const email = page.getByLabel(/Client Email/i);
-    const password = page.getByRole('textbox', { name: /Password/i }).or(
-      page.locator('#portal-password')
-    );
+    const password = page
+      .getByRole('textbox', { name: /Password/i })
+      .or(page.locator('#portal-password'));
     const submit = page.getByRole('button', { name: 'Sign In to Portal' });
 
     await submit.click();
