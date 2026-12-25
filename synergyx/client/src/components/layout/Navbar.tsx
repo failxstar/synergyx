@@ -3,9 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import {
   Briefcase,
-  HelpCircle,
   Home,
-  Info,
   Layers,
   Mail,
   Menu,
@@ -37,8 +35,6 @@ const MOBILE_NAV_LINKS = [
   { label: 'Work', to: '/work', icon: Briefcase },
   { label: 'Process', to: '/process', icon: Workflow },
   { label: 'Tools', to: '/tools', icon: Wrench },
-  { label: 'About', to: '/about', icon: Info },
-  { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact', to: '/contact', icon: Mail },
 ] as const;
 
