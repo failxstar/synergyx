@@ -201,7 +201,7 @@ export const SITE_CONFIG = {
       group: 'operations',
       duties: [
         'Managing client relationships.',
-        'Ensuring client satisfaction.',
+        'Ensuring every client receives attentive and dependable support.',
         'Client communication and project coordination.',
       ],
       photoUrl: '/team/simson-gilbert-d.webp',
