@@ -7,15 +7,15 @@
         ? saved
         : legacySaved === 'dark' || legacySaved === 'light'
           ? legacySaved
-          : 'dark';
+          : 'light';
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0a0e17' : '#f2f1f0');
+      meta.setAttribute('content', theme === 'dark' ? '#171813' : '#f8f5ee');
     }
   } catch {
-    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.theme = 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#0a0e17');
+    if (meta) meta.setAttribute('content', '#f8f5ee');
   }
 })();

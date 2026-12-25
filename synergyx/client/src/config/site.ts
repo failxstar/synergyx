@@ -70,8 +70,15 @@ export interface FounderProfile {
   };
 }
 
+export type TeamGroup = 'founders' | 'leads' | 'operations';
+
 export interface TeamMemberProfile {
   name: string;
+  role: string;
+  group: TeamGroup;
+  duties: string[];
+  /** Supplied photograph under public/team/, e.g. '/team/sanjay-s-m.webp'. '' shows a placeholder. */
+  photoUrl: string;
 }
 
 export const WHATSAPP_DEFAULT_MESSAGE = "Hi INSYRAA team, I'd like to discuss a project with you.";
@@ -92,7 +99,7 @@ export const SITE_CONFIG = {
   brand: {
     displayName: 'INSYRAA',
     bodyName: 'INSYRAA',
-    primaryHeadline: 'We believe every problem deserves a smarter solution.',
+    primaryHeadline: 'We turn ambitious ideas into exceptional digital experiences.',
     alternateHeadline: 'WHERE IDEAS MEET INNOVATION.',
     supportingMessage: `Custom software, AI automation and product design for businesses across ${SERVICE_AREA.name}.`,
     positioning:
@@ -114,6 +121,7 @@ export const SITE_CONFIG = {
     email: 'insyraatech@gmail.com',
     phone: CONTACT_PHONE,
     phoneHref: `tel:${CONTACT_PHONE.replaceAll(' ', '')}`,
+    instagram: { handle: '@insyraa_tech', url: 'https://www.instagram.com/insyraa_tech/' },
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
     turnstileSiteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY || '',
     // [PLACEHOLDER] Populate real social URLs when ready; hidden automatically when empty
@@ -148,15 +156,80 @@ export const SITE_CONFIG = {
     },
   } satisfies FounderProfile,
   team: [
-    { name: 'Nishanth P N' },
-    { name: 'Sivaganesh L' },
-    { name: 'Sanjay S M' },
-    { name: 'Ravikumar S' },
-    { name: 'Simson Gilbert D' },
-    { name: 'Vinoth S' },
-    { name: 'Sharugesh T' },
-    { name: 'Shahina Anjum' },
-    { name: 'Bhanu' },
+    {
+      name: 'Sanjay S M',
+      role: 'Founder & CEO',
+      group: 'founders',
+      duties: [
+        "Leads the company's vision, strategy and overall business direction.",
+      ],
+      photoUrl: '/team/sanjay-s-m.webp',
+    },
+    {
+      name: 'Nishanth P N',
+      role: 'Co-Founder & CTO',
+      group: 'founders',
+      duties: [
+        'Oversees technology strategy and software architecture.',
+        'Leads technical innovation and engineering direction.',
+      ],
+      photoUrl: '/team/nishanth-p-n.webp',
+    },
+    {
+      name: 'Sivaganesh L',
+      role: 'Software Development Lead',
+      group: 'leads',
+      duties: [
+        'Managing software development activities.',
+        'Leading the development team.',
+        'Ensuring code quality and project delivery.',
+      ],
+      photoUrl: '/team/sivaganesh-l.webp',
+    },
+    {
+      name: 'Vinoth S',
+      role: 'SEO Lead',
+      group: 'leads',
+      duties: [
+        'SEO strategy and implementation.',
+        'Website optimization.',
+        'Search engine ranking improvement.',
+      ],
+      photoUrl: '/team/vinoth-s.webp',
+    },
+    {
+      name: 'Simson Gilbert D',
+      role: 'Client Success Lead',
+      group: 'operations',
+      duties: [
+        'Managing client relationships.',
+        'Ensuring client satisfaction.',
+        'Client communication and project coordination.',
+      ],
+      photoUrl: '/team/simson-gilbert-d.webp',
+    },
+    {
+      name: 'Bhaanu Devi V',
+      role: 'Business Development Executive',
+      group: 'operations',
+      duties: [
+        'Lead generation and client acquisition.',
+        'Identifying business opportunities.',
+        'Building business relationships and partnerships.',
+      ],
+      photoUrl: '/team/bhaanu-devi-v.webp',
+    },
+    {
+      name: 'Ravi Kumar S',
+      role: 'Software Developer',
+      group: 'operations',
+      duties: [
+        'Software and application development.',
+        'Coding, debugging and testing.',
+        'Maintenance and feature implementation.',
+      ],
+      photoUrl: '/team/ravi-kumar-s.webp',
+    },
   ] satisfies TeamMemberProfile[],
   pillars: [
     {
@@ -585,9 +658,9 @@ export const SITE_CONFIG = {
     {
       slug: 'what-does-insyraa-do',
       category: 'Company',
-      question: 'What does INSYRAA engineer and build?',
+      question: 'What does INSYRAA build?',
       answer:
-        'INSYRAA builds full-stack web & mobile applications, server-proxied AI automation workflows, UI/UX design systems, cloud deployments, API architectures, security hardening, and technical SEO foundations.',
+        'Websites and mobile apps, assistants that answer common customer questions, and design for screens and print. We also help with hosting, security and getting found on Google.',
     },
     {
       slug: 'how-do-we-scope-a-project',
@@ -599,16 +672,16 @@ export const SITE_CONFIG = {
     {
       slug: 'how-does-the-build-process-work',
       category: 'Process & Architecture',
-      question: 'What happens during the 5-stage build pipeline?',
+      question: 'What are the stages of a project?',
       answer:
-        'Every engagement follows Discover -> Strategise -> Design -> Engineer -> Launch & Evolve. Each stage produces tangible deliverables—architecture blueprints, UI specifications, tested full-stack code, and production documentation.',
+        'Every project goes through five stages: discover, plan, design, build, then launch and improve. You get something to review at each one.',
     },
     {
       slug: 'how-does-the-ai-consultant-work',
       category: 'Process & Architecture',
       question: 'How does the INSYRAA AI Consultant work?',
       answer:
-        'The INSYRAA AI Consultant answers questions using a curated knowledge base via a rate-limited Express backend endpoint (never exposing keys in browser bundles). It can also walk through 6 scoping steps and draft a structured brief for your confirmation.',
+        'It answers questions using information we have prepared. It can also walk you through six short questions about your project and draft a summary for you to confirm.',
     },
     {
       slug: 'is-the-qr-tool-private',

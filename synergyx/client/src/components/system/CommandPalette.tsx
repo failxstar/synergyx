@@ -1,3 +1,4 @@
+import { lockScroll } from '@/utils/lockScroll';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
@@ -222,13 +223,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const isMac = useMemo(
-    () =>
-      typeof navigator !== 'undefined' &&
-      /mac/i.test(navigator.platform || navigator.userAgent || ''),
-    []
-  );
-
   const run = (action: PaletteAction) => {
     if (action.id === 'act-copy-email') {
       void navigator.clipboard?.writeText(SITE_CONFIG.contact.email);
@@ -274,8 +268,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
     }
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockScroll();
     const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 10);
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -288,7 +281,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
 
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener('keydown', onKeyDown);
       previousFocusRef.current?.focus();
     };
@@ -356,22 +349,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       }}
     >
       <div
-        className="sx-chamfer w-full max-w-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] overflow-hidden"
+        className="rounded-xl w-full max-w-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] overflow-hidden"
         style={{ boxShadow: 'var(--color-shadow-overlay)' }}
       >
-        <div className="flex items-center gap-3 border-b border-[var(--color-divider)] px-4 py-3.5">
-          <Search className="h-4 w-4 text-[var(--color-accent-text)] shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            maxLength={200}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleInputKeyDown}
-            placeholder="Search pages, services, projects, or FAQs..."
-            aria-label="Search quick navigation commands and technical topics"
-            className="flex-1 min-w-0 min-h-11 bg-transparent text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)]"
-          />
+        <div className="flex items-center gap-2 border-b border-[var(--color-divider)] p-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 focus-within:border-[var(--color-accent)] focus-within:ring-1 focus-within:ring-[var(--color-accent)]">
+            <Search className="h-4 w-4 text-[var(--color-accent-text)] shrink-0" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              maxLength={200}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder="Search pages, services, projects, or FAQs..."
+              aria-label="Search quick navigation commands and technical topics"
+              className="flex-1 min-w-0 min-h-11 bg-transparent focus-visible:outline-none! text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)]"
+            />
+          </div>
           {query && (
             <button
               type="button"
@@ -459,7 +454,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2.5 text-xs text-[var(--color-fg-subtle)]">
           <span>Up/Down navigate • Enter open</span>
-          <span>{isMac ? 'Cmd + K' : 'Ctrl + K'} toggle • Esc close</span>
+          <span>Esc close</span>
         </div>
       </div>
     </div>

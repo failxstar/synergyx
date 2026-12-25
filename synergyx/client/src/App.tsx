@@ -103,6 +103,8 @@ export const App: React.FC = () => {
       <ScrollToLocation />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
+          {/* The portal sign-in has its own header, so it sits outside the public layout. */}
+          <Route path="/portal/login" element={<PortalLoginPage />} />
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
@@ -116,7 +118,6 @@ export const App: React.FC = () => {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/faq" element={<FaqPage />} />
-            <Route path="/portal/login" element={<PortalLoginPage />} />
             <Route path="/portal" element={<PortalDashboardPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin/dashboard" element={<Navigate to="/admin" replace />} />

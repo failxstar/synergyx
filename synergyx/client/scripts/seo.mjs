@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { loadEnv } from 'vite';
-import { render, serviceGuides, site, tools } from '../dist-ssr/prerender.js';
+import { portfolio, render, serviceGuides, site, tools } from '../dist-ssr/prerender.js';
 
 const dist = resolve(import.meta.dirname, '../dist');
 const base = site.brand.siteUrl;
@@ -13,7 +13,7 @@ const env = loadEnv(
 );
 const verification = env.VITE_GOOGLE_SITE_VERIFICATION?.trim();
 const fontHints = readdirSync(resolve(dist, 'assets'))
-  .filter((file) => /^(?:space-grotesk-latin-700|inter-latin-400)-normal-.*\.woff2$/.test(file))
+  .filter((file) => /^(?:manrope-latin-700|inter-latin-400)-normal-.*\.woff2$/.test(file))
   .map(
     (file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`
   )
@@ -48,6 +48,7 @@ const routes = [
   ...site.services.map((s) => `/services/${s.slug}`),
   '/work',
   ...site.projects.map((p) => `/work/${p.slug}`),
+  ...portfolio.map((p) => `/work/${p.slug}`),
   '/process',
   '/about',
   '/tools',

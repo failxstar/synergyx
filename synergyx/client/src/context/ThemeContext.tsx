@@ -29,7 +29,7 @@ function readInitialTheme(): ThemeMode {
     if (attr === 'dark' || attr === 'light') return attr;
   }
 
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDocument(theme: ThemeMode) {
@@ -37,14 +37,14 @@ function applyThemeToDocument(theme: ThemeMode) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) {
-    meta.content = theme === 'dark' ? '#0a0e17' : '#f2f1f0';
+    meta.content = theme === 'dark' ? '#171813' : '#f8f5ee';
   }
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Match static markup until hydration. theme-init.js paints saved colours before JS loads.
   const [preference, setThemeState] = useState<ThemeMode | null>(null);
-  const theme = preference ?? 'dark';
+  const theme = preference ?? 'light';
 
   useEffect(() => {
     if (!preference) {

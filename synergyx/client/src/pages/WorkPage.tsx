@@ -1,158 +1,145 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Code2, ExternalLink } from 'lucide-react';
-import { SITE_CONFIG } from '@/config/site';
-import { ModuleCard } from '@/components/system/ModuleCard';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ProjectStage } from '@/components/portfolio/ProjectStage';
+import { ButtonLink } from '@/components/system/Button';
+import { Reveal } from '@/components/system/Reveal';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
-import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
-import { getProjectStatusTone } from '@/utils/projectStatus';
+import { PORTFOLIO } from '@/config/portfolio';
+import { SITE_CONFIG } from '@/config/site';
+import { cn } from '@/utils/cn';
+
+const GROUPS = ['All', ...new Set(PORTFOLIO.map((p) => p.group))];
+
+/** Repeating 12-column rhythm: a wide feature, then an uneven pair, mirrored each time. */
+const SPANS = ['md:col-span-12', 'md:col-span-6 lg:col-span-7', 'md:col-span-6 lg:col-span-5'];
 
 export const WorkPage: React.FC = () => {
-  const categories = useMemo(
-    () => ['All', ...Array.from(new Set(SITE_CONFIG.projects.map((p) => p.category)))],
-    []
-  );
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-
-  const visibleProjects = useMemo(
-    () =>
-      selectedCategory === 'All'
-        ? SITE_CONFIG.projects
-        : SITE_CONFIG.projects.filter((p) => p.category === selectedCategory),
-    [selectedCategory]
-  );
+  const [group, setGroup] = useState('All');
+  const visible = group === 'All' ? PORTFOLIO : PORTFOLIO.filter((p) => p.group === group);
 
   return (
     <>
       <SEOHead
-        title="Software & AI Engineering Case Studies"
-        description="Explore how INSYRAA built its AI project brief assistant, enquiry dashboard and browser-based QR generator, with implementation details for each system."
+        title="Website Projects & Case Studies"
+        description="See websites by INSYRAA for fashion, events, photography, gifting, beauty, restaurants, car rental, cafés and interior design, with live links."
         path="/work"
         breadcrumbs={[{ name: 'Work', path: '/work' }]}
       />
       <SectionWrapper
-        eyebrow="Selected Systems"
-        title="Verified systems and engineering case studies."
+        title="Nine websites. Nine different identities."
         asH1
-        subtitle="Inspect full-stack systems shipped on this platform—including problem context, technical solution, architecture, and real implementation details."
+        subtitle="Open any project to see how it looks and what a visitor can do there, then try the live site yourself."
       >
         <div
-          className="mb-8 flex flex-wrap gap-2"
+          className="mb-10 flex flex-wrap gap-2"
           role="group"
-          aria-label="Filter projects by category"
+          aria-label="Filter projects by type of business"
         >
-          {categories.map((cat) => (
+          {GROUPS.map((name) => (
             <button
-              key={cat}
+              key={name}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                selectedCategory === cat
+              aria-pressed={group === name}
+              onClick={() => setGroup(name)}
+              className={cn(
+                'min-h-[44px] cursor-pointer rounded-md border px-4 text-sm font-semibold transition-colors',
+                group === name
                   ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
-                  : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]'
-              }`}
+                  : 'border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg)] hover:border-[var(--color-accent)]'
+              )}
             >
-              {cat}
+              {name}
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {visibleProjects.map((project) => (
-            <ModuleCard
-              key={project.slug}
-              code={project.code}
-              status={project.status}
-              statusTone={getProjectStatusTone(project.status)}
-              variant="secondary"
-              interactive
-              className="flex flex-col justify-between"
-            >
-              <div>
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-                >
-                  <WorkMockupPreview
-                    slug={project.slug}
-                    title={project.title}
-                    category={project.category}
-                    screenshotUrl={project.screenshotUrl}
-                  />
-                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--color-accent-text)] mb-1">
-                    <span>{project.category}</span>
-                    <span className="text-[var(--color-fg-subtle)]">{project.year}</span>
+        <div className="grid grid-cols-1 gap-x-6 gap-y-16 md:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
+          {visible.map((project, index) => {
+            const slot = index % 3;
+            const feature = slot === 0;
+            return (
+              <article key={project.slug} className={cn('sx-swap min-w-0', SPANS[slot])}>
+                <Reveal variant="rise">
+                  <div
+                    className={cn(feature && 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-10')}
+                  >
+                    <ProjectStage
+                      project={project}
+                      linked
+                      priority={index === 0}
+                      className={cn(feature && 'lg:col-span-8')}
+                    />
+                    <div className={cn('mt-6', feature && 'lg:col-span-4 lg:mt-0')}>
+                      <p className="text-sm font-semibold text-[var(--color-accent-text)]">
+                        {project.sector}
+                        {project.demo ? ' (demo build)' : ''}
+                      </p>
+                      <h2 className="type-h2 mt-1 font-bold text-[var(--color-fg)]">
+                        {project.name}
+                      </h2>
+                      <p className="mt-3 max-w-[56ch] text-[var(--color-fg-muted)]">
+                        {project.summary}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-x-6">
+                        <Link
+                          to={`/work/${project.slug}`}
+                          aria-label={`View the ${project.name} case study`}
+                          className="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--color-accent-text)] hover:underline"
+                        >
+                          View case study
+                          <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                        </Link>
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit the live ${project.name} site (opens in a new tab)`}
+                          className="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--color-fg)] hover:underline"
+                        >
+                          Live site
+                          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                  <h2 className="type-h3 font-bold text-[var(--color-fg)] mb-3 group-hover:text-[var(--color-accent-text)] transition-colors">
-                    {project.title}
-                  </h2>
-                </Link>
-                <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed mb-4">
-                  {project.summary}
-                </p>
-                <p className="text-xs text-[var(--color-fg-muted)] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3 mb-4">
-                  <strong className="text-[var(--color-fg)]">Outcome: </strong>
-                  {project.outcome}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-0.5 text-xs text-[var(--color-fg-muted)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                </Reveal>
+              </article>
+            );
+          })}
+        </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-divider)] pt-4">
+        <section className="mt-24 border-t border-[var(--color-border-strong)] pt-10">
+          <h2 className="type-h3 font-bold text-[var(--color-fg)]">
+            Systems running behind this website
+          </h2>
+          <p className="mt-2 max-w-[60ch] text-[var(--color-fg-muted)]">
+            We also build the parts visitors do not see. These three run on insyraa.com.
+          </p>
+          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+            {SITE_CONFIG.projects.map((system) => (
+              <li key={system.slug}>
                 <Link
-                  to={`/work/${project.slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--color-accent-text)] hover:underline"
+                  to={`/work/${system.slug}`}
+                  className="flex min-h-11 items-center gap-2 font-semibold text-[var(--color-accent-text)] hover:underline"
                 >
-                  View Case Study
-                  <ArrowRight className="h-4 w-4" />
+                  {system.title}
                 </Link>
-                <div className="flex items-center gap-3 text-xs text-[var(--color-fg-subtle)]">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
-                    >
-                      Live <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  ) : (
-                    project.appRoute && (
-                      <Link
-                        to={project.appRoute}
-                        className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
-                      >
-                        Open Module <ExternalLink className="h-3.5 w-3.5" />
-                      </Link>
-                    )
-                  )}
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--color-fg)]"
-                    >
-                      Code <Code2 className="h-3.5 w-3.5" />
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-[var(--color-fg-subtle)]">
-                      <Code2 className="h-3.5 w-3.5" /> Private
-                    </span>
-                  )}
-                </div>
-              </div>
-            </ModuleCard>
-          ))}
+                <p className="mt-1 text-sm text-[var(--color-fg-muted)]">{system.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-20 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-[28ch] font-display text-3xl font-semibold text-[var(--color-fg)]">
+            Your business deserves its own look too.
+          </p>
+          <ButtonLink to="/contact" variant="primary" size="lg">
+            Start a Project
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
         </div>
       </SectionWrapper>
     </>

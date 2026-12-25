@@ -17,7 +17,7 @@ interface FormFieldProps {
 }
 
 const INPUT_BASE =
-  'w-full rounded-xl border bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none focus:ring-2 transition-colors';
+  'w-full rounded-xl border bg-[var(--color-surface)] min-h-[48px] px-4 py-3 text-base sm:text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none focus:ring-2 transition-colors';
 
 export const FormField: React.FC<FormFieldProps> = ({
   id,
