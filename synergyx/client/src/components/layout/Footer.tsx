@@ -105,11 +105,6 @@ export const Footer: React.FC = () => {
                   Contact &amp; Enquiry
                 </Link>
               </li>
-              <li>
-                <Link to="/portal/login" className="hover:text-[var(--color-fg)] transition-colors">
-                  Client Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
