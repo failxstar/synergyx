@@ -15,7 +15,7 @@ Looked at ten routes on a local build: desktop in light and dark, phone in light
 | Blue-grey leftovers from the old palette (backdrop, scrim, scrollbar, QR default colour) | tokens, `/tools` | Fixed |
 | The homepage headline (56px) was smaller than inner page titles (60px) | type scale | Fixed |
 | No shared shadow or motion tokens; two near-identical easing curves | `index.css` | Fixed |
-| Inner page openings are text on a blank field, with no brand mark | most pages | Motif added |
+| Inner page openings are text on a blank field, with no brand mark | most pages | Left plain |
 | The same bordered card repeats for different content | FAQ, home problem grid, tools, process | Later phase |
 | Large empty area beside team portraits; bright studio backgrounds glare on dark | `/about` | Later phase |
 | Contact page is a dense form with no closing statement | `/contact` | Later phase |
@@ -49,7 +49,7 @@ Use tokens, never raw hex in components.
 | `--color-accent-hover` | Button hover | `#3d4628` | `#57642f` |
 | `--color-accent-text` | Links, emphasis | `#4f5a34` | `#b9c78e` |
 | `--color-accent-warm` | Bronze, sparingly | `#8a5527` | `#d0a06a` |
-| `--color-sage` | Lines and motif only | `#9aa384` | `#7c8569` |
+| `--color-sage` | Lines only | `#9aa384` | `#7c8569` |
 | `--color-on-accent` | Text on accent | `#ffffff` | `#ffffff` |
 | `--color-border` / `-strong` / `--color-divider` | Hairlines | charcoal at 12 / 22 / 10% | ivory at 12 / 22 / 10% |
 
@@ -110,7 +110,7 @@ Device frames keep their own radii.
 | Hero | Large editorial type beside layered project captures |
 | Services | Large type, alternating sides, supporting visuals |
 | Portfolio | Big captures, asymmetric pairs |
-| About | Story in columns, then the motif |
+| About | Story in columns |
 | Team | Portraits lead; founders first and larger |
 | Process | One connected timeline |
 | Contact | One strong closing line, then a calm form |
@@ -121,7 +121,7 @@ Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. The roo
 
 ## 6. Graphic language and imagery
 
-**Signature motif: arch and disc.** Two concentric fine-line arches in sage on a hairline, with one bronze disc. The hero shows it solid behind the project captures; page openings show it in line (`.sx-motif`, added by `SectionWrapper asH1` on public pages from 1280px).
+**Signature motif: arch and disc.** Used only in the hero, solid behind the project captures. Page openings carry no decoration.
 
 - Once per view. Never behind text, never as a repeating pattern, never animated in a loop.
 - Supporting devices: hairline rules, layered captures, warm shadows.

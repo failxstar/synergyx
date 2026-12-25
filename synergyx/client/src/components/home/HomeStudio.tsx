@@ -43,7 +43,7 @@ export const About: React.FC = () => (
     className="bg-[var(--color-surface)] py-14 md:py-24"
   >
     <div className={`${container} grid grid-cols-1 gap-12 lg:grid-cols-12`}>
-      <Reveal variant="rise" className="lg:col-span-7">
+      <Reveal variant="rise" className="lg:col-span-12">
         <h2
           id="studio-title"
           className="max-w-[22ch] text-balance font-display text-3xl font-bold leading-tight tracking-tight text-[var(--color-fg)] md:text-5xl"
@@ -59,9 +59,6 @@ export const About: React.FC = () => (
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </ButtonLink>
       </Reveal>
-      <div aria-hidden="true" className="sx-emblem hidden lg:col-span-5 lg:block">
-        <i />
-      </div>
       <dl className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:col-span-12">
         {APPROACH.map((item) => (
           <div key={item.title} className="border-t-2 border-[var(--color-sage)] pt-4">
@@ -171,7 +168,7 @@ export const ClosingCall: React.FC = () => {
       className="relative overflow-hidden border-t border-[var(--color-divider)] bg-[var(--color-surface-elevated)] py-16 md:py-28"
     >
       <div className={`${container} grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end`}>
-        <Reveal variant="rise" className="lg:col-span-7">
+        <Reveal variant="rise" className="lg:col-span-12">
           <h2
             id="start-title"
             className="max-w-[14ch] text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-fg)] md:text-6xl"

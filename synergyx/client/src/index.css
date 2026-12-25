@@ -1304,60 +1304,6 @@ body {
   border-radius: 1.6rem;
 }
 
-/* Signature motif: the hero's arch and disc, redrawn in fine line on page openings. */
-.sx-motif {
-  display: none;
-}
-
-@media (min-width: 80rem) {
-  .public-main .sx-motif {
-    position: absolute;
-    top: 0;
-    right: 2rem;
-    display: block;
-    width: 13rem;
-    height: 9rem;
-    border-bottom: 1px solid var(--color-border-strong);
-    pointer-events: none;
-  }
-
-  .sx-motif::before,
-  .sx-motif::after,
-  .sx-motif i {
-    position: absolute;
-    bottom: 0;
-    content: '';
-  }
-
-  .sx-motif::before,
-  .sx-motif::after {
-    border: 1px solid var(--color-sage);
-    border-bottom: 0;
-    border-radius: 999px 999px 0 0;
-  }
-
-  .sx-motif::before {
-    left: 1.5rem;
-    width: 7rem;
-    height: 9rem;
-  }
-
-  .sx-motif::after {
-    left: 2.5rem;
-    width: 5rem;
-    height: 7.75rem;
-  }
-
-  .sx-motif i {
-    right: 1.25rem;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 50%;
-    background: var(--color-accent-warm);
-    opacity: 0.85;
-  }
-}
-
 /* ---- Homepage: phone and project captures ---- */
 .sx-rise {
   display: block;
@@ -1379,45 +1325,6 @@ body {
 .sx-feature:hover .sx-feature-shot img,
 .sx-feature:focus-visible .sx-feature-shot img {
   scale: 1.025;
-}
-
-/* ---- Homepage: the arch and disc, at section scale ---- */
-.sx-emblem {
-  position: relative;
-  min-height: 18rem;
-  border-bottom: 1px solid var(--color-border-strong);
-}
-.sx-emblem::before,
-.sx-emblem::after,
-.sx-emblem i {
-  position: absolute;
-  bottom: 0;
-  content: '';
-  border-radius: 999px 999px 0 0;
-}
-.sx-emblem::before {
-  right: 12%;
-  width: 62%;
-  height: 100%;
-  border: 1px solid var(--color-sage);
-  border-bottom: 0;
-}
-.sx-emblem::after {
-  right: 21%;
-  width: 44%;
-  height: 82%;
-  background: linear-gradient(
-    color-mix(in srgb, var(--color-accent) 30%, transparent),
-    color-mix(in srgb, var(--color-accent) 4%, transparent)
-  );
-}
-.sx-emblem i {
-  left: 6%;
-  width: 26%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-accent-warm);
-  opacity: 0.85;
 }
 
 /* ---- Process cards: each one pins a little lower than the last, so they stack. ---- */
