@@ -29,7 +29,7 @@ const SOURCE_LABELS: Record<EnquiryInput['source'], string> = {
 export function emailEnquiryCopy(enquiry: EmailedEnquiry, referenceId: string): void {
   if (!ACCESS_KEY) return;
 
-  const body = {
+  const fields: Record<string, string> = {
     access_key: ACCESS_KEY,
     subject: `New enquiry ${referenceId}: ${enquiry.service}`,
     from_name: 'INSYRAA website',
@@ -47,10 +47,14 @@ export function emailEnquiryCopy(enquiry: EmailedEnquiry, referenceId: string): 
     'Project description': enquiry.projectDescription,
   };
 
+  // Form data with no custom headers is a "simple" request, so the browser sends no CORS
+  // preflight. Web3Forms rejects preflights with 403, which blocked JSON requests.
+  const body = new FormData();
+  for (const [name, value] of Object.entries(fields)) body.append(name, value);
+
   fetch(WEB3FORMS_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
+    body,
     // Lets the request finish even if the visitor leaves the page straight away.
     keepalive: true,
   }).catch(() => {
