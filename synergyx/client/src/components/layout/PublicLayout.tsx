@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { Outlet } from 'react-router';
+import { useLocation, Outlet } from 'react-router';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
@@ -45,6 +45,9 @@ export const PublicLayout: React.FC = () => {
     };
   }, []);
 
+  const { pathname, key } = useLocation();
+  const firstLoad = key === 'default';
+
   // GPU-composited scroll progress telemetry hairline
   useEffect(() => {
     let rafId = 0;
@@ -70,7 +73,7 @@ export const PublicLayout: React.FC = () => {
   }, []);
 
   return (
-    <div className="sx-grain min-h-screen flex flex-col bg-midnight text-offwhite">
+    <div className="min-h-screen flex flex-col bg-midnight text-offwhite">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
@@ -87,7 +90,9 @@ export const PublicLayout: React.FC = () => {
       </a>
       <Navbar />
       <main id="main-content" className="public-main flex-1">
-        <Outlet />
+        <div key={pathname} className={firstLoad ? undefined : 'sx-page-in'}>
+          <Outlet />
+        </div>
       </main>
       <Footer />
       {mountChat && (

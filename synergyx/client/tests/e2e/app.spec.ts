@@ -18,7 +18,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
 
     const sitemap = await (await page.request.get('/sitemap.xml')).text();
     const publicRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
-    expect(new Set(publicRoutes.map((url) => url.pathname)).size).toBe(21);
+    expect(new Set(publicRoutes.map((url) => url.pathname)).size).toBe(30);
     expect([...new Set(publicRoutes.map((url) => url.origin))]).toEqual(['https://insyraa.com']);
 
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -96,7 +96,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     try {
       await page.goto('/');
       await expect(page.locator('main #services a[href^="/services/"]:visible')).toHaveCount(8);
-      await expect(page.locator('main #work a[href^="/work/"] h3:visible')).toHaveCount(3);
+      await expect(page.locator('main #work a[href^="/work/"] h3:visible')).toHaveCount(9);
       await expect(page.locator('main #answers a[href="/faq"]')).toBeVisible();
 
       await page.goto('/faq');
@@ -149,7 +149,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           375
         );
-        const example = main.locator('a[href^="/work/"]');
+        const example = main.getByTestId('service-example').and(page.locator('[href^="/work/"]'));
         if (!(await example.count())) continue;
         await expect(example).toBeVisible();
         studies.add((await example.getAttribute('href'))!);
@@ -252,23 +252,21 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     expect(transitionProperty).toContain('filter');
   });
 
-  test('Interactive module cards gain depth on hover', async ({ page }) => {
+  test('Project stages gain depth on hover', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/work');
 
-    const card = page.locator('.module-surface-interactive').first();
-    await expect(card).toBeVisible();
-    await card.hover();
+    const stage = page.locator('.sx-stage').first();
+    await expect(stage).toBeVisible();
+    await stage.hover();
 
-    const hoverStyles = await card.evaluate((element) => {
-      const styles = getComputedStyle(element);
-      return {
-        transform: styles.transform,
-        boxShadow: styles.boxShadow,
-      };
-    });
-    expect(hoverStyles.transform).not.toBe('none');
-    expect(hoverStyles.boxShadow).not.toBe('none');
+    const screen = stage.locator('.sx-stage-screen');
+    await expect
+      .poll(() => screen.evaluate((element) => getComputedStyle(element).transform))
+      .not.toBe('none');
+    expect(await screen.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(
+      'none'
+    );
   });
 
   test('Primary CTAs use a restrained accent glow and disable it for reduced motion', async ({
@@ -327,6 +325,69 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await page.getByRole('button', { name: /Send message/i }).click();
 
     await expect(page.getByText('Fast response')).toBeVisible();
+  });
+
+  test('AI Consultant handles keys, failures, retry, context and a new conversation', async ({
+    page,
+  }) => {
+    const bodies: Array<{ message: string; history: Array<{ role: string; text: string }> }> = [];
+    let mode: 'offline' | 'fail' | 'ok' | 'cut' = 'offline';
+    await page.route('**/api/ai/chat/stream', (route) => {
+      bodies.push(route.request().postDataJSON());
+      if (mode === 'offline') return route.abort('internetdisconnected');
+      if (mode === 'fail') {
+        return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not found' });
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'text/event-stream',
+        body:
+          mode === 'cut'
+            ? 'data: {"text":"Half a"}\n\n'
+            : 'data: {"done":true,"reply":"See **our work** at /work."}\n\n',
+      });
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /Open INSYRAA AI Consultant/i }).click();
+    const box = page.getByLabel(/Message INSYRAA AI Consultant/i);
+    const log = page.getByRole('log', { name: 'Conversation' });
+
+    await box.press('Enter');
+    await box.fill('line one');
+    await box.press('Shift+Enter');
+    await box.pressSequentially('line two');
+    expect(bodies).toHaveLength(0);
+
+    await box.press('Enter');
+    await expect(log).toContainText('Connection failed');
+    expect(bodies[0].message).toBe('line one\nline two');
+
+    mode = 'fail';
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(log).toContainText('cannot be reached');
+
+    mode = 'cut';
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(log).toContainText('cut off');
+
+    mode = 'ok';
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(log.getByRole('link', { name: '/work' })).toBeVisible();
+    await expect(log.locator('strong')).toHaveText('our work');
+    expect(bodies.at(-1)!.history).toHaveLength(0);
+
+    await box.fill('x'.repeat(2000));
+    await expect(box).toHaveValue('x'.repeat(1500));
+    await box.press('Enter');
+    await expect.poll(() => bodies.length).toBe(5);
+    expect(bodies[4].history.map((turn) => turn.role)).toEqual(['user', 'model']);
+
+    await page.getByRole('button', { name: 'Start a new conversation' }).click();
+    await expect(log).not.toContainText('line one');
+    await page.getByRole('button', { name: /Minimize AI Consultant/i }).click();
+    await expect(log).toBeHidden();
   });
 
   test('Global Search supports Ctrl+K, searches services and projects, and navigates cleanly', async ({
@@ -596,7 +657,31 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.getByText(/Rohan Mehta/).first()).toBeVisible();
 
     await page.goto('/portal/login');
-    await expect(page.getByRole('heading', { name: 'Client Portal Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+    await expect(page.getByRole('navigation')).toHaveCount(0);
+
+    const email = page.getByLabel(/Client Email/i);
+    const password = page.getByRole('textbox', { name: /Password/i }).or(
+      page.locator('#portal-password')
+    );
+    const submit = page.getByRole('button', { name: 'Sign In to Portal' });
+
+    await submit.click();
+    await expect(page.getByText('Valid email is required')).toBeVisible();
+    await expect(email).toBeFocused();
+
+    await email.fill('admin@synergyx.test');
+    await password.fill('wrong-password-value');
+    await page.getByRole('button', { name: 'Show password' }).click();
+    await expect(password).toHaveAttribute('type', 'text');
+    await submit.click();
+    await expect(page.getByRole('alert')).toContainText('Invalid email or password.');
+    await expect(page).toHaveURL(/\/portal\/login$/);
+
+    await password.fill('SynergyXTestPass!2026');
+    await submit.click();
+    await expect(page).toHaveURL(/\/portal$/);
+    await expect(page.getByRole('heading', { name: 'Client Project Workspace' })).toBeVisible();
   });
 
   test('Dual-theme toggle switches between Light Editorial and Engineered Dark cleanly', async ({
@@ -612,57 +697,45 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     });
     await page.goto('/');
 
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0a0e17');
-
-    await page.getByRole('button', { name: /Switch to light editorial theme/i }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f2f1f0');
+    await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f5ee');
+
+    await page.getByRole('button', { name: /Switch to engineered dark theme/i }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#171813');
     await expect(page.evaluate(() => window.localStorage.getItem('insyraa-theme'))).resolves.toBe(
-      'light'
+      'dark'
     );
 
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
     await page.evaluate(() => window.localStorage.removeItem('insyraa-theme'));
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    const darkBg = await page.evaluate(() =>
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    const defaultBg = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()
     );
-    expect(darkBg.toLowerCase()).toBe('#0a0e17');
+    expect(defaultBg.toLowerCase()).toBe('#f8f5ee');
 
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
-  test('Homepage scroll cue, pinned project stage, 5-stage pipeline, FAQ accordion, and reduced-motion mode work cleanly', async ({
+  test('Homepage trade finder, project pages, FAQ accordion, services, and reduced-motion mode work cleanly', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-
-    // Persistent story stage & single #studio overview section exist with valid scroll cue
+    await page.waitForFunction(() => !document.querySelector('[data-prerender]'));
     await expect(page.locator('#hero-story-stage')).toBeVisible();
     await expect(page.locator('#studio')).toHaveCount(1);
-    await expect(page.locator('a[href="#studio"]')).toBeVisible();
 
-    // Real scroll activates section transitions & scroll parallax transforms
-    await page.locator('#services').scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollBy(0, -180));
-    const stages = page.locator('[data-scroll-stage]');
-    await expect(stages).toHaveCount(4);
-    await expect(stages.last()).toHaveAttribute('style', /translate3d/);
-
-    // Pinned Featured Work stage switches preview cleanly
-    await page.getByRole('button', { name: 'Switch stage preview to SYS-02' }).click();
-    await expect(page.getByText('SYS-02 — ACTIVE PREVIEW')).toBeVisible();
-
-    // 5-stage process tabs transition cleanly
-    await page.getByRole('tab', { name: /Stage 02/i }).click();
-    await expect(page.getByText('Stage 02 of 5')).toBeVisible();
+    // Picking a trade swaps the preview to that project
+    const work = page.locator('#work');
+    await work.getByRole('link', { name: /Photography/ }).focus();
+    await expect(work.getByText('The photographs do the selling.')).toBeVisible();
 
     // FAQ accordion expands second item cleanly
     const faqTrigger = page.getByRole('button', {
@@ -673,37 +746,38 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(faqTrigger).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByText(/Guided 4-Step Scope Wizard on \/contact/i)).toBeVisible();
 
+    // All nine projects load their screenshots and link to the live site
+    await page.goto('/work');
+    await expect(page.locator('main article')).toHaveCount(9);
+    await expect(page.locator('main article a[target="_blank"]')).toHaveCount(9);
+    await page.getByRole('button', { name: 'Food & hospitality' }).click();
+    await expect(page.locator('main article')).toHaveCount(2);
+    await page.getByRole('link', { name: 'View the Brew Bliss case study' }).click();
+    await expect(page).toHaveURL(/\/work\/brew-bliss$/);
+    await expect(page.getByText(/demo build/i).first()).toBeVisible();
+    await expect
+      .poll(() =>
+        page
+          .locator('main img[src^="/work/brew-bliss"]')
+          .first()
+          .evaluate((img: HTMLImageElement) => img.naturalWidth)
+      )
+      .toBeGreaterThan(0);
+    await page.getByRole('link', { name: 'Discuss your website' }).click();
+    await expect(page.locator('#contact-projectDescription')).toHaveValue(
+      "I'd like a website like Brew Bliss. "
+    );
+
     // Verify reduced-motion mode keeps content accessible and interactive
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await expect(page.locator('h1')).toBeVisible();
 
-    // Verify Services three-pillar pipeline tabs & translucent module popup overlay
+    // Every service explains itself and leads to an enquiry
     await page.goto('/services');
-    await expect(page.getByRole('tab', { name: /PILLAR 01/i })).toBeVisible();
-    await page.getByRole('tab', { name: /PILLAR 02/i }).click();
-    await expect(page.getByText('Expected Deliverables')).toBeVisible();
-    const modBtn = page.getByRole('button', { name: /MOD-02: AI Automation/i });
-    await expect(modBtn).toBeVisible();
-    await modBtn.click();
-
-    await expect(page).toHaveURL(/\/services$/);
-    const modal = page.getByRole('dialog');
-    await expect(modal).toBeVisible();
-    await expect(modal.getByText('Key Benefits')).toBeVisible();
-    await expect(modal.getByText('Typical Use Cases')).toBeVisible();
-
-    // Clicking outside on backdrop closes popup cleanly without navigating away
-    await page.getByTestId('modal-backdrop').click({ position: { x: 10, y: 10 } });
-    await expect(modal).toHaveCount(0);
-    await expect(page).toHaveURL(/\/services$/);
-
-    // Clicking a module card in the 8-grid opens popup and double-clicking outside closes it
-    await page.getByRole('heading', { name: 'Web & Mobile Development' }).click();
-    await expect(modal).toBeVisible();
-    await expect(page).toHaveURL(/\/services$/);
-    await page.getByTestId('modal-backdrop').dblclick({ position: { x: 10, y: 10 } });
-    await expect(modal).toHaveCount(0);
+    await expect(page.locator('main section[id] h2')).toHaveCount(8);
+    await page.locator('#ai-automation').getByRole('link', { name: 'Discuss this' }).click();
+    await expect(page).toHaveURL(/\/contact\?service=/);
 
     await page.goto('/about');
     await expect(page.getByRole('heading', { name: /Why INSYRAA Exists/i })).toBeVisible();

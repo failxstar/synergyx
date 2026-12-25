@@ -49,16 +49,16 @@ export const Reveal: React.FC<RevealProps> = ({
 
   const hiddenClass =
     variant === 'wipe'
-      ? 'opacity-0 translate-x-4 blur-[3px]'
+      ? 'opacity-0 translate-x-4'
       : variant === 'slide-left'
-        ? 'opacity-0 translate-x-5 blur-[3px]'
+        ? 'opacity-0 translate-x-5'
         : variant === 'scale'
-          ? 'opacity-0 scale-[0.94] translate-y-4 blur-[3px]'
+          ? 'opacity-0 scale-[0.94] translate-y-4'
           : variant === 'fade'
-            ? 'opacity-0 blur-[3px]'
-            : 'opacity-0 translate-y-8 blur-[3px]';
+            ? 'opacity-0'
+            : 'opacity-0 translate-y-5';
 
-  const shownClass = 'opacity-100 translate-x-0 translate-y-0 scale-100 blur-0';
+  const shownClass = 'opacity-100 translate-x-0 translate-y-0 scale-100';
 
   return (
     <div

@@ -3,9 +3,10 @@ import { Link } from 'react-router';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { getWhatsappHref, SITE_CONFIG } from '@/config/site';
 import { BrandMark } from './Navbar';
+import { InstagramIcon } from '@/components/system/InstagramIcon';
 
 export const Footer: React.FC = () => {
-  const { socials, whatsappNumber } = SITE_CONFIG.contact;
+  const { socials, whatsappNumber, instagram } = SITE_CONFIG.contact;
   const socialEntries = [
     { label: 'GitHub', href: socials.github },
     { label: 'LinkedIn', href: socials.linkedin },
@@ -16,7 +17,7 @@ export const Footer: React.FC = () => {
   const whatsappHref = getWhatsappHref(whatsappNumber);
 
   return (
-    <footer className="border-t border-[var(--color-divider)] bg-[var(--color-surface)] pt-16 pb-10">
+    <footer className="sx-footer sx-ink pt-20 pb-10 max-lg:pb-[calc(var(--sx-mobile-nav-h,4.5rem)+1.5rem)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-[var(--color-divider)]">
           <div className="lg:col-span-4 space-y-4 min-w-0">
@@ -135,6 +136,18 @@ export const Footer: React.FC = () => {
                   {SITE_CONFIG.contact.phone}
                 </a>
               </li>
+              <li>
+                <a
+                  href={instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow us on Instagram, ${instagram.handle} (opens in a new tab)`}
+                  className="inline-flex items-center gap-2 hover:text-[var(--color-fg)] transition-colors"
+                >
+                  <InstagramIcon className="h-4 w-4 text-[var(--color-accent-text)]" />
+                  {instagram.handle}
+                </a>
+              </li>
               {whatsappHref && (
                 <li>
                   <a
@@ -160,28 +173,17 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-fg-subtle)]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-fg-subtle)] sm:max-lg:pr-20">
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {SITE_CONFIG.brand.bodyName}. Founded{' '}
             {SITE_CONFIG.origin.founded}.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="sx-footer-legal flex flex-wrap items-center gap-5">
             <Link to="/privacy" className="hover:text-[var(--color-fg)] transition-colors">
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-[var(--color-fg)] transition-colors">
               Terms of Service
-            </Link>
-            <a
-              href="/llms.txt"
-              title="AI-readable company summary"
-              aria-label="AI-readable company summary (llms.txt)"
-              className="hover:text-[var(--color-fg)] transition-colors"
-            >
-              llms.txt
-            </a>
-            <Link to="/admin/login" className="hover:text-[var(--color-fg)] transition-colors">
-              Admin
             </Link>
           </div>
         </div>

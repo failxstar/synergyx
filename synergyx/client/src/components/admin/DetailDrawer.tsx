@@ -1,4 +1,6 @@
+import { lockScroll } from '@/utils/lockScroll';
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface DetailDrawerProps {
@@ -26,8 +28,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
   useEffect(() => {
     if (!open) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockScroll();
 
     const focusTimer = window.setTimeout(() => {
       drawerRef.current?.focus();
@@ -64,14 +65,15 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose]);
 
   if (!open) return null;
 
-  return (
+  // Rendered on <body> so the sticky header cannot sit on top of the drawer.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end">
       <button
         type="button"
@@ -118,6 +120,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({
 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -9,11 +9,18 @@ import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { WorkMockupPreview } from '@/components/work/WorkMockupPreview';
 import { getProjectStatusTone } from '@/utils/projectStatus';
+import { PORTFOLIO } from '@/config/portfolio';
 import { NotFoundPage } from './NotFoundPage';
+import { PortfolioProjectPage } from './PortfolioProjectPage';
 
 export const WorkDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = SITE_CONFIG.projects.find((p) => p.slug === slug);
+
+  const website = PORTFOLIO.find((p) => p.slug === slug);
+  if (website) {
+    return <PortfolioProjectPage key={website.slug} project={website} />;
+  }
 
   if (!project) {
     return <NotFoundPage />;

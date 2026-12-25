@@ -1,3 +1,4 @@
+import { InstagramIcon } from '@/components/system/InstagramIcon';
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
@@ -25,6 +26,7 @@ import { FormField } from '@/components/system/FormField';
 import { ModuleCard } from '@/components/system/ModuleCard';
 import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
+import { PORTFOLIO } from '@/config/portfolio';
 import { apiUrl } from '@/utils/api';
 import { trackEnquirySubmitted } from '@/utils/analytics';
 
@@ -32,6 +34,7 @@ export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
 
   const initialService = searchParams.get('service') || '';
+  const likedProject = searchParams.get('like') || '';
   const [intakeMode, setIntakeMode] = useState<'direct' | 'wizard'>('direct');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -59,6 +62,15 @@ export const ContactPage: React.FC = () => {
       setFormData((prev) => ({ ...prev, service: initialService }));
     }
   }, [initialService]);
+
+  useEffect(() => {
+    if (!PORTFOLIO.some((p) => p.name === likedProject)) return;
+    setFormData((prev) =>
+      prev.projectDescription
+        ? prev
+        : { ...prev, projectDescription: `I'd like a website like ${likedProject}. ` }
+    );
+  }, [likedProject]);
 
   useEffect(() => {
     if (searchParams.get('mode') === 'wizard') {
@@ -147,60 +159,93 @@ export const ContactPage: React.FC = () => {
         breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />
       <SectionWrapper
-        eyebrow="Start a Project"
         title="Tell us about your project."
         asH1
         subtitle={`We work with businesses across ${SITE_CONFIG.serviceArea.name}. Tell us who will use your product, how they work today and what you want to change.`}
       >
+        <ol className="mb-10 grid gap-6 border-t border-[var(--color-border-strong)] pt-6 sm:grid-cols-3">
+          {[
+            ['You send a few lines', 'What your business does and what you want to change.'],
+            ['We read it and ask', 'Someone from the team follows up with questions.'],
+            ['You get a plan', 'A proposal with scope and stages that you can approve.'],
+          ].map(([title, text]) => (
+            <li key={title}>
+              <p className="font-display text-lg font-semibold text-[var(--color-fg)]">{title}</p>
+              <p className="mt-1 text-sm text-[var(--color-fg-muted)]">{text}</p>
+            </li>
+          ))}
+        </ol>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left info */}
           <div className="space-y-5">
             <ModuleCard code="Direct Channels">
-              <div className="space-y-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[var(--color-fg)]">Email</p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <a
-                        href={`mailto:${SITE_CONFIG.contact.email}`}
-                        className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] break-all"
-                      >
+              <ul className="space-y-3 text-sm">
+                <li>
+                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="sx-channel">
+                    <span className="sx-channel-icon">
+                      <Mail aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-[var(--color-fg)]">Email</span>
+                      <span className="block break-all text-[var(--color-fg-muted)]">
                         {SITE_CONFIG.contact.email}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        aria-label="Copy studio email"
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-0.5 text-xs font-medium text-[var(--color-accent-text)] hover:border-[var(--color-accent)] cursor-pointer"
-                      >
-                        {copiedEmail ? (
-                          <>
-                            <Check className="h-3 w-3 text-[var(--color-status-live)]" /> Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" /> Copy
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                      </span>
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy studio email"
+                    className="ml-[3.25rem] inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-0.5 text-xs font-medium text-[var(--color-accent-text)] hover:border-[var(--color-accent)]"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="h-3 w-3 text-[var(--color-status-live)]" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" /> Copy
+                      </>
+                    )}
+                  </button>
+                </li>
+                <li>
+                  <a href={SITE_CONFIG.contact.phoneHref} className="sx-channel">
+                    <span className="sx-channel-icon">
+                      <Phone aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold text-[var(--color-fg)]">Phone</span>
+                      <span className="block text-[var(--color-fg-muted)]">
+                        {SITE_CONFIG.contact.phone}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE_CONFIG.contact.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sx-channel"
+                  >
+                    <span className="sx-channel-icon">
+                      <InstagramIcon />
+                    </span>
+                    <span>
+                      <span className="block font-semibold text-[var(--color-fg)]">
+                        Follow us on Instagram
+                      </span>
+                      <span className="block text-[var(--color-fg-muted)]">
+                        {SITE_CONFIG.contact.instagram.handle}
+                      </span>
+                    </span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              </ul>
 
-                <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-[var(--color-accent-text)] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-[var(--color-fg)]">Phone</p>
-                    <a
-                      href={SITE_CONFIG.contact.phoneHref}
-                      className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
-                    >
-                      {SITE_CONFIG.contact.phone}
-                    </a>
-                  </div>
-                </div>
-
+              <div className="text-sm">
                 {whatsappHref && (
                   <a
                     href={whatsappHref}
@@ -234,7 +279,7 @@ export const ContactPage: React.FC = () => {
 
           {/* Right form */}
           <div className="lg:col-span-2">
-            <ModuleCard code="Project Brief" status="Encrypted">
+            <ModuleCard code="Project Brief">
               {!submittedRef && (
                 <div
                   role="tablist"
@@ -246,26 +291,27 @@ export const ContactPage: React.FC = () => {
                     role="tab"
                     aria-selected={intakeMode === 'direct'}
                     onClick={() => setIntakeMode('direct')}
-                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'direct'
                         ? 'bg-[var(--color-accent)] text-white'
                         : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
                     }`}
                   >
-                    <FileText className="h-3.5 w-3.5" /> Direct Brief
+                    <FileText className="hidden h-3.5 w-3.5 min-[400px]:block" /> Direct Brief
                   </button>
                   <button
                     type="button"
                     role="tab"
                     aria-selected={intakeMode === 'wizard'}
                     onClick={() => setIntakeMode('wizard')}
-                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                       intakeMode === 'wizard'
                         ? 'bg-[var(--color-accent)] text-white'
                         : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
                     }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5" /> Guided 4-Step Wizard
+                    <Sparkles className="hidden h-3.5 w-3.5 min-[400px]:block" /> Guided 4-Step
+                    Wizard
                   </button>
                 </div>
               )}

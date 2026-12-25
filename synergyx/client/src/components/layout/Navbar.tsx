@@ -1,7 +1,9 @@
+import { lockScroll } from '@/utils/lockScroll';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import {
   Briefcase,
+  HelpCircle,
   Home,
   Info,
   Layers,
@@ -10,6 +12,7 @@ import {
   Moon,
   Search,
   Sun,
+  Workflow,
   Wrench,
   X,
 } from 'lucide-react';
@@ -32,8 +35,10 @@ const MOBILE_NAV_LINKS = [
   { label: 'Home', to: '/', icon: Home },
   { label: 'Services', to: '/services', icon: Layers },
   { label: 'Work', to: '/work', icon: Briefcase },
+  { label: 'Process', to: '/process', icon: Workflow },
   { label: 'Tools', to: '/tools', icon: Wrench },
   { label: 'About', to: '/about', icon: Info },
+  { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact', to: '/contact', icon: Mail },
 ] as const;
 
@@ -112,25 +117,18 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     if (!menuOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onBreakpoint = () => {
-      if (mq.matches) setMenuOpen(false);
-    };
-    mq.addEventListener('change', onBreakpoint);
+    const unlockScroll = lockScroll();
 
     const focusTimer = window.setTimeout(() => {
       const firstLink = drawerRef.current?.querySelector<HTMLElement>('a, button');
-      firstLink?.focus();
+      firstLink?.focus({ preventScroll: true });
     }, 10);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         setMenuOpen(false);
-        toggleBtnRef.current?.focus();
+        toggleBtnRef.current?.focus({ preventScroll: true });
         return;
       }
       if (e.key === 'Tab' && drawerRef.current) {
@@ -153,157 +151,51 @@ export const Navbar: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
-      mq.removeEventListener('change', onBreakpoint);
+      unlockScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
 
-  const [isMac, setIsMac] = useState(false);
-  useEffect(() => setIsMac(/mac/i.test(navigator.platform || navigator.userAgent || '')), []);
-
   const themeToggleLabel =
     theme === 'dark' ? 'Switch to light editorial theme' : 'Switch to engineered dark theme';
 
+  const menuButton = (
+    <button
+      type="button"
+      aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+      aria-expanded={menuOpen}
+      aria-controls="mobile-nav-drawer"
+      onClick={(event) => {
+        toggleBtnRef.current = event.currentTarget;
+        setMenuOpen((prev) => !prev);
+      }}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
+    >
+      {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+    </button>
+  );
+
   return (
-    <header ref={wrapperRef} className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
+    <header ref={wrapperRef} className="sticky top-0 z-40">
       <div
         data-interface="desktop"
-        className="glass-overlay mx-auto hidden h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 sm:px-5 transition-[border-color,box-shadow] duration-200 lg:flex"
+        className="glass-overlay hidden border-b border-[var(--color-border)] transition-shadow duration-200 lg:block"
         style={{
           boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
         }}
       >
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
-        >
-          <BrandMark />
-          <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
-            {SITE_CONFIG.brand.displayName}
-          </span>
-        </Link>
-
-        <nav aria-label="Main navigation" className="flex items-center gap-0.5 xl:gap-1">
-          {NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-lg px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
-                  isActive
-                    ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
-                    : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-surface-elevated)]'
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeToggleLabel}
-            aria-pressed={theme === 'dark'}
-            title={themeToggleLabel}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 xl:px-3 text-xs font-semibold text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 rounded-lg min-h-11 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
           >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
-                <span className="hidden xl:inline">Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
-                <span className="hidden xl:inline">Dark</span>
-              </>
-            )}
-          </button>
+            <BrandMark />
+            <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
+              {SITE_CONFIG.brand.displayName}
+            </span>
+          </Link>
 
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
-            aria-label="Open quick navigation command palette"
-            title={isMac ? 'Quick Search (Cmd+K)' : 'Quick Search (Ctrl+K)'}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 text-xs font-medium text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
-          >
-            <Search className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
-            <span className="hidden xl:inline">{isMac ? '⌘K' : 'Ctrl+K'}</span>
-          </button>
-
-          <ButtonLink to="/contact" variant="primary" size="sm">
-            Start a Project
-          </ButtonLink>
-        </div>
-      </div>
-
-      <div
-        data-interface="mobile"
-        className="glass-overlay mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-[var(--color-border)] px-4 transition-[border-color,box-shadow] duration-200 lg:hidden"
-        style={{
-          boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
-        }}
-      >
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
-        >
-          <BrandMark />
-          <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
-            {SITE_CONFIG.brand.displayName}
-          </span>
-        </Link>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeToggleLabel}
-            aria-pressed={theme === 'dark'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
-            ) : (
-              <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
-            aria-label="Open search and navigation palette"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
-          >
-            <Search className="h-4 w-4 text-[var(--color-accent-text)]" />
-          </button>
-          <button
-            ref={toggleBtnRef}
-            type="button"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <div
-          id="mobile-nav-drawer"
-          ref={drawerRef}
-          className="glass-overlay mx-auto mt-2 max-w-7xl rounded-2xl border border-[var(--color-border-strong)] lg:hidden px-4 py-4 space-y-1"
-          style={{ boxShadow: 'var(--color-shadow-overlay)' }}
-        >
-          <nav aria-label="Mobile navigation" className="space-y-1">
+          <nav aria-label="Main navigation" className="flex items-center gap-0.5 xl:gap-1">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
@@ -311,10 +203,10 @@ export const Navbar: React.FC = () => {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                    'relative whitespace-nowrap px-2.5 py-3 text-sm font-medium transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:bg-[var(--color-accent)] after:transition-transform after:duration-200 xl:px-3 xl:after:inset-x-3',
                     isActive
-                      ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
-                      : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
+                      ? 'text-[var(--color-fg)] after:scale-x-100'
+                      : 'text-[var(--color-fg-muted)] after:scale-x-0 hover:text-[var(--color-fg)] hover:after:scale-x-100'
                   )
                 }
               >
@@ -322,21 +214,140 @@ export const Navbar: React.FC = () => {
               </NavLink>
             ))}
           </nav>
-          <div className="pt-3">
-            <ButtonLink to="/contact" variant="primary" size="md" className="w-full">
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeToggleLabel}
+              aria-pressed={theme === 'dark'}
+              title={themeToggleLabel}
+              className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2.5 xl:px-3 text-xs font-semibold text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+                  <span className="hidden xl:inline">Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+                  <span className="hidden xl:inline">Dark</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
+              aria-label="Open quick navigation command palette"
+              title="Search"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
+            >
+              <Search className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+            </button>
+
+            <ButtonLink to="/contact" variant="primary" size="sm">
               Start a Project
             </ButtonLink>
+
+            {menuButton}
           </div>
         </div>
+      </div>
+
+      <div
+        data-interface="mobile"
+        className="glass-overlay border-b border-[var(--color-border)] lg:hidden"
+        style={{
+          boxShadow: scrolled ? 'var(--color-shadow-nav-scrolled)' : 'var(--color-shadow-nav)',
+        }}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 rounded-lg min-h-11 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] shrink-0"
+          >
+            <BrandMark />
+            <span className="font-display text-lg font-bold tracking-tight text-[var(--color-fg)]">
+              {SITE_CONFIG.brand.displayName}
+            </span>
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeToggleLabel}
+              aria-pressed={theme === 'dark'}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-[var(--color-accent-warm)]" />
+              ) : (
+                <Moon className="h-4 w-4 text-[var(--color-accent-text)]" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('insyraa:open-palette'))}
+              aria-label="Open search and navigation palette"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] cursor-pointer"
+            >
+              <Search className="h-4 w-4 text-[var(--color-accent-text)]" />
+            </button>
+            {menuButton}
+          </div>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="sx-fade-in fixed inset-x-0 bottom-0 top-[var(--sx-nav-h)] z-50 bg-[var(--color-backdrop)] backdrop-blur-sm"
+          />
+          <div
+            id="mobile-nav-drawer"
+            ref={drawerRef}
+            className="sx-drawer-in fixed bottom-0 right-0 top-[var(--sx-nav-h)] z-50 w-[min(20rem,85vw)] space-y-1 overflow-y-auto overscroll-contain border-l border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-4"
+            style={{ boxShadow: 'var(--color-shadow-overlay)' }}
+          >
+            <nav aria-label="Side menu" className="space-y-1">
+              {[...NAV_LINKS, { label: 'Contact', to: '/contact' }].map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    cn(
+                      'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                      isActive
+                        ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)] border border-[var(--color-badge-active-bd)] font-semibold'
+                        : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'
+                    )
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="pt-3">
+              <ButtonLink to="/contact" variant="primary" size="md" className="w-full">
+                Start a Project
+              </ButtonLink>
+            </div>
+          </div>
+        </>
       )}
 
       <nav
         ref={quickNavRef}
         aria-label="Mobile quick navigation"
-        className="fixed left-3 right-3 z-40 lg:hidden"
-        style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+        className="fixed inset-x-0 bottom-0 z-40 lg:hidden"
       >
-        <div className="glass-overlay mx-auto flex max-w-md items-stretch gap-1 rounded-2xl border border-[var(--color-border-strong)] p-1.5 shadow-[var(--color-shadow-overlay)]">
+        <div className="glass-overlay flex items-stretch justify-center border-t border-[var(--color-border-strong)] px-0.5 pt-1.5 sm:gap-1 sm:px-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]">
           {MOBILE_NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -344,7 +355,7 @@ export const Navbar: React.FC = () => {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[0.68rem] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+                  'flex min-h-12 min-w-0 max-w-28 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1 text-[0.625rem] min-[375px]:text-[0.6875rem] font-semibold tracking-tight sm:px-1 sm:text-xs sm:tracking-normal leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
                   isActive
                     ? 'bg-[var(--color-badge-active-bg)] text-[var(--color-accent-text)]'
                     : 'text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)]'

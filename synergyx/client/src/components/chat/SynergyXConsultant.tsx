@@ -2,24 +2,30 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Bot,
   CheckCircle2,
-  Loader2,
   Mail,
   MessageCircle,
   MessageSquare,
   Minimize2,
+  RotateCcw,
   Send,
+  SquarePen,
   X,
 } from 'lucide-react';
 import type { AiProjectBrief } from '@synergyx/shared';
 import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/system/Button';
 import { apiUrl } from '@/utils/api';
+import { ChatText } from './ChatText';
 
 interface ChatTurn {
   role: 'user' | 'model';
   text: string;
   brief?: AiProjectBrief;
   isError?: boolean;
+  /** On a failed reply: the visitor's message, so it can be sent again. */
+  retry?: string;
+  savedReference?: string;
+  at?: number;
 }
 
 interface StreamEvent {
@@ -30,9 +36,17 @@ interface StreamEvent {
   error?: string;
 }
 
+/** Give up when the server sends nothing for this long. */
+const IDLE_TIMEOUT_MS = 45_000;
+const MAX_MESSAGE_CHARS = 1500;
+
+const now = () => Date.now();
+const clock = (at: number) =>
+  new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
 const INITIAL_MESSAGE: ChatTurn = {
   role: 'model',
-  text: 'Welcome to INSYRAA. Ask about our services, architecture layers, and process, or tell me what you want to build and I can prepare a structured project brief.',
+  text: 'Welcome to INSYRAA. Ask about our services, work and process, or tell me what you want to build and I can prepare a project brief.',
 };
 
 export const SynergyXConsultant: React.FC = () => {
@@ -42,7 +56,6 @@ export const SynergyXConsultant: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [streamingText, setStreamingText] = useState<string | null>(null);
   const [savingBrief, setSavingBrief] = useState(false);
-  const [savedReference, setSavedReference] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +66,7 @@ export const SynergyXConsultant: React.FC = () => {
     if (isOpen) {
       endRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [turns, isOpen]);
+  }, [turns, streamingText, isOpen]);
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true);
@@ -61,29 +74,54 @@ export const SynergyXConsultant: React.FC = () => {
     return () => window.removeEventListener('insyraa:open-consultant', onOpen);
   }, []);
 
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   useEffect(() => {
     return () => requestAbortRef.current?.abort();
   }, []);
 
   const cleanWhatsapp = SITE_CONFIG.contact.whatsappNumber.replace(/[^\d]/g, '');
 
-  const sendMessage = async (textToSend: string) => {
+  const sendMessage = async (textToSend: string, base: ChatTurn[] = turns) => {
     const trimmed = textToSend.trim();
-    if (!trimmed || isLoading) return;
+    if (!trimmed || requestAbortRef.current) return;
 
-    const historyPayload = turns
-      .slice(1)
-      .filter((t) => !t.isError)
-      .slice(-12)
+    // Failed exchanges are left out, so the model only sees what was really said.
+    const historyPayload = base
+      .filter((t, i) => i > 0 && !t.isError && !base[i + 1]?.isError)
+      .slice(-24)
       .map((t) => ({ role: t.role, text: t.text.slice(0, 1200) }));
 
-    setTurns((prev) => [...prev, { role: 'user', text: trimmed }]);
+    setTurns([...base, { role: 'user', text: trimmed, at: now() }]);
     setInput('');
     setIsLoading(true);
     setStreamingText('');
     setSaveError(null);
     const controller = new AbortController();
     requestAbortRef.current = controller;
+    let timedOut = false;
+    let timer = 0;
+    const waitForMore = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, IDLE_TIMEOUT_MS);
+    };
+    const addReply = (turn: Omit<ChatTurn, 'role' | 'at'>) =>
+      setTurns((prev) => [...prev, { role: 'model', at: now(), ...turn }]);
+    const fail = (text: string) => addReply({ text, isError: true, retry: trimmed });
+    waitForMore();
 
     try {
       const res = await fetch(apiUrl('/api/ai/chat/stream'), {
@@ -98,15 +136,9 @@ export const SynergyXConsultant: React.FC = () => {
       });
 
       if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        setTurns((prev) => [
-          ...prev,
-          {
-            role: 'model',
-            text: data.error || 'Could not process the request. Try again in a moment.',
-            isError: true,
-          },
-        ]);
+        // A missing backend answers with plain text, so the body may not be JSON.
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        fail(data.error || 'The assistant cannot be reached right now. You can use /contact instead.');
         return;
       }
 
@@ -117,15 +149,11 @@ export const SynergyXConsultant: React.FC = () => {
           brief?: AiProjectBrief;
           error?: string;
         };
-        setTurns((prev) => [
-          ...prev,
-          {
-            role: 'model',
-            text: data.reply || 'How else can I assist?',
-            brief: data.brief,
-            isError: Boolean(data.error),
-          },
-        ]);
+        if (data.error || !data.reply) {
+          fail(data.error || 'The assistant sent an empty reply.');
+        } else {
+          addReply({ text: data.reply, brief: data.brief });
+        }
         return;
       }
 
@@ -136,6 +164,7 @@ export const SynergyXConsultant: React.FC = () => {
       let finalReply = '';
       let finalBrief: AiProjectBrief | undefined;
       let streamError = '';
+      let completed = false;
 
       const consumeEvent = (rawEvent: string) => {
         const dataLine = rawEvent.split(/\r?\n/).find((line) => line.startsWith('data:'));
@@ -147,6 +176,7 @@ export const SynergyXConsultant: React.FC = () => {
           setStreamingText(streamedReply);
         }
         if (event.done) {
+          completed = true;
           finalReply = event.reply || streamedReply;
           finalBrief = event.brief;
           streamError = event.error || '';
@@ -155,6 +185,7 @@ export const SynergyXConsultant: React.FC = () => {
 
       while (true) {
         const { done, value } = await reader.read();
+        waitForMore();
         buffer += decoder.decode(value, { stream: !done });
         const events = buffer.split(/\r?\n\r?\n/);
         buffer = events.pop() || '';
@@ -164,34 +195,36 @@ export const SynergyXConsultant: React.FC = () => {
       if (buffer.trim()) consumeEvent(buffer);
 
       if (streamError) {
-        setTurns((prev) => [...prev, { role: 'model', text: streamError, isError: true }]);
+        fail(streamError);
+      } else if (!completed || !finalReply) {
+        fail('The reply was cut off before it finished.');
       } else {
-        setTurns((prev) => [
-          ...prev,
-          {
-            role: 'model',
-            text: finalReply || 'How else can I assist?',
-            brief: finalBrief,
-          },
-        ]);
+        addReply({ text: finalReply, brief: finalBrief });
       }
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      setTurns((prev) => [
-        ...prev,
-        {
-          role: 'model',
-          text: 'Connection failed. Reach us directly by email or on the Contact page.',
-          isError: true,
-        },
-      ]);
+      if (timedOut) {
+        fail('The assistant took too long to reply.');
+      } else if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        fail('Connection failed. Check your network, or reach us on the Contact page.');
+      }
     } finally {
+      window.clearTimeout(timer);
       if (requestAbortRef.current === controller) {
         requestAbortRef.current = null;
+        setStreamingText(null);
+        setIsLoading(false);
       }
-      setStreamingText(null);
-      setIsLoading(false);
     }
+  };
+
+  const startOver = () => {
+    requestAbortRef.current?.abort();
+    requestAbortRef.current = null;
+    setTurns([INITIAL_MESSAGE]);
+    setStreamingText(null);
+    setIsLoading(false);
+    setSaveError(null);
+    setInput('');
   };
 
   const confirmAndSaveBrief = async (brief: AiProjectBrief) => {
@@ -201,6 +234,7 @@ export const SynergyXConsultant: React.FC = () => {
       const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(20_000),
         body: JSON.stringify({
           fullName: brief.name,
           email: brief.email,
@@ -218,7 +252,11 @@ export const SynergyXConsultant: React.FC = () => {
       if (!res.ok || !data.referenceId) {
         setSaveError(data.error || 'Could not save brief. Use the Contact form instead.');
       } else {
-        setSavedReference(data.referenceId);
+        setTurns((prev) =>
+          prev.map((turn) =>
+            turn.brief === brief ? { ...turn, savedReference: data.referenceId } : turn
+          )
+        );
       }
     } catch {
       setSaveError('Connection error while saving brief. Use the Contact form instead.');
@@ -228,12 +266,12 @@ export const SynergyXConsultant: React.FC = () => {
   };
 
   return (
-    <div className="consultant-anchor fixed right-4 z-50 flex flex-col items-end sm:right-6">
+    <div className="consultant-anchor fixed right-4 z-30 flex flex-col items-end sm:right-6">
       {isOpen && (
         <div
           role="dialog"
           aria-label="INSYRAA AI Consultant"
-          className="glass-overlay mb-3 flex h-[min(540px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)]"
+          className="consultant-panel glass-overlay mb-3 flex w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)]"
           style={{ boxShadow: 'var(--color-shadow-overlay)' }}
         >
           <div className="flex items-center justify-between border-b border-[var(--color-divider)] bg-[var(--color-surface)] px-4 py-3.5">
@@ -252,6 +290,16 @@ export const SynergyXConsultant: React.FC = () => {
             </div>
             <button
               type="button"
+              aria-label="Start a new conversation"
+              title="Start a new conversation"
+              disabled={turns.length === 1}
+              onClick={startOver}
+              className="ml-auto rounded-lg p-2 text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer disabled:cursor-default disabled:opacity-40"
+            >
+              <SquarePen className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
               aria-label="Minimize AI Consultant"
               onClick={() => setIsOpen(false)}
               className="rounded-lg p-2 text-[var(--color-fg-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-fg)] cursor-pointer"
@@ -260,14 +308,18 @@ export const SynergyXConsultant: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto bg-[var(--color-bg)] p-4 space-y-3">
+          <div
+            role="log"
+            aria-label="Conversation"
+            className="flex-1 overflow-y-auto overscroll-contain bg-[var(--color-bg)] p-4 space-y-3"
+          >
             {turns.map((turn, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col ${turn.role === 'user' ? 'items-end' : 'items-start'}`}
+                className={`sx-bubble flex flex-col ${turn.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     turn.role === 'user'
                       ? 'bg-[var(--color-accent)] text-white rounded-tr-sm'
                       : turn.isError
@@ -275,8 +327,22 @@ export const SynergyXConsultant: React.FC = () => {
                         : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg)] rounded-tl-sm'
                   }`}
                 >
-                  {turn.text}
+                  <ChatText text={turn.text} onNavigate={() => setIsOpen(false)} />
                 </div>
+                {turn.retry && idx === turns.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => sendMessage(turn.retry!, turns.slice(0, -2))}
+                    className="mt-1 inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-xs font-semibold text-[var(--color-accent-text)] hover:underline"
+                  >
+                    <RotateCcw className="h-3 w-3" /> Try again
+                  </button>
+                )}
+                {turn.at && (
+                  <span className="mt-1 px-1 text-[0.6875rem] text-[var(--color-fg-subtle)]">
+                    {clock(turn.at)}
+                  </span>
+                )}
 
                 {turn.brief && (
                   <div className="mt-2 w-full rounded-xl border border-[var(--color-badge-active-bd)] bg-[var(--color-surface)] p-3.5 text-xs space-y-1.5">
@@ -303,10 +369,10 @@ export const SynergyXConsultant: React.FC = () => {
                     </p>
                     <p className="text-[var(--color-fg-muted)] pt-1">{turn.brief.summary}</p>
 
-                    {savedReference ? (
+                    {turn.savedReference ? (
                       <div className="mt-2 flex items-center gap-2 rounded-lg border border-[var(--color-badge-live-bd)] bg-[var(--color-badge-live-bg)] p-2 text-[var(--color-badge-live-fg)]">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        <span>Saved as enquiry {savedReference}</span>
+                        <span>Saved as enquiry {turn.savedReference}</span>
                       </div>
                     ) : (
                       <div className="pt-2">
@@ -333,11 +399,15 @@ export const SynergyXConsultant: React.FC = () => {
               <div className="flex justify-start">
                 <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2">
                   {streamingText ? (
-                    <span className="text-sm leading-relaxed text-[var(--color-fg)]">
-                      {streamingText}
+                    <span className="block whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--color-fg)]">
+                      <ChatText text={streamingText.split('```')[0]} />
                     </span>
                   ) : (
-                    <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent-text)]" />
+                    <span role="status" aria-label="Assistant is typing" className="sx-typing">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
                   )}
                 </div>
               </div>
@@ -370,26 +440,38 @@ export const SynergyXConsultant: React.FC = () => {
                 e.preventDefault();
                 sendMessage(input);
               }}
-              className="flex items-center gap-2"
+              className="flex items-end gap-2"
             >
-              <input
-                type="text"
+              <textarea
+                rows={1}
+                maxLength={MAX_MESSAGE_CHARS}
+                autoFocus={window.matchMedia('(pointer: fine)').matches}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about services or scope a build..."
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  sendMessage(input);
+                }}
+                placeholder="Ask a question..."
                 aria-label="Message INSYRAA AI Consultant"
-                className="flex-1 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+                className="field-sizing-content max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2.5 text-base text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none sm:text-sm"
               />
               <button
                 type="submit"
                 aria-label="Send message"
                 disabled={isLoading || !input.trim()}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] disabled:opacity-50 cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
               </button>
             </form>
 
+            {input.length > MAX_MESSAGE_CHARS - 200 && (
+              <p className="text-right text-xs text-[var(--color-fg-subtle)]">
+                {input.length}/{MAX_MESSAGE_CHARS}
+              </p>
+            )}
             <div className="flex items-center justify-between text-xs text-[var(--color-fg-subtle)] px-1">
               <span>Talk to a human:</span>
               <div className="flex items-center gap-3">
@@ -416,6 +498,7 @@ export const SynergyXConsultant: React.FC = () => {
       )}
 
       <button
+        ref={toggleRef}
         type="button"
         aria-label={isOpen ? 'Close INSYRAA AI Consultant' : 'Open INSYRAA AI Consultant'}
         onClick={() => setIsOpen((prev) => !prev)}

@@ -3,7 +3,7 @@ import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
 import { Modal } from '@/components/system/Modal';
 import { ModuleCard } from '@/components/system/ModuleCard';
-import { BuildConnector, SectionWrapper } from '@/components/system/SectionWrapper';
+import { SectionWrapper } from '@/components/system/SectionWrapper';
 import { SEOHead } from '@/components/system/SEOHead';
 import { StatusPill } from '@/components/system/StatusPill';
 import { useTheme } from '@/context/ThemeContext';
@@ -79,7 +79,7 @@ export const DevSystemPage: React.FC = () => {
 
           <div>
             <h3 className="type-h3 font-semibold mb-4">Fluid Type Scale</h3>
-            <ModuleCard code="Type Scale" status="Space Grotesk + Inter">
+            <ModuleCard code="Type Scale" status="Manrope + Inter">
               <p className="type-hero font-bold">Hero Display Clamp</p>
               <p className="type-h1 font-bold mt-2">Heading One Clamp</p>
               <p className="type-h2 font-bold mt-2">Heading Two Clamp</p>
@@ -113,8 +113,6 @@ export const DevSystemPage: React.FC = () => {
               </div>
             </ModuleCard>
           </div>
-
-          <BuildConnector />
 
           <ModuleCard code="Accessible Form Fields" status="AA">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -297,7 +297,7 @@ export const AdminDashboardPage: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`sx-chamfer-sm border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       tab === item.id
                         ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
                         : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
