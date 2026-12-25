@@ -227,7 +227,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(mobileNavigation.getByRole('link', { name: 'Services' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Work' })).toBeVisible();
     await expect(mobileNavigation.getByRole('link', { name: 'Tools' })).toBeVisible();
-    await expect(mobileNavigation.getByRole('link', { name: 'About' })).toBeVisible();
+    await expect(mobileNavigation.getByRole('link', { name: 'About' })).toHaveCount(0);
     await expect(mobileNavigation.getByRole('link', { name: 'Contact' })).toBeVisible();
     await mobileNavigation.getByRole('link', { name: 'Tools' }).click();
     await expect(page).toHaveURL(/\/tools$/);
@@ -723,7 +723,7 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
-  test('Homepage trade finder, project pages, FAQ accordion, services, and reduced-motion mode work cleanly', async ({
+  test('Homepage featured work, project pages, FAQ accordion, services, and reduced-motion mode work cleanly', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -732,10 +732,13 @@ test.describe('INSYRAA E2E Regression Suite', () => {
     await expect(page.locator('#hero-story-stage')).toBeVisible();
     await expect(page.locator('#studio')).toHaveCount(1);
 
-    // Picking a trade swaps the preview to that project
+    // Featured work opens a project; the rest stay listed by trade
     const work = page.locator('#work');
-    await work.getByRole('link', { name: /Photography/ }).focus();
-    await expect(work.getByText('The photographs do the selling.')).toBeVisible();
+    await expect(work.getByRole('heading', { name: /Celebration energy/ })).toBeVisible();
+    await expect(work.getByRole('link', { name: /Photography/ })).toHaveAttribute(
+      'href',
+      '/work/avis-studio'
+    );
 
     // FAQ accordion expands second item cleanly
     const faqTrigger = page.getByRole('button', {

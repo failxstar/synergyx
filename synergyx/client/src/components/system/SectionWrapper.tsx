@@ -62,11 +62,6 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
         />
       )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {asH1 && (
-          <span aria-hidden="true" className="sx-motif">
-            <i />
-          </span>
-        )}
         {(eyebrow || title || subtitle) && (
           <div
             ref={headerRef}
