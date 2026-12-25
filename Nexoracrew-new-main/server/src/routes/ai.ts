@@ -1,5 +1,5 @@
 import { Router, type Response } from 'express';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, type GenerateContentResponse } from '@google/genai';
 import {
   AiChatRequestSchema,
   AiProjectBriefSchema,
@@ -13,6 +13,16 @@ import { aiLimiter } from '../middleware/rateLimit.js';
 export const aiRouter = Router();
 
 const GEMINI_MODEL = 'gemini-3.8-flash';
+// Gemini 3.8 Flash often answers 503, hangs for over a minute under high demand, or runs out of
+// its free-tier daily quota (20 requests).
+// Each model gets a time limit to start replying, then the next one is tried.
+// The limits add up to less than the chat widget's 45-second idle timeout.
+const MODEL_ATTEMPTS = [
+  { model: GEMINI_MODEL, startLimitMs: 12_000 },
+  { model: 'gemini-3.5-flash-lite', startLimitMs: 20_000 },
+] as const;
+// Once a model has started replying, the whole reply must finish within this time.
+const REPLY_LIMIT_MS = 40_000;
 const SESSION_LIMIT_PER_WINDOW = 20;
 const SESSION_WINDOW_MS = 15 * 60 * 1000;
 const MAX_CONTEXT_MESSAGES = 8;
@@ -86,7 +96,9 @@ function getAiClient(): GoogleGenAI {
   return aiClient;
 }
 
-function buildChat(history: Array<{ role: 'user' | 'model'; text: string }>) {
+type ChatHistory = Array<{ role: 'user' | 'model'; text: string }>;
+
+function buildChat(model: string, history: ChatHistory, abortSignal: AbortSignal) {
   const recentHistory = history.slice(-MAX_CONTEXT_MESSAGES).map((item) => ({
     role: item.role,
     parts: [{ text: item.text.slice(0, MAX_CONTEXT_MESSAGE_CHARS) }],
@@ -95,14 +107,95 @@ function buildChat(history: Array<{ role: 'user' | 'model'; text: string }>) {
   const validHistory = firstUserIdx === -1 ? [] : recentHistory.slice(firstUserIdx);
 
   return getAiClient().chats.create({
-    model: GEMINI_MODEL,
+    model,
     config: {
       systemInstruction: CURATED_STUDIO_KNOWLEDGE,
       temperature: 0.5,
       maxOutputTokens: 320,
+      // Set here, not per message: a per-message config replaces this whole object.
+      abortSignal,
     },
     history: validHistory,
   });
+}
+
+/** Rejects when the signal aborts, so a request the SDK keeps waiting on cannot hang the route. */
+function withAbort<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+  // The losing promise may reject later; handle it so Node does not report an unhandled rejection.
+  work.catch(() => undefined);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(new Error('Gemini request timed out.'));
+    if (signal.aborted) return onAbort();
+    signal.addEventListener('abort', onAbort, { once: true });
+    work.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
+  });
+}
+
+function errorStatus(err: unknown): number | string {
+  return (err as { status?: number }).status ?? 'none';
+}
+
+interface ReplyStream {
+  first: GenerateContentResponse;
+  rest: AsyncIterator<GenerateContentResponse>;
+  signal: AbortSignal;
+  finish: () => void;
+}
+
+/** Opens a reply stream from the first model that starts answering in time. */
+async function openReplyStream(history: ChatHistory, message: string): Promise<ReplyStream> {
+  let lastError: unknown;
+  for (const { model, startLimitMs } of MODEL_ATTEMPTS) {
+    const controller = new AbortController();
+    const startTimer = setTimeout(() => controller.abort(), startLimitMs);
+    try {
+      const stream = await withAbort(
+        buildChat(model, history, controller.signal).sendMessageStream({ message }),
+        controller.signal
+      );
+      const rest = stream[Symbol.asyncIterator]();
+      const first = await withAbort(rest.next(), controller.signal);
+      if (first.done) throw new Error(`${model} returned an empty response.`);
+      clearTimeout(startTimer);
+      const replyTimer = setTimeout(() => controller.abort(), REPLY_LIMIT_MS);
+      return {
+        first: first.value,
+        rest,
+        signal: controller.signal,
+        finish: () => clearTimeout(replyTimer),
+      };
+    } catch (err) {
+      clearTimeout(startTimer);
+      controller.abort();
+      lastError = err;
+      console.error(`Gemini model ${model} failed (status ${errorStatus(err)}):`, err);
+    }
+  }
+  throw lastError;
+}
+
+/** Returns a full reply from the first model that answers in time. */
+async function generateReply(history: ChatHistory, message: string): Promise<string> {
+  let lastError: unknown;
+  for (const { model, startLimitMs } of MODEL_ATTEMPTS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), startLimitMs);
+    try {
+      const result = await withAbort(
+        buildChat(model, history, controller.signal).sendMessage({ message }),
+        controller.signal
+      );
+      if (!result.text) throw new Error(`${model} returned an empty response.`);
+      return result.text;
+    } catch (err) {
+      controller.abort();
+      lastError = err;
+      console.error(`Gemini model ${model} failed (status ${errorStatus(err)}):`, err);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError;
 }
 
 function writeStreamEvent(
@@ -145,15 +238,21 @@ aiRouter.post('/chat/stream', aiLimiter, async (req, res) => {
   }
 
   try {
-    const chat = buildChat(history);
-    const stream = await chat.sendMessageStream({ message });
+    const reply = await openReplyStream(history, message);
     let rawText = '';
 
-    for await (const chunk of stream) {
-      const text = chunk.text || '';
-      if (!text) continue;
-      rawText += text;
-      writeStreamEvent(res, { text });
+    try {
+      let chunk: IteratorResult<GenerateContentResponse> = { done: false, value: reply.first };
+      while (!chunk.done) {
+        const text = chunk.value.text || '';
+        if (text) {
+          rawText += text;
+          writeStreamEvent(res, { text });
+        }
+        chunk = await withAbort(reply.rest.next(), reply.signal);
+      }
+    } finally {
+      reply.finish();
     }
 
     const { cleanReply, brief } = extractValidatedBrief(
@@ -197,9 +296,7 @@ aiRouter.post('/chat', aiLimiter, async (req, res) => {
   }
 
   try {
-    const chat = buildChat(history);
-    const result = await chat.sendMessage({ message });
-    const rawText = result.text || 'I could not generate a response. Please try again.';
+    const rawText = await generateReply(history, message);
     const { cleanReply, brief } = extractValidatedBrief(rawText);
 
     res.json({
