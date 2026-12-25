@@ -207,17 +207,6 @@ export const SITE_CONFIG = {
       photoUrl: '/team/simson-gilbert-d.webp',
     },
     {
-      name: 'Bhaanu Devi V',
-      role: 'Business Development Executive',
-      group: 'operations',
-      duties: [
-        'Lead generation and client acquisition.',
-        'Identifying business opportunities.',
-        'Building business relationships and partnerships.',
-      ],
-      photoUrl: '/team/bhaanu-devi-v.webp',
-    },
-    {
       name: 'Ravi Kumar S',
       role: 'Software Developer',
       group: 'operations',
@@ -227,6 +216,17 @@ export const SITE_CONFIG = {
         'Maintenance and feature implementation.',
       ],
       photoUrl: '/team/ravi-kumar-s.webp',
+    },
+    {
+      name: 'Bhaanu Devi V',
+      role: 'Business Development Executive',
+      group: 'operations',
+      duties: [
+        'Lead generation and client acquisition.',
+        'Identifying business opportunities.',
+        'Building business relationships and partnerships.',
+      ],
+      photoUrl: '/team/bhaanu-devi-v.webp',
     },
     {
       name: 'Shahina Anjum A',
