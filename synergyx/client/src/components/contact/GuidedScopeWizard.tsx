@@ -21,6 +21,7 @@ import { Button } from '@/components/system/Button';
 import { FormField } from '@/components/system/FormField';
 import { apiUrl } from '@/utils/api';
 import { trackEnquirySubmitted } from '@/utils/analytics';
+import { emailEnquiryCopy } from '@/utils/enquiryEmail';
 
 interface WizardQuestion {
   id: string;
@@ -360,6 +361,7 @@ export const GuidedScopeWizard: React.FC<GuidedScopeWizardProps> = ({
         return;
       }
       trackEnquirySubmitted(parsed.data.service);
+      emailEnquiryCopy(parsed.data, result.referenceId || 'LOGGED');
       onSubmitted(result.referenceId || 'LOGGED');
     } catch {
       setStepErrors([

@@ -29,6 +29,7 @@ import { SEOHead } from '@/components/system/SEOHead';
 import { PORTFOLIO } from '@/config/portfolio';
 import { apiUrl } from '@/utils/api';
 import { trackEnquirySubmitted } from '@/utils/analytics';
+import { emailEnquiryCopy } from '@/utils/enquiryEmail';
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -141,6 +142,7 @@ export const ContactPage: React.FC = () => {
 
       setSubmittedRef(result.referenceId || 'LOGGED');
       trackEnquirySubmitted(parsed.data.service);
+      emailEnquiryCopy(parsed.data, result.referenceId || 'LOGGED');
     } catch {
       setServerError(
         `Could not connect to the enquiry API. You can email us directly at ${SITE_CONFIG.contact.email}.`

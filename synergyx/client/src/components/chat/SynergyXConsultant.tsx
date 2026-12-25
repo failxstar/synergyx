@@ -15,6 +15,7 @@ import type { AiProjectBrief } from '@synergyx/shared';
 import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/system/Button';
 import { apiUrl } from '@/utils/api';
+import { emailEnquiryCopy } from '@/utils/enquiryEmail';
 import { ChatText } from './ChatText';
 
 interface ChatTurn {
@@ -138,7 +139,9 @@ export const SynergyXConsultant: React.FC = () => {
       if (!res.ok) {
         // A missing backend answers with plain text, so the body may not be JSON.
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        fail(data.error || 'The assistant cannot be reached right now. You can use /contact instead.');
+        fail(
+          data.error || 'The assistant cannot be reached right now. You can use /contact instead.'
+        );
         return;
       }
 
@@ -230,28 +233,30 @@ export const SynergyXConsultant: React.FC = () => {
   const confirmAndSaveBrief = async (brief: AiProjectBrief) => {
     setSavingBrief(true);
     setSaveError(null);
+    const enquiry = {
+      fullName: brief.name,
+      email: brief.email,
+      company: brief.businessType,
+      service: brief.recommendedService,
+      budgetBand: brief.budgetBand,
+      timeline: brief.timeline,
+      projectDescription: `${brief.goal}\n\nAI Summary: ${brief.summary}`,
+      preferredContact: 'Email' as const,
+      source: 'ai_consultant' as const,
+    };
     try {
       const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(20_000),
-        body: JSON.stringify({
-          fullName: brief.name,
-          email: brief.email,
-          company: brief.businessType,
-          service: brief.recommendedService,
-          budgetBand: brief.budgetBand,
-          timeline: brief.timeline,
-          projectDescription: `${brief.goal}\n\nAI Summary: ${brief.summary}`,
-          preferredContact: 'Email',
-          source: 'ai_consultant',
-        }),
+        body: JSON.stringify(enquiry),
       });
 
       const data = (await res.json()) as { referenceId?: string; error?: string };
       if (!res.ok || !data.referenceId) {
         setSaveError(data.error || 'Could not save brief. Use the Contact form instead.');
       } else {
+        emailEnquiryCopy(enquiry, data.referenceId);
         setTurns((prev) =>
           prev.map((turn) =>
             turn.brief === brief ? { ...turn, savedReference: data.referenceId } : turn
